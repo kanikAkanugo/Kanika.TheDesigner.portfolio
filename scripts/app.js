@@ -349,7 +349,13 @@
           '<div class="meet-content-col">' +
             '<h2 class="meet-pixel-heading">Meet The<br/>Designer <span style="color:var(--color-primary);font-size:0.65em;">✸</span></h2>' +
             '<p class="meet-intro-copy"><strong>Multidisciplinary</strong> designer exploring the intersection of research, interaction, systems thinking, and visual craft. Design, to me, is the art of making complexity disappear.</p>' +
-            '<div class="dna-cards-grid">' + dnaCardsHtml + '</div>' +
+            '<div class="dna-mobile-tabs" id="dna-mobile-tabs" aria-label="Switch designer card">' +
+              '<button type="button" class="dna-mobile-tab is-active" data-dna-tab="0">Traits</button>' +
+              '<button type="button" class="dna-mobile-tab" data-dna-tab="1">Design DNA</button>' +
+              '<button type="button" class="dna-mobile-tab" data-dna-tab="2">If App</button>' +
+              '<span class="dna-mobile-hint" aria-hidden="true">Swipe →</span>' +
+            '</div>' +
+            '<div class="dna-cards-grid" id="dna-cards-grid">' + dnaCardsHtml + '</div>' +
           '</div>' +
         '</section>' +
 
@@ -496,6 +502,44 @@
           softCard.classList.add("is-undo-pop");
         }
       });
+    }
+
+    var cardsGrid = document.getElementById("dna-cards-grid");
+    var mobileTabsWrap = document.getElementById("dna-mobile-tabs");
+    if (cardsGrid && mobileTabsWrap) {
+      var tabBtns = Array.prototype.slice.call(mobileTabsWrap.querySelectorAll(".dna-mobile-tab"));
+      var cards = Array.prototype.slice.call(cardsGrid.querySelectorAll(".dna-card"));
+      function setActiveTab(idx) {
+        tabBtns.forEach(function (b, i) {
+          b.classList.toggle("is-active", i === idx);
+        });
+      }
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = Number(btn.getAttribute("data-dna-tab"));
+          setActiveTab(idx);
+          if (cards[idx]) {
+            cardsGrid.scrollTo({ left: cards[idx].offsetLeft - 24, behavior: "smooth" });
+          }
+        });
+      });
+      var scrollTick = null;
+      cardsGrid.addEventListener("scroll", function () {
+        if (scrollTick) return;
+        scrollTick = window.requestAnimationFrame(function () {
+          scrollTick = null;
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          cards.forEach(function (c, i) {
+            var dist = Math.abs((c.offsetLeft - 24) - cardsGrid.scrollLeft);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          });
+          setActiveTab(bestIdx);
+        });
+      }, { passive: true });
     }
   }
 

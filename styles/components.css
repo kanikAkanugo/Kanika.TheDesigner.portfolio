@@ -980,20 +980,86 @@
   transform: rotate(35deg) scale(1.1);
 }
 
+.dna-mobile-tabs {
+  display: none;
+}
+
 @media (max-width: 900px) {
   .meet-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .dna-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+@media (max-width: 760px) {
+  .dna-mobile-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
   }
 
-  .dna-card[data-dna-card="0"],
-  .dna-card[data-dna-card="1"],
+  .dna-mobile-tab {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-ink-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .dna-mobile-tab.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .dna-mobile-hint {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-ink-muted);
+  }
+
+  .dna-cards-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 24px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0 -24px;
+    padding: 10px 24px 18px;
+  }
+
+  .dna-cards-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dna-card {
+    flex: 0 0 78%;
+    max-width: 280px;
+    height: auto;
+    scroll-snap-align: start;
+    padding: 14px 13px 12px;
+  }
+
+  .dna-card[data-dna-card="0"] {
+    transform: rotate(-1deg);
+  }
+
+  .dna-card[data-dna-card="1"] {
+    transform: rotate(0.7deg);
+  }
+
   .dna-card[data-dna-card="2"] {
-    transform: none;
+    transform: rotate(-0.8deg);
   }
 }
 
