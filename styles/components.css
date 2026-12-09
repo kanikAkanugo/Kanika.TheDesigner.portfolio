@@ -1772,14 +1772,14 @@
 
 .side-sticker-bl {
   position: absolute;
-  bottom: -42px;
-  left: 12px;
-  width: 132px;
+  bottom: -24px;
+  left: 16px;
+  width: 72px;
   height: auto;
   z-index: 4;
   pointer-events: none;
   transform: rotate(-3deg);
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.1));
 }
 
 .side-folder-card {
