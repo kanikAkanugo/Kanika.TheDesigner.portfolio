@@ -1113,7 +1113,33 @@
     }
   });
 
+  function initThemeToggle() {
+    var btn = document.getElementById("theme-toggle-btn");
+    if (!btn) return;
+
+    function syncThemeUi() {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+
+    syncThemeUi();
+
+    btn.addEventListener("click", function () {
+      var nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("kanika_theme", "dark"); } catch (e) {}
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("kanika_theme", "light"); } catch (e) {}
+      }
+      syncThemeUi();
+    });
+  }
+
   window.addEventListener("DOMContentLoaded", function () {
+    initThemeToggle();
     if (window.initCustomCursor) window.initCustomCursor();
     window.addEventListener("hashchange", renderRoute);
     renderRoute();

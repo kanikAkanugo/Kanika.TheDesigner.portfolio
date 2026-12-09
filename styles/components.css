@@ -183,6 +183,7 @@
 
 .top-nav__cta:hover {
   background: var(--color-secondary);
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -190,6 +191,45 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.top-nav__theme-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.22s var(--ease-spring);
+}
+
+.top-nav__theme-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-1px) rotate(12deg);
+}
+
+.top-nav__theme-btn .theme-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.top-nav__theme-btn .theme-icon--sun {
+  display: none;
+}
+
+html[data-theme="dark"] .top-nav__theme-btn .theme-icon--moon {
+  display: none;
+}
+
+html[data-theme="dark"] .top-nav__theme-btn .theme-icon--sun {
+  display: block;
 }
 
 .top-nav__menu-btn {
@@ -263,6 +303,12 @@
   .top-nav__cta {
     padding: 6px 10px;
     font-size: 11.5px;
+  }
+
+  .top-nav__theme-btn,
+  .top-nav__menu-btn {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -608,14 +654,15 @@
   border-radius: var(--radius-pill);
   border: none;
   background: var(--color-ink);
-  color: #ffffff;
+  color: var(--color-ink-inverted);
   font-size: 13.5px;
   font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.2s var(--ease-apple);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
 }
 
 .btn-apple-primary:hover {
   background: var(--color-secondary);
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
@@ -3128,4 +3175,106 @@
   .guestbook-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ---------- Dark Mode Surface & Contrast Overrides ---------- */
+html[data-theme="dark"] .top-nav {
+  background: rgba(21, 23, 28, 0.84);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .top-nav__resume,
+html[data-theme="dark"] .top-nav__theme-btn,
+html[data-theme="dark"] .top-nav__menu-btn,
+html[data-theme="dark"] .btn-apple-ghost {
+  background: rgba(29, 32, 40, 0.9);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .mobile-nav-drawer {
+  background: rgba(21, 23, 28, 0.96);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"] .hero-editorial-muted {
+  color: #6f7488;
+}
+
+html[data-theme="dark"] .hero-editorial-title:hover .hero-editorial-muted {
+  color: #9fa5b8;
+}
+
+html[data-theme="dark"] .portrait-caption-pill {
+  background: rgba(20, 22, 28, 0.86);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .dna-card {
+  box-shadow: 7px 7px 0 0 #000000;
+}
+
+html[data-theme="dark"] .dna-card--soft {
+  background: #e2624c;
+}
+
+html[data-theme="dark"] .dna-card:hover,
+html[data-theme="dark"] .dna-card:focus-within {
+  box-shadow: 11px 11px 0 0 #000000;
+}
+
+html[data-theme="dark"] .capability-pill.is-active {
+  box-shadow: 0 0 0 2.5px #ffffff, 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .bento-card {
+  background: rgba(21, 23, 28, 0.92);
+}
+
+html[data-theme="dark"] .star-spotlight-wrap {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .orbit-pill {
+  background: rgba(29, 32, 40, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-ink);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="dark"] .orbit-pill:hover,
+html[data-theme="dark"] .orbit-pill.is-active {
+  background: #232732;
+  color: var(--color-primary);
+}
+
+html[data-theme="dark"] .star-highlight-row:hover,
+html[data-theme="dark"] .star-highlight-row.is-spotlighted {
+  background: #1d212a;
+}
+
+html[data-theme="dark"] .side-folder-flap {
+  background: rgba(21, 23, 28, 0.84);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .chooser-modal-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+html[data-theme="dark"] .chooser-modal-card {
+  background: rgba(21, 23, 28, 0.97);
+}
+
+html[data-theme="dark"] .chooser-option-card:hover {
+  background: #1f232d;
+}
+
+html[data-theme="dark"] .apple-folder-card {
+  box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="dark"] .custom-cursor.is-pill {
+  background: #ffffff;
+  color: #0a0a0a;
 }
