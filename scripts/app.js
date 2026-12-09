@@ -38,14 +38,20 @@
   }
 
   function renderFooter() {
+    var email = DATA.owner.email;
+    var mailHref = "mailto:" + escapeHtml(email) + "?subject=Hi%20Kanika";
     return (
       '<footer class="site-footer">' +
         '<div class="site-footer__inner">' +
           '<div>' +
             '<p class="site-footer__quote">“' + escapeHtml(DATA.owner.quote) + '”</p>' +
+            '<div class="footer-email-row">' +
+              '<a class="footer-email-link" href="' + mailHref + '" data-copy-email="' + escapeHtml(email) + '" data-cursor="external">' + escapeHtml(email) + ' ↗</a>' +
+              '<button type="button" class="footer-copy-btn" data-copy-only="' + escapeHtml(email) + '">Copy</button>' +
+            '</div>' +
           '</div>' +
           '<div class="footer-links-row">' +
-            '<a href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
+            '<a href="' + mailHref + '" data-copy-email="' + escapeHtml(email) + '">Email ↗</a>' +
             '<a href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
             '<a href="#/guestbook">Guestbook →</a>' +
             '<a href="#/">Top ↑</a>' +
@@ -1074,7 +1080,46 @@
     document.addEventListener("keydown", onEsc);
   }
 
+  function copyEmailToClipboard(email, triggerBtn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).catch(function () {});
+    }
+    if (triggerBtn) {
+      var prevText = triggerBtn.getAttribute("data-prev-text") || triggerBtn.textContent;
+      triggerBtn.setAttribute("data-prev-text", prevText);
+      triggerBtn.textContent = "Copied ✓";
+      triggerBtn.classList.add("is-copied");
+      setTimeout(function () {
+        triggerBtn.textContent = prevText;
+        triggerBtn.classList.remove("is-copied");
+      }, 1800);
+    }
+    var existing = document.getElementById("email-toast");
+    if (existing) existing.remove();
+    var toast = document.createElement("div");
+    toast.id = "email-toast";
+    toast.className = "email-toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = "Copied " + email + " ✓";
+    document.body.appendChild(toast);
+    setTimeout(function () {
+      toast.classList.add("is-leaving");
+      setTimeout(function () { toast.remove(); }, 260);
+    }, 2000);
+  }
+
   document.addEventListener("click", function (e) {
+    var copyOnlyBtn = e.target.closest("[data-copy-only]");
+    if (copyOnlyBtn) {
+      copyEmailToClipboard(copyOnlyBtn.getAttribute("data-copy-only"), copyOnlyBtn);
+      return;
+    }
+
+    var mailTrigger = e.target.closest("[data-copy-email]");
+    if (mailTrigger) {
+      copyEmailToClipboard(mailTrigger.getAttribute("data-copy-email"), null);
+    }
+
     var modalTrigger = e.target.closest("[data-side-modal]");
     if (modalTrigger) {
       openSideChooserModal(modalTrigger.getAttribute("data-side-modal"));

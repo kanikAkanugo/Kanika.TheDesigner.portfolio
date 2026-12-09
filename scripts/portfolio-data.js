@@ -8,7 +8,7 @@ window.PORTFOLIO_DATA = {
     fullName: "Kanika Kanugo",
     role: "UX/UI Designer",
     location: "Chandigarh, India",
-    email: "Kanika.knugoo@gmail.com",
+    email: "kanika.knugoo@gmail.com",
     linkedin: "https://www.linkedin.com/in/kanika-kanugo-638388286",
     linkedinDisplay: "linkedin.com/in/kanika-kanugo-638388286",
     heroYear: "2026",
