@@ -239,7 +239,7 @@
         var cardOpen = item.url
           ? '<a class="side-folder-card" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">'
           : hasMultiLinks
-            ? '<button type="button" class="side-folder-card side-folder-card--btn" data-side-modal="' + escapeHtml(item.id) + '">'
+            ? '<button type="button" class="side-folder-card side-folder-card--btn" data-side-modal="' + escapeHtml(item.id) + '" data-cursor="external">'
             : '<div class="side-folder-card">';
         var cardClose = item.url ? '</a>' : hasMultiLinks ? '</button>' : '</div>';
 
