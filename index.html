@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanika — UX/UI Designer</title>
+  <meta
+    name="description"
+    content="Kanika Kanugo — Multidisciplinary UX/UI Designer exploring research, interaction, systems thinking, visual craft, and AI."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Jersey+10&family=Jersey+15&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <!-- Subtle Apple/Google-clean custom cursor dot + hover ring -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__label"></span>
+  </div>
+
+  <!-- Minimal Floating Top Navigation Bar -->
+  <header class="top-nav-wrap" id="top-nav-wrap">
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a class="top-nav__brand" href="#/">
+        <span class="top-nav__star" aria-hidden="true">✸</span>
+        <span>Kanika</span>
+      </a>
+      <div class="top-nav__links">
+        <a href="#sec-about" data-anchor="sec-about">About</a>
+        <a href="#sec-side-hustle" data-anchor="sec-side-hustle">Craft</a>
+        <a href="#sec-projects" data-anchor="sec-projects">Projects</a>
+        <a href="#/guestbook">Guestbook</a>
+      </div>
+      <div class="top-nav__right">
+        <a
+          class="top-nav__resume"
+          href="assets/kanika-resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="external"
+        >Resume ↗</a>
+        <a class="top-nav__cta" href="mailto:Kanika.knugoo@gmail.com">Say Hi ↗</a>
+        <button
+          type="button"
+          class="top-nav__menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >☰</button>
+      </div>
+    </nav>
+    <div class="mobile-nav-drawer hidden" id="mobile-nav-drawer">
+      <a href="#sec-about" data-anchor="sec-about">About</a>
+      <a href="#sec-side-hustle" data-anchor="sec-side-hustle">Craft</a>
+      <a href="#sec-projects" data-anchor="sec-projects">Projects</a>
+      <a href="#/guestbook">Guestbook</a>
+      <a href="assets/kanika-resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
+    </div>
+  </header>
+
+  <!-- Main Routed View Container -->
+  <main id="app-root" class="app-root" tabindex="-1"></main>
+
+  <!-- Scripts (classic defer for full file:// and http://localhost compatibility) -->
+  <script defer src="scripts/portfolio-data.js"></script>
+  <script defer src="scripts/pet-and-cursor.js"></script>
+  <script defer src="scripts/app.js"></script>
+</body>
+</html>
