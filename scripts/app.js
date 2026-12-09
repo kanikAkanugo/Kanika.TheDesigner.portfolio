@@ -519,7 +519,7 @@
           var idx = Number(btn.getAttribute("data-dna-tab"));
           setActiveTab(idx);
           if (cards[idx]) {
-            cardsGrid.scrollTo({ left: cards[idx].offsetLeft - 24, behavior: "smooth" });
+            cardsGrid.scrollTo({ left: Math.max(0, cards[idx].offsetLeft - 4), behavior: "smooth" });
           }
         });
       });
@@ -531,7 +531,7 @@
           var bestIdx = 0;
           var bestDist = Infinity;
           cards.forEach(function (c, i) {
-            var dist = Math.abs((c.offsetLeft - 24) - cardsGrid.scrollLeft);
+            var dist = Math.abs((c.offsetLeft - 4) - cardsGrid.scrollLeft);
             if (dist < bestDist) {
               bestDist = dist;
               bestIdx = i;
