@@ -46,13 +46,13 @@ html[data-theme="dark"] {
   --color-surface: #15171c;
   --color-surface-muted: #1b1e25;
   --color-surface-subtle: #1d2028;
-  --color-border: rgba(255, 255, 255, 0.1);
-  --color-border-strong: rgba(255, 255, 255, 0.18);
-  --color-grid-line: rgba(255, 255, 255, 0.048);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-grid-line: rgba(255, 255, 255, 0.055);
 
   --color-ink: #f4f4f6;
-  --color-ink-secondary: #b4b7c2;
-  --color-ink-muted: #7f8494;
+  --color-ink-secondary: #c9cdd8;
+  --color-ink-muted: #a0a5b5;
   --color-ink-inverted: #0c0d10;
 }
 

@@ -43,6 +43,12 @@
 
     document.addEventListener("mouseleave", function () {
       cursor.classList.remove("is-visible", "is-pressed", "is-link", "is-pill");
+      if (labelEl) labelEl.textContent = "";
+    });
+
+    window.addEventListener("hashchange", function () {
+      cursor.classList.remove("is-pressed", "is-link", "is-pill");
+      if (labelEl) labelEl.textContent = "";
     });
   }
 
