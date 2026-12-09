@@ -11,6 +11,7 @@ window.PORTFOLIO_DATA = {
     email: "kanika.knugoo@gmail.com",
     linkedin: "https://www.linkedin.com/in/kanika-kanugo-638388286",
     linkedinDisplay: "linkedin.com/in/kanika-kanugo-638388286",
+    behance: "https://www.behance.net/kanikakanugo",
     heroYear: "2026",
     heroBadge: "UX/UI designer",
     quote: "Great products start with great taste, and the curiosity to make complexity disappear.",

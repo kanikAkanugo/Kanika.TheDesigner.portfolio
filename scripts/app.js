@@ -47,6 +47,7 @@
           '<div class="footer-links-row">' +
             '<a href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
             '<a href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
+            '<a href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Behance ↗</a>' +
             '<a href="#/guestbook">Guestbook →</a>' +
             '<a href="#/">Top ↑</a>' +
           '</div>' +
