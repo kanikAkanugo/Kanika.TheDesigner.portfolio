@@ -41,15 +41,19 @@
     return (
       '<footer class="site-footer">' +
         '<div class="site-footer__inner">' +
-          '<div>' +
+          '<div class="site-footer__brand">' +
             '<p class="site-footer__quote">“' + escapeHtml(DATA.owner.quote) + '”</p>' +
           '</div>' +
-          '<div class="footer-links-row">' +
-            '<a href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
-            '<a href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
-            '<a href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Behance ↗</a>' +
-            '<a href="#/guestbook">Guestbook →</a>' +
-            '<a href="#/">Top ↑</a>' +
+          '<div class="site-footer__actions">' +
+            '<div class="footer-cta-group" aria-label="Connect with Kanika">' +
+              '<a class="footer-cta-btn footer-cta-btn--primary" href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
+              '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
+              '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Behance ↗</a>' +
+            '</div>' +
+            '<div class="footer-meta-links">' +
+              '<a href="#/guestbook">Guestbook →</a>' +
+              '<a href="#/">Top ↑</a>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</footer>'

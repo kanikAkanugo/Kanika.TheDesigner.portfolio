@@ -2572,24 +2572,89 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--sun {
 }
 
 .site-footer__quote {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   max-width: 480px;
 }
 
-.footer-links-row {
+.site-footer__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--color-ink-secondary);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
 }
 
-.footer-links-row a:hover {
+.footer-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.footer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  min-height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s var(--ease-apple), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.footer-cta-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
   color: var(--color-primary);
+  box-shadow: 0 10px 22px rgba(255, 88, 59, 0.14);
+}
+
+.footer-cta-btn--primary {
+  background: var(--color-ink);
+  border-color: transparent;
+  color: var(--color-ink-inverted);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.footer-cta-btn--primary:hover {
+  background: var(--color-secondary);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(255, 61, 27, 0.24);
+}
+
+.footer-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.footer-meta-links a:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 860px) {
+  .site-footer__actions {
+    align-items: flex-start;
+  }
+
+  .footer-cta-group {
+    justify-content: flex-start;
+  }
 }
 
 /* ---------- Case Study Page (#/work/:slug) ---------- */
@@ -3189,7 +3254,8 @@ html[data-theme="dark"] .top-nav {
 html[data-theme="dark"] .top-nav__resume,
 html[data-theme="dark"] .top-nav__theme-btn,
 html[data-theme="dark"] .top-nav__menu-btn,
-html[data-theme="dark"] .btn-apple-ghost {
+html[data-theme="dark"] .btn-apple-ghost,
+html[data-theme="dark"] .footer-cta-btn:not(.footer-cta-btn--primary) {
   background: rgba(29, 32, 40, 0.92);
   border-color: rgba(255, 255, 255, 0.22);
   color: var(--color-ink);
@@ -3198,7 +3264,8 @@ html[data-theme="dark"] .btn-apple-ghost {
 html[data-theme="dark"] .top-nav__resume:hover,
 html[data-theme="dark"] .top-nav__theme-btn:hover,
 html[data-theme="dark"] .top-nav__menu-btn:hover,
-html[data-theme="dark"] .btn-apple-ghost:hover {
+html[data-theme="dark"] .btn-apple-ghost:hover,
+html[data-theme="dark"] .footer-cta-btn:not(.footer-cta-btn--primary):hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
