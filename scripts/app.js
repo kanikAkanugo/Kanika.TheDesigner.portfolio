@@ -255,7 +255,7 @@
             cardOpen +
               '<div class="side-folder-media side-folder-media--' + escapeHtml(item.id) + '">' + imgs + '</div>' +
               '<div class="side-folder-flap">' +
-                '<h3>' + escapeHtml(item.title) + (item.url || hasMultiLinks ? ' <span style="font-size:14px;opacity:0.65;">↗</span>' : '') + '</h3>' +
+                '<h3>' + escapeHtml(item.title) + (item.url || hasMultiLinks ? '&nbsp;<span style="font-size:14px;opacity:0.65;white-space:nowrap;">↗</span>' : '') + '</h3>' +
                 '<p>' + escapeHtml(item.subtitle) + '</p>' +
               '</div>' +
             cardClose +
@@ -870,9 +870,9 @@
         '</div>' +
         '<div class="case-meta-strip">' + metricsHtml + '</div>' +
         sectionsHtml +
-        '<a class="bento-card" href="#/work/' + escapeHtml(nextProj.slug) + '" data-cursor="case-study" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;">' +
-          '<div><div style="font-size:11px;color:var(--color-ink-muted);">NEXT PROJECT</div><strong style="font-size:20px;">' + escapeHtml(nextProj.number) + ' ' + escapeHtml(nextProj.title) + '</strong></div>' +
-          '<span style="color:var(--color-primary);font-weight:600;">Read next →</span>' +
+        '<a class="bento-card" href="#/work/' + escapeHtml(nextProj.slug) + '" data-cursor="case-study" style="margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:16px;">' +
+          '<div><div style="font-size:11px;color:var(--color-ink-muted);">NEXT PROJECT</div><strong style="font-size:19px;">' + escapeHtml(nextProj.number) + ' ' + escapeHtml(nextProj.title) + '</strong></div>' +
+          '<span style="color:var(--color-primary);font-weight:600;white-space:nowrap;flex-shrink:0;">Read next →</span>' +
         '</a>' +
       '</article>' +
       renderFooter();

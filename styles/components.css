@@ -1684,6 +1684,12 @@
     height: auto;
   }
 
+  .star-spotlight-title {
+    font-size: 13.5px;
+    max-width: 102px;
+    text-shadow: 0 1px 4px rgba(170, 24, 0, 0.45);
+  }
+
   .star-orbit-ring {
     width: 204px;
     height: 204px;
@@ -1830,9 +1836,10 @@
 
 .side-img--laptop {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   top: 10px;
-  transform: translateX(-50%);
   height: 210px;
   width: auto;
   object-fit: contain;
@@ -2036,7 +2043,13 @@
 @media (max-width: 860px) {
   .side-hustle-grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 50px;
+    row-gap: 48px;
+  }
+
+  .side-card-wrap {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
   }
 }
 
@@ -2193,9 +2206,10 @@
 
 .folder-img--croma {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   top: 6px;
-  transform: translateX(-50%);
   height: 196px;
   width: auto;
   object-fit: contain;
@@ -2204,8 +2218,9 @@
 
 .croma-folder-sheen {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   width: 96px;
   height: 22px;
   border-radius: 999px;
@@ -2236,9 +2251,10 @@
 
 .folder-img--metro {
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   top: -6px;
-  transform: translateX(-50%);
   width: 215px;
   height: auto;
   animation: metroFolderGlide 3.8s var(--ease-apple) infinite;
@@ -2361,9 +2377,9 @@
 }
 
 @keyframes cromaFolderFloat {
-  0%, 100% { transform: translate(-50%, 0); }
-  35% { transform: translate(-50%, -5px) scale(1.02); }
-  75% { transform: translate(-50%, 0); }
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-5px) scale(1.02); }
+  75% { transform: translateY(0); }
 }
 
 @keyframes cromaHeroFloat {
@@ -2386,8 +2402,8 @@
 }
 
 @keyframes metroFolderGlide {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, -4px) scale(1.015); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px) scale(1.015); }
 }
 
 @keyframes metroHeroGlide {
@@ -3044,16 +3060,55 @@
 @media (max-width: 760px) {
   .portfolio-main {
     gap: 52px;
-    padding: 16px 16px 64px;
+    padding: 16px 18px 64px;
+  }
+
+  .portrait-stage {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .portrait-arch-card {
+    max-width: 100%;
+    aspect-ratio: 4 / 3.2;
+    border-radius: 24px;
+  }
+
+  .side-card-wrap,
+  .project-folder-col {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .apple-folder-card {
+    height: 310px;
+    border-radius: 30px;
+  }
+
+  .case-study-wrap {
+    padding: 24px 18px 64px;
+  }
+
+  .case-hero-banner {
+    padding: 24px 18px;
+    gap: 22px;
+  }
+
+  .case-hero-visuals {
+    max-height: 250px;
+  }
+
+  .croma-hero-badge,
+  .metro-hero-badge,
+  .courier-hero-badge,
+  .pharma-hero-verified {
+    top: 4px;
+    right: 4px;
   }
 }
 
 @media (max-width: 600px) {
-  .portrait-arch-card {
-    aspect-ratio: 4 / 3;
-    border-radius: 22px;
-  }
-
   .portrait-star-accent {
     right: 6px;
     bottom: -10px;
@@ -3079,12 +3134,7 @@
   }
 
   .bento-card {
-    padding: 20px;
-  }
-
-  .apple-folder-card {
-    height: 270px;
-    border-radius: 26px;
+    padding: 18px;
   }
 
   .project-index-num {
@@ -3092,7 +3142,7 @@
   }
 
   .site-footer {
-    padding: 36px 16px;
+    padding: 36px 18px;
   }
 }
 
