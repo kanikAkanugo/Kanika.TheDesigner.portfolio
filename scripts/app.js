@@ -46,14 +46,11 @@
           '</div>' +
           '<div class="site-footer__actions">' +
             '<div class="footer-cta-group" aria-label="Connect with Kanika">' +
-              '<a class="footer-cta-btn footer-cta-btn--primary" href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
+              '<a class="footer-cta-btn" href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
               '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
               '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Behance ↗</a>' +
             '</div>' +
-            '<div class="footer-meta-links">' +
-              '<a href="#/guestbook">Guestbook →</a>' +
-              '<a href="#/">Top ↑</a>' +
-            '</div>' +
+            '<button type="button" class="footer-top-btn" data-scroll-top="true" aria-label="Back to top">Top ↑</button>' +
           '</div>' +
         '</div>' +
       '</footer>'
@@ -1080,6 +1077,11 @@
   }
 
   document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-scroll-top]")) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     var modalTrigger = e.target.closest("[data-side-modal]");
     if (modalTrigger) {
       openSideChooserModal(modalTrigger.getAttribute("data-side-modal"));
