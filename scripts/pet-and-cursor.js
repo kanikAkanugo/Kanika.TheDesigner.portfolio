@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Clean Apple-Minimal Custom Cursor (No Mascot Clutter)
+   Pixel Pointer Cursor (from Figma Design) + Contextual Hover Badge
    ========================================================================== */
 
 (function () {
@@ -12,8 +12,7 @@
     var labelEl = cursor.querySelector(".custom-cursor__label");
 
     window.addEventListener("mousemove", function (e) {
-      cursor.style.left = e.clientX + "px";
-      cursor.style.top = e.clientY + "px";
+      cursor.style.transform = "translate3d(" + e.clientX + "px, " + e.clientY + "px, 0)";
       cursor.classList.add("is-visible");
 
       var target = e.target.closest("[data-cursor], a, button");
@@ -34,8 +33,16 @@
       }
     });
 
+    window.addEventListener("mousedown", function () {
+      cursor.classList.add("is-pressed");
+    });
+
+    window.addEventListener("mouseup", function () {
+      cursor.classList.remove("is-pressed");
+    });
+
     document.addEventListener("mouseleave", function () {
-      cursor.classList.remove("is-visible");
+      cursor.classList.remove("is-visible", "is-pressed");
     });
   }
 
