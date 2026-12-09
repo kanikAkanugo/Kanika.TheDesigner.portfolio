@@ -2,7 +2,7 @@
    Component Styles — Apple / Google Minimalism + Kanika's Figma PORT DNA
    ========================================================================== */
 
-/* ---------- Trailing Magnetic Coral Star Cursor ---------- */
+/* ---------- Coral Star Cursor (✸) + Precision Center Dot ---------- */
 .custom-cursor {
   position: fixed;
   top: 0;
@@ -11,12 +11,7 @@
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-100px, -100px, 0);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: var(--radius-pill);
-  color: var(--color-primary);
-  transition: opacity 0.2s ease, background-color 0.2s var(--ease-apple), padding 0.2s var(--ease-apple), box-shadow 0.2s ease;
+  transition: opacity 0.16s ease;
   will-change: transform;
 }
 
@@ -24,46 +19,63 @@
   opacity: 1;
 }
 
-.custom-cursor__star {
-  width: 15px;
-  height: 15px;
+.custom-cursor__star-wrap {
+  position: relative;
   display: block;
-  flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(255, 88, 59, 0.28));
-  transition: transform 0.24s var(--ease-spring), width 0.2s ease, height 0.2s ease;
-}
-
-.custom-cursor.is-link .custom-cursor__star {
-  transform: rotate(45deg) scale(1.22);
-}
-
-.custom-cursor.is-pressed .custom-cursor__star {
-  transform: rotate(22deg) scale(0.84);
-}
-
-.custom-cursor.is-pill {
-  padding: 5px 11px 5px 9px;
-  background: var(--color-ink);
-  color: var(--color-ink-inverted);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.custom-cursor.is-pill .custom-cursor__star {
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
   color: var(--color-primary);
-  filter: none;
-  transform: rotate(45deg);
+  filter: drop-shadow(0 2px 6px rgba(255, 88, 59, 0.3));
+  transition: transform 0.22s var(--ease-spring);
+}
+
+.custom-cursor__star {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.custom-cursor__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.is-link .custom-cursor__star-wrap {
+  transform: rotate(45deg) scale(1.25);
+}
+
+.custom-cursor.is-pill .custom-cursor__star-wrap {
+  transform: rotate(45deg) scale(1.12);
+}
+
+.custom-cursor.is-pressed .custom-cursor__star-wrap {
+  transform: rotate(22deg) scale(0.84);
 }
 
 .custom-cursor__label {
   display: none;
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-ink-inverted);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
   white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .custom-cursor.is-pill .custom-cursor__label {
