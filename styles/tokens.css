@@ -40,28 +40,20 @@
   --container-max: 1180px;
 }
 
-html[data-theme="canvas"] {
-  color-scheme: light;
-  --color-bg: #ededea;
-  --color-surface: #ffffff;
-  --color-surface-muted: #e5e5e1;
-  --color-surface-subtle: #f7f7f4;
-  --color-border: rgba(17, 17, 19, 0.13);
-  --color-border-strong: rgba(17, 17, 19, 0.24);
-  --color-grid-line: rgba(17, 17, 19, 0.055);
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0c0d10;
+  --color-surface: #15171c;
+  --color-surface-muted: #1b1e25;
+  --color-surface-subtle: #1d2028;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-grid-line: rgba(255, 255, 255, 0.055);
 
-  --color-ink: #111113;
-  --color-ink-secondary: #3f3f46;
-  --color-ink-muted: #686870;
-  --color-ink-inverted: #ffffff;
-}
-
-html[data-theme="canvas"] body {
-  background-image:
-    radial-gradient(circle, rgba(17, 17, 19, 0.16) 1px, transparent 1px),
-    linear-gradient(to right, rgba(17, 17, 19, 0.048) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 19, 0.048) 1px, transparent 1px);
-  background-size: 24px 24px, 96px 96px, 96px 96px;
+  --color-ink: #f4f4f6;
+  --color-ink-secondary: #c9cdd8;
+  --color-ink-muted: #a0a5b5;
+  --color-ink-inverted: #0c0d10;
 }
 
 *,

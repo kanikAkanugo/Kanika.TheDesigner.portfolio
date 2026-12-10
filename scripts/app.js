@@ -1125,28 +1125,28 @@
     if (!btn) return;
 
     function syncThemeUi() {
-      var isCanvas = document.documentElement.getAttribute("data-theme") === "canvas";
-      btn.setAttribute("aria-checked", isCanvas ? "true" : "false");
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-checked", isDark ? "true" : "false");
       btn.setAttribute(
         "aria-label",
-        isCanvas ? "Switch to Studio Showcase mode" : "Switch to Designer Canvas mode"
+        isDark ? "Switch to light mode" : "Switch to dark mode"
       );
       btn.setAttribute(
         "title",
-        isCanvas ? "Switch to Studio Showcase mode" : "Switch to Designer Canvas mode"
+        isDark ? "Switch to light mode" : "Switch to dark mode"
       );
     }
 
     syncThemeUi();
 
     btn.addEventListener("click", function () {
-      var nextCanvas = document.documentElement.getAttribute("data-theme") !== "canvas";
-      if (nextCanvas) {
-        document.documentElement.setAttribute("data-theme", "canvas");
-        try { localStorage.setItem("kanika_theme", "canvas"); } catch (e) {}
+      var nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("kanika_theme", "dark"); } catch (e) {}
       } else {
         document.documentElement.removeAttribute("data-theme");
-        try { localStorage.setItem("kanika_theme", "studio"); } catch (e) {}
+        try { localStorage.setItem("kanika_theme", "light"); } catch (e) {}
       }
       syncThemeUi();
     });
