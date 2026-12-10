@@ -21,8 +21,8 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem("kanika_theme") === "dark") {
-          document.documentElement.setAttribute("data-theme", "dark");
+        if (localStorage.getItem("kanika_theme") === "blueprint") {
+          document.documentElement.setAttribute("data-theme", "blueprint");
         }
       } catch (e) {}
     })();
@@ -66,17 +66,19 @@
           type="button"
           class="top-nav__theme-btn"
           id="theme-toggle-btn"
-          aria-label="Switch to dark mode"
-          aria-pressed="false"
-          title="Toggle dark mode"
+          role="switch"
+          aria-checked="false"
+          aria-label="Switch to Figma Blueprint mode"
+          title="Switch to Figma Blueprint mode"
         >
-          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-          </svg>
+          <span class="theme-switch__thumb" aria-hidden="true">
+            <svg class="theme-icon theme-icon--studio" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M32 4 L38 22 L56 12 L42 28 L60 32 L42 36 L56 52 L38 42 L32 60 L26 42 L8 52 L22 36 L4 32 L22 28 L8 12 L26 22 Z" />
+            </svg>
+            <svg class="theme-icon theme-icon--blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3v18M17 3v18M3 7h18M3 17h18" />
+            </svg>
+          </span>
         </button>
         <button
           type="button"
