@@ -21,8 +21,8 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem("kanika_theme") === "blueprint") {
-          document.documentElement.setAttribute("data-theme", "blueprint");
+        if (localStorage.getItem("kanika_theme") === "canvas") {
+          document.documentElement.setAttribute("data-theme", "canvas");
         }
       } catch (e) {}
     })();
@@ -68,14 +68,14 @@
           id="theme-toggle-btn"
           role="switch"
           aria-checked="false"
-          aria-label="Switch to Figma Blueprint mode"
-          title="Switch to Figma Blueprint mode"
+          aria-label="Switch to Designer Canvas mode"
+          title="Switch to Designer Canvas mode"
         >
           <span class="theme-switch__thumb" aria-hidden="true">
             <svg class="theme-icon theme-icon--studio" viewBox="0 0 64 64" fill="currentColor">
               <path d="M32 4 L38 22 L56 12 L42 28 L60 32 L42 36 L56 52 L38 42 L32 60 L26 42 L8 52 L22 36 L4 32 L22 28 L8 12 L26 22 Z" />
             </svg>
-            <svg class="theme-icon theme-icon--blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="theme-icon theme-icon--canvas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7 3v18M17 3v18M3 7h18M3 17h18" />
             </svg>
           </span>

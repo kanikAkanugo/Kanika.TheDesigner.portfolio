@@ -1125,25 +1125,25 @@
     if (!btn) return;
 
     function syncThemeUi() {
-      var isBlueprint = document.documentElement.getAttribute("data-theme") === "blueprint";
-      btn.setAttribute("aria-checked", isBlueprint ? "true" : "false");
+      var isCanvas = document.documentElement.getAttribute("data-theme") === "canvas";
+      btn.setAttribute("aria-checked", isCanvas ? "true" : "false");
       btn.setAttribute(
         "aria-label",
-        isBlueprint ? "Switch to Studio light mode" : "Switch to Figma Blueprint mode"
+        isCanvas ? "Switch to Studio Showcase mode" : "Switch to Designer Canvas mode"
       );
       btn.setAttribute(
         "title",
-        isBlueprint ? "Switch to Studio light mode" : "Switch to Figma Blueprint mode"
+        isCanvas ? "Switch to Studio Showcase mode" : "Switch to Designer Canvas mode"
       );
     }
 
     syncThemeUi();
 
     btn.addEventListener("click", function () {
-      var nextBlueprint = document.documentElement.getAttribute("data-theme") !== "blueprint";
-      if (nextBlueprint) {
-        document.documentElement.setAttribute("data-theme", "blueprint");
-        try { localStorage.setItem("kanika_theme", "blueprint"); } catch (e) {}
+      var nextCanvas = document.documentElement.getAttribute("data-theme") !== "canvas";
+      if (nextCanvas) {
+        document.documentElement.setAttribute("data-theme", "canvas");
+        try { localStorage.setItem("kanika_theme", "canvas"); } catch (e) {}
       } else {
         document.documentElement.removeAttribute("data-theme");
         try { localStorage.setItem("kanika_theme", "studio"); } catch (e) {}
