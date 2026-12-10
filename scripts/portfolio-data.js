@@ -191,6 +191,7 @@ window.PORTFOLIO_DATA = {
       id: "vibe",
       title: "Vibe Coding",
       subtitle: "Lovable, Replit, Emergent",
+      url: "https://kanika-kango-folio.lovable.app/",
       images: [
         { src: "assets/side-vibe.png", className: "side-img--vibe-1" },
         { src: "assets/side-vibe-2.png", className: "side-img--vibe-2" }
