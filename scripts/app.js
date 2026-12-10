@@ -37,21 +37,98 @@
     );
   }
 
+  function renderFooterIpadHtml() {
+    if (!DATA.soundtrack || !DATA.soundtrack.tracks || !DATA.soundtrack.tracks.length) return "";
+    var tracks = DATA.soundtrack.tracks;
+    var first = tracks[0];
+    var queueHtml = tracks
+      .map(function (t, i) {
+        return (
+          '<button type="button" class="ipad-queue-item' + (i === 0 ? ' is-active' : '') + '" data-ipad-track="' + i + '">' +
+            '<span class="ipad-queue-idx">0' + (i + 1) + '</span>' +
+            '<span class="ipad-queue-meta">' +
+              '<span class="ipad-queue-title">' + escapeHtml(t.title) + '</span>' +
+              '<span class="ipad-queue-artist">' + escapeHtml(t.artist) + '</span>' +
+            '</span>' +
+          '</button>'
+        );
+      })
+      .join("");
+
+    var playlistActionHtml = DATA.soundtrack.playlistUrl
+      ? '<a class="ipad-playlist-btn" href="' + escapeHtml(DATA.soundtrack.playlistUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">STEAL MY APPLE MUSIC ♫</a>'
+      : '<button type="button" class="ipad-playlist-btn" id="ipad-steal-btn">STEAL MY APPLE MUSIC ♫</button>';
+
+    return (
+      '<div class="site-footer__ipad-col">' +
+        '<div class="ipad-device" id="ipad-device" data-playing="false" aria-label="Kanika iPad Apple Music Player">' +
+          '<span class="ipad-camera" aria-hidden="true"></span>' +
+          '<div class="ipad-screen">' +
+            '<div class="ipad-music-app">' +
+              '<aside class="ipad-music-sidebar">' +
+                '<div class="ipad-music-brand">' +
+                  '<span class="ipad-apple-logo" aria-hidden="true"></span>' +
+                  '<span>Music</span>' +
+                  '<span class="ipad-live-dot" aria-hidden="true"></span>' +
+                '</div>' +
+                '<div class="ipad-queue-label">UP NEXT · IPAD</div>' +
+                '<div class="ipad-queue-list" id="ipad-queue-list">' + queueHtml + '</div>' +
+              '</aside>' +
+              '<div class="ipad-music-stage">' +
+                '<div class="ipad-stage-top">' +
+                  '<div class="ipad-now-cover" id="ipad-now-cover" style="background:' + escapeHtml(first.coverBg) + ';">' +
+                    '<span class="ipad-cover-star" aria-hidden="true">✸</span>' +
+                    '<span class="ipad-cover-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+                  '</div>' +
+                  '<div class="ipad-now-info">' +
+                    '<div class="ipad-now-badge" id="ipad-now-mood">' + escapeHtml(first.mood) + '</div>' +
+                    '<div class="ipad-now-title" id="ipad-now-title">' + escapeHtml(first.title) + '</div>' +
+                    '<div class="ipad-now-artist" id="ipad-now-artist">' + escapeHtml(first.artist) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="ipad-progress-wrap">' +
+                  '<div class="ipad-scrub-track" id="ipad-scrub-track" role="slider" aria-label="Seek track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">' +
+                    '<div class="ipad-scrub-fill" id="ipad-scrub-fill" style="width:0%;"></div>' +
+                  '</div>' +
+                  '<div class="ipad-scrub-times">' +
+                    '<span id="ipad-time-elapsed">0:00</span>' +
+                    '<span id="ipad-time-rem">-' + Math.floor(first.durationSec / 60) + ':' + (first.durationSec % 60 < 10 ? '0' : '') + (first.durationSec % 60) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="ipad-controls-row">' +
+                  '<button type="button" class="ipad-ctrl-btn ipad-ctrl-btn--sm" id="ipad-btn-shuffle" aria-label="Shuffle track">↻</button>' +
+                  '<button type="button" class="ipad-ctrl-btn" id="ipad-btn-prev" aria-label="Previous track">⏮</button>' +
+                  '<button type="button" class="ipad-ctrl-btn ipad-ctrl-btn--play" id="ipad-btn-play" aria-label="Play or pause">▶</button>' +
+                  '<button type="button" class="ipad-ctrl-btn" id="ipad-btn-next" aria-label="Next track">⏭</button>' +
+                  '<span class="ipad-audio-badge" id="ipad-audio-badge"></span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ipad-home-bar" aria-hidden="true"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="footer-ipad-bar">' +
+          playlistActionHtml +
+          '<button type="button" class="footer-top-btn" data-scroll-top="true" aria-label="Back to top">Top ↑</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderFooter() {
     return (
       '<footer class="site-footer">' +
-        '<div class="site-footer__inner">' +
-          '<div class="site-footer__brand">' +
+        '<div class="site-footer__inner site-footer__inner--ipad">' +
+          '<div class="site-footer__brand-col">' +
+            '<div class="site-footer__eyebrow">LET\'S BUILD SOMETHING THOUGHTFUL</div>' +
             '<p class="site-footer__quote">“' + escapeHtml(DATA.owner.quote) + '”</p>' +
-          '</div>' +
-          '<div class="site-footer__actions">' +
             '<div class="footer-cta-group" aria-label="Connect with Kanika">' +
               '<a class="footer-cta-btn" href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
               '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
               '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Behance ↗</a>' +
             '</div>' +
-            '<button type="button" class="footer-top-btn" data-scroll-top="true" aria-label="Back to top">Top ↑</button>' +
           '</div>' +
+          renderFooterIpadHtml() +
         '</div>' +
       '</footer>'
     );
@@ -309,62 +386,6 @@
       .join("") +
       '<span class="hero-k-letter hero-k-dot" style="--li:6;" id="hero-k-dot"><span class="hero-k-char">.</span></span>';
 
-    var soundtrackHtml = "";
-    if (DATA.soundtrack && DATA.soundtrack.tracks && DATA.soundtrack.tracks.length) {
-      var firstTrack = DATA.soundtrack.tracks[0];
-      var trackPillsHtml = DATA.soundtrack.tracks
-        .map(function (t, tIdx) {
-          return (
-            '<button type="button" class="soundtrack-chip' + (tIdx === 0 ? ' is-active' : '') + '" data-ipod-pick="' + tIdx + '">' +
-              '<span class="soundtrack-chip__num">0' + (tIdx + 1) + '</span>' +
-              '<span>' + escapeHtml(t.title) + '</span>' +
-            '</button>'
-          );
-        })
-        .join("");
-
-      var playlistActionHtml = DATA.soundtrack.playlistUrl
-        ? '<a class="ipod-playlist-btn" href="' + escapeHtml(DATA.soundtrack.playlistUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">STEAL MY PLAYLIST ♫</a>'
-        : '<button type="button" class="ipod-playlist-btn" id="ipod-steal-btn">STEAL MY PLAYLIST ♫</button>';
-
-      soundtrackHtml =
-        '<div class="soundtrack-bento" id="soundtrack-bento">' +
-          '<div class="ipod-stage">' +
-            '<div class="ipod-device" id="ipod-device" data-playing="false">' +
-              '<div class="ipod-screen is-backlit" id="ipod-screen">' +
-                '<div class="ipod-status-bar">' +
-                  '<span class="ipod-status-play" id="ipod-status-play">▶</span>' +
-                  '<span class="ipod-status-title" id="ipod-status-title">All Songs</span>' +
-                  '<span class="ipod-battery" aria-hidden="true"><span class="ipod-battery__fill"></span></span>' +
-                '</div>' +
-                '<div class="ipod-lcd-body" id="ipod-lcd-body"></div>' +
-              '</div>' +
-              '<div class="ipod-wheel" id="ipod-wheel" aria-label="iPod Click Wheel">' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--top" id="ipod-btn-menu" aria-label="iPod Menu">MENU</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--left" id="ipod-btn-prev" aria-label="Previous track or scroll up">⏮</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--right" id="ipod-btn-next" aria-label="Next track or scroll down">⏭</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--bottom" id="ipod-btn-play" aria-label="Play or pause">▶⏸</button>' +
-                '<button type="button" class="ipod-center-btn" id="ipod-btn-select" aria-label="Select item"></button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="soundtrack-copy">' +
-            '<div class="soundtrack-eyebrow">' + escapeHtml(DATA.soundtrack.eyebrow) + '</div>' +
-            '<h3 class="soundtrack-title">' + escapeHtml(DATA.soundtrack.heading) + '</h3>' +
-            '<p class="soundtrack-desc">' + escapeHtml(DATA.soundtrack.note) + '</p>' +
-            '<div class="soundtrack-now-pill">' +
-              '<span class="soundtrack-eq" id="soundtrack-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-              '<span id="soundtrack-now-label">' + escapeHtml(firstTrack.title + ' — ' + firstTrack.artist) + '</span>' +
-            '</div>' +
-            '<div class="soundtrack-chips" id="soundtrack-chips">' + trackPillsHtml + '</div>' +
-            '<div class="soundtrack-actions">' +
-              playlistActionHtml +
-              '<button type="button" class="btn-apple-ghost" id="ipod-shuffle-btn">↻ Shuffle</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-    }
-
     appRoot.innerHTML =
       '<div class="portfolio-main">' +
         '<!-- Section 1: Kinetic Open Editorial Hero (Kanika) -->' +
@@ -455,7 +476,6 @@
             '</div>' +
           '</div>' +
           '<div class="side-hustle-grid">' + sideHustlesHtml + '</div>' +
-          soundtrackHtml +
         '</section>' +
 
         '<!-- Section 7: Slide 7 Selected Projects -->' +
@@ -476,7 +496,6 @@
     initCapabilityPills();
     initLinkedInCard();
     initStarOrbitHub();
-    initIpodPlayer();
   }
 
   function initDnaCards() {
@@ -819,31 +838,35 @@
     });
   }
 
-  var cleanupIpod = null;
+  var cleanupIpadPlayer = null;
 
-  function initIpodPlayer() {
-    if (cleanupIpod) {
-      cleanupIpod();
-      cleanupIpod = null;
+  function initIpadMusicPlayer() {
+    if (cleanupIpadPlayer) {
+      cleanupIpadPlayer();
+      cleanupIpadPlayer = null;
     }
 
-    var deviceEl = document.getElementById("ipod-device");
-    var screenEl = document.getElementById("ipod-screen");
-    var titleEl = document.getElementById("ipod-status-title");
-    var statusPlayEl = document.getElementById("ipod-status-play");
-    var lcdBody = document.getElementById("ipod-lcd-body");
-    var wheelEl = document.getElementById("ipod-wheel");
-    var nowLabel = document.getElementById("soundtrack-now-label");
-    var chipsWrap = document.getElementById("soundtrack-chips");
-    if (!deviceEl || !screenEl || !lcdBody || !DATA.soundtrack || !DATA.soundtrack.tracks) return;
+    var deviceEl = document.getElementById("ipad-device");
+    var queueWrap = document.getElementById("ipad-queue-list");
+    var coverEl = document.getElementById("ipad-now-cover");
+    var moodEl = document.getElementById("ipad-now-mood");
+    var titleEl = document.getElementById("ipad-now-title");
+    var artistEl = document.getElementById("ipad-now-artist");
+    var scrubTrack = document.getElementById("ipad-scrub-track");
+    var scrubFill = document.getElementById("ipad-scrub-fill");
+    var elapsedEl = document.getElementById("ipad-time-elapsed");
+    var remEl = document.getElementById("ipad-time-rem");
+    var playBtn = document.getElementById("ipad-btn-play");
+    var prevBtn = document.getElementById("ipad-btn-prev");
+    var nextBtn = document.getElementById("ipad-btn-next");
+    var shuffleBtn = document.getElementById("ipad-btn-shuffle");
+    var stealBtn = document.getElementById("ipad-steal-btn");
+
+    if (!deviceEl || !DATA.soundtrack || !DATA.soundtrack.tracks) return;
 
     var tracks = DATA.soundtrack.tracks;
-    var view = "songs"; // "home" | "songs" | "nowPlaying"
-    var homeItems = ["Music", "Now Playing", "Shuffle Songs", "Backlight"];
-    var homeIdx = 0;
     var songIdx = 0;
     var playing = false;
-    var backlit = true;
     var elapsedSec = 0;
     var tickTimer = null;
     var audioCtx = null;
@@ -887,70 +910,26 @@
       } catch (e) {}
     }
 
-    function syncCompanionUi() {
-      var t = tracks[songIdx];
+    function renderIpadUi() {
+      var cur = tracks[songIdx];
+      var pct = Math.min(100, Math.round((elapsedSec / cur.durationSec) * 100));
+      var rem = Math.max(0, cur.durationSec - elapsedSec);
+
       deviceEl.setAttribute("data-playing", playing ? "true" : "false");
-      if (statusPlayEl) statusPlayEl.textContent = playing ? "▶" : "❚❚";
-      if (nowLabel) nowLabel.textContent = t.title + " — " + t.artist;
-      if (chipsWrap) {
-        chipsWrap.querySelectorAll(".soundtrack-chip").forEach(function (chip, idx) {
-          chip.classList.toggle("is-active", idx === songIdx);
+      if (playBtn) playBtn.textContent = playing ? "❚❚" : "▶";
+      if (coverEl) coverEl.style.background = cur.coverBg;
+      if (moodEl) moodEl.textContent = cur.mood;
+      if (titleEl) titleEl.textContent = cur.title;
+      if (artistEl) artistEl.textContent = cur.artist;
+      if (scrubFill) scrubFill.style.width = pct + "%";
+      if (scrubTrack) scrubTrack.setAttribute("aria-valuenow", String(pct));
+      if (elapsedEl) elapsedEl.textContent = formatTime(elapsedSec);
+      if (remEl) remEl.textContent = "-" + formatTime(rem);
+
+      if (queueWrap) {
+        queueWrap.querySelectorAll(".ipad-queue-item").forEach(function (btn, idx) {
+          btn.classList.toggle("is-active", idx === songIdx);
         });
-      }
-    }
-
-    function renderLcd() {
-      screenEl.classList.toggle("is-backlit", backlit);
-      syncCompanionUi();
-
-      if (view === "home") {
-        titleEl.textContent = "iPod";
-        lcdBody.innerHTML =
-          '<div class="ipod-menu-list">' +
-            homeItems
-              .map(function (label, i) {
-                var extra = label === "Backlight" ? (backlit ? "On" : "Off") : "›";
-                return (
-                  '<button type="button" class="ipod-menu-row' + (i === homeIdx ? ' is-selected' : '') + '" data-home-row="' + i + '">' +
-                    '<span>' + escapeHtml(label) + '</span><span>' + extra + '</span>' +
-                  '</button>'
-                );
-              })
-              .join("") +
-          '</div>';
-      } else if (view === "songs") {
-        titleEl.textContent = "All Songs";
-        lcdBody.innerHTML =
-          '<div class="ipod-menu-list">' +
-            tracks
-              .map(function (tr, i) {
-                return (
-                  '<button type="button" class="ipod-menu-row' + (i === songIdx ? ' is-selected' : '') + '" data-song-row="' + i + '">' +
-                    '<span class="ipod-menu-row__text">' + escapeHtml(tr.title + ' — ' + tr.artist) + '</span>' +
-                    '<span>' + (i === songIdx && playing ? '♫' : '›') + '</span>' +
-                  '</button>'
-                );
-              })
-              .join("") +
-          '</div>';
-      } else {
-        var cur = tracks[songIdx];
-        var pct = Math.min(100, Math.round((elapsedSec / cur.durationSec) * 100));
-        var rem = Math.max(0, cur.durationSec - elapsedSec);
-        titleEl.textContent = "Now Playing";
-        lcdBody.innerHTML =
-          '<div class="ipod-now-view">' +
-            '<div class="ipod-now-count">' + (songIdx + 1) + ' of ' + tracks.length + ' · ' + escapeHtml(cur.mood) + '</div>' +
-            '<div class="ipod-now-main">' +
-              '<div class="ipod-now-cover" style="background:' + escapeHtml(cur.coverBg) + ';"><span>✸</span></div>' +
-              '<div class="ipod-now-meta">' +
-                '<div class="ipod-now-song">' + escapeHtml(cur.title) + '</div>' +
-                '<div class="ipod-now-artist">' + escapeHtml(cur.artist) + '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="ipod-scrub-track"><div class="ipod-scrub-fill" style="width:' + pct + '%;"></div></div>' +
-            '<div class="ipod-scrub-times"><span>' + formatTime(elapsedSec) + '</span><span>-' + formatTime(rem) + '</span></div>' +
-          '</div>';
       }
     }
 
@@ -972,107 +951,54 @@
             elapsedSec = 0;
             songIdx = (songIdx + 1) % tracks.length;
           }
-          renderLcd();
+          renderIpadUi();
         }, 1000);
       }
-      renderLcd();
+      renderIpadUi();
     }
 
-    function selectTrack(idx, autoOpen) {
+    function selectTrack(idx) {
       songIdx = (idx + tracks.length) % tracks.length;
       elapsedSec = 0;
-      if (autoOpen) view = "nowPlaying";
       setPlaying(true);
     }
 
-    function stepList(dir) {
-      if (view === "home") {
-        homeIdx = (homeIdx + dir + homeItems.length) % homeItems.length;
-        renderLcd();
-      } else if (view === "songs") {
-        songIdx = (songIdx + dir + tracks.length) % tracks.length;
-        elapsedSec = 0;
-        renderLcd();
-      } else {
-        selectTrack(songIdx + dir, false);
-      }
-    }
-
-    function activateCurrent() {
-      if (view === "home") {
-        if (homeIdx === 0) {
-          view = "songs";
-          renderLcd();
-        } else if (homeIdx === 1) {
-          view = "nowPlaying";
-          renderLcd();
-        } else if (homeIdx === 2) {
-          selectTrack(Math.floor(Math.random() * tracks.length), true);
-        } else if (homeIdx === 3) {
-          backlit = !backlit;
-          renderLcd();
-        }
-      } else if (view === "songs") {
-        selectTrack(songIdx, true);
-      } else {
-        setPlaying(!playing);
-      }
-    }
-
-    var menuBtn = document.getElementById("ipod-btn-menu");
-    var prevBtn = document.getElementById("ipod-btn-prev");
-    var nextBtn = document.getElementById("ipod-btn-next");
-    var playBtn = document.getElementById("ipod-btn-play");
-    var selectBtn = document.getElementById("ipod-btn-select");
-    var shuffleBtn = document.getElementById("ipod-shuffle-btn");
-    var stealBtn = document.getElementById("ipod-steal-btn");
-
-    if (menuBtn) {
-      menuBtn.addEventListener("click", function () {
-        if (view === "nowPlaying") view = "songs";
-        else if (view === "songs") view = "home";
-        else view = "songs";
-        renderLcd();
-      });
-    }
-    if (prevBtn) prevBtn.addEventListener("click", function () { stepList(-1); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { stepList(1); });
     if (playBtn) {
       playBtn.addEventListener("click", function () {
-        if (view === "home") view = "nowPlaying";
         setPlaying(!playing);
       });
     }
-    if (selectBtn) selectBtn.addEventListener("click", activateCurrent);
-
-    lcdBody.addEventListener("click", function (e) {
-      var homeRow = e.target.closest("[data-home-row]");
-      if (homeRow) {
-        homeIdx = Number(homeRow.getAttribute("data-home-row")) || 0;
-        activateCurrent();
-        return;
-      }
-      var songRow = e.target.closest("[data-song-row]");
-      if (songRow) {
-        selectTrack(Number(songRow.getAttribute("data-song-row")) || 0, true);
-      }
-    });
-
-    if (chipsWrap) {
-      chipsWrap.addEventListener("click", function (e) {
-        var chip = e.target.closest("[data-ipod-pick]");
-        if (!chip) return;
-        selectTrack(Number(chip.getAttribute("data-ipod-pick")) || 0, true);
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        selectTrack(songIdx - 1);
       });
     }
-
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        selectTrack(songIdx + 1);
+      });
+    }
     if (shuffleBtn) {
       shuffleBtn.addEventListener("click", function () {
         var next = tracks.length > 1 ? (songIdx + 1 + Math.floor(Math.random() * (tracks.length - 1))) % tracks.length : 0;
-        selectTrack(next, true);
+        selectTrack(next);
       });
     }
-
+    if (queueWrap) {
+      queueWrap.addEventListener("click", function (e) {
+        var item = e.target.closest("[data-ipad-track]");
+        if (!item) return;
+        selectTrack(Number(item.getAttribute("data-ipad-track")) || 0);
+      });
+    }
+    if (scrubTrack) {
+      scrubTrack.addEventListener("click", function (e) {
+        var r = scrubTrack.getBoundingClientRect();
+        var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        elapsedSec = Math.round(tracks[songIdx].durationSec * ratio);
+        renderIpadUi();
+      });
+    }
     if (stealBtn) {
       stealBtn.addEventListener("click", function () {
         var summary = tracks.map(function (t, i) { return (i + 1) + ". " + t.title + " — " + t.artist; }).join("\n");
@@ -1082,47 +1008,21 @@
         stealBtn.textContent = "✓ TRACKLIST COPIED!";
         if (copyTimer) clearTimeout(copyTimer);
         copyTimer = setTimeout(function () {
-          stealBtn.textContent = "STEAL MY PLAYLIST ♫";
+          stealBtn.textContent = "STEAL MY APPLE MUSIC ♫";
         }, 2000);
       });
     }
 
-    var lastAngle = null;
-    var accumAngle = 0;
-    if (wheelEl) {
-      wheelEl.addEventListener("pointerdown", function (e) {
-        if (e.target.closest(".ipod-center-btn")) return;
-        var rect = wheelEl.getBoundingClientRect();
-        lastAngle = Math.atan2(e.clientY - (rect.top + rect.height / 2), e.clientX - (rect.left + rect.width / 2));
-        accumAngle = 0;
-      });
-      wheelEl.addEventListener("pointermove", function (e) {
-        if (lastAngle === null) return;
-        var rect = wheelEl.getBoundingClientRect();
-        var angle = Math.atan2(e.clientY - (rect.top + rect.height / 2), e.clientX - (rect.left + rect.width / 2));
-        var delta = angle - lastAngle;
-        if (delta > Math.PI) delta -= Math.PI * 2;
-        if (delta < -Math.PI) delta += Math.PI * 2;
-        lastAngle = angle;
-        accumAngle += delta;
-        if (Math.abs(accumAngle) > 0.55) {
-          stepList(accumAngle > 0 ? 1 : -1);
-          accumAngle = 0;
-        }
-      });
-      var resetWheel = function () { lastAngle = null; accumAngle = 0; };
-      window.addEventListener("pointerup", resetWheel);
-      cleanupIpod = function () {
-        window.removeEventListener("pointerup", resetWheel);
-        if (tickTimer) clearInterval(tickTimer);
-        stopAudioLoop();
-        if (audioCtx && audioCtx.close) {
-          audioCtx.close().catch(function () {});
-        }
-      };
-    }
+    cleanupIpadPlayer = function () {
+      if (tickTimer) clearInterval(tickTimer);
+      stopAudioLoop();
+      if (copyTimer) clearTimeout(copyTimer);
+      if (audioCtx && audioCtx.close) {
+        audioCtx.close().catch(function () {});
+      }
+    };
 
-    renderLcd();
+    renderIpadUi();
   }
 
   /* ---------- Case Study View (#/work/:slug) ---------- */
@@ -1474,9 +1374,9 @@
 
   /* ---------- Router ---------- */
   function renderRoute() {
-    if (cleanupIpod) {
-      cleanupIpod();
-      cleanupIpod = null;
+    if (cleanupIpadPlayer) {
+      cleanupIpadPlayer();
+      cleanupIpadPlayer = null;
     }
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
@@ -1495,6 +1395,7 @@
         window.scrollTo(0, 0);
       }
     }
+    initIpadMusicPlayer();
   }
 
   function openSideChooserModal(sideId) {

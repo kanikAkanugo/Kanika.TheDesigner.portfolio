@@ -414,9 +414,9 @@ window.PORTFOLIO_DATA = {
   ],
 
   soundtrack: {
-    eyebrow: "OFF-DUTY · STUDIO SOUNDTRACK",
-    heading: "Designing to good music.",
-    note: "Spin or tap the Coral Click Wheel to browse songs, toggle backlight, or steal the rotation.",
+    eyebrow: "KANIKA'S IPAD · APPLE MUSIC",
+    heading: "On repeat while designing.",
+    note: "Tap any track or scrub the bar right inside my iPad Apple Music player.",
     playlistUrl: "",
     tracks: [
       {
