@@ -1103,62 +1103,6 @@
         '</div>';
     }
 
-    var soundtrackHtml = "";
-    if (DATA.soundtrack && DATA.soundtrack.tracks && DATA.soundtrack.tracks.length) {
-      var firstTrack = DATA.soundtrack.tracks[0];
-      var trackPillsHtml = DATA.soundtrack.tracks
-        .map(function (t, tIdx) {
-          return (
-            '<button type="button" class="soundtrack-chip' + (tIdx === 0 ? ' is-active' : '') + '" data-ipod-pick="' + tIdx + '">' +
-              '<span class="soundtrack-chip__num">0' + (tIdx + 1) + '</span>' +
-              '<span>' + escapeHtml(t.title) + '</span>' +
-            '</button>'
-          );
-        })
-        .join("");
-
-      var playlistActionHtml = DATA.soundtrack.playlistUrl
-        ? '<a class="ipod-playlist-btn" href="' + escapeHtml(DATA.soundtrack.playlistUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">STEAL MY PLAYLIST ♫</a>'
-        : '<button type="button" class="ipod-playlist-btn" id="ipod-steal-btn">STEAL MY PLAYLIST ♫</button>';
-
-      soundtrackHtml =
-        '<div class="soundtrack-bento" id="soundtrack-bento">' +
-          '<div class="ipod-stage">' +
-            '<div class="ipod-device" id="ipod-device" data-playing="false">' +
-              '<div class="ipod-screen is-backlit" id="ipod-screen">' +
-                '<div class="ipod-status-bar">' +
-                  '<span class="ipod-status-play" id="ipod-status-play">▶</span>' +
-                  '<span class="ipod-status-title" id="ipod-status-title">All Songs</span>' +
-                  '<span class="ipod-battery" aria-hidden="true"><span class="ipod-battery__fill"></span></span>' +
-                '</div>' +
-                '<div class="ipod-lcd-body" id="ipod-lcd-body"></div>' +
-              '</div>' +
-              '<div class="ipod-wheel" id="ipod-wheel" aria-label="iPod Click Wheel">' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--top" id="ipod-btn-menu" aria-label="iPod Menu">MENU</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--left" id="ipod-btn-prev" aria-label="Previous track or scroll up">⏮</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--right" id="ipod-btn-next" aria-label="Next track or scroll down">⏭</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--bottom" id="ipod-btn-play" aria-label="Play or pause">▶⏸</button>' +
-                '<button type="button" class="ipod-center-btn" id="ipod-btn-select" aria-label="Select item"></button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="soundtrack-copy">' +
-            '<div class="soundtrack-eyebrow">' + escapeHtml(DATA.soundtrack.eyebrow) + '</div>' +
-            '<h3 class="soundtrack-title">' + escapeHtml(DATA.soundtrack.heading) + '</h3>' +
-            '<p class="soundtrack-desc">' + escapeHtml(DATA.soundtrack.note) + '</p>' +
-            '<div class="soundtrack-now-pill">' +
-              '<span class="soundtrack-eq" id="soundtrack-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-              '<span id="soundtrack-now-label">' + escapeHtml(firstTrack.title + ' — ' + firstTrack.artist) + '</span>' +
-            '</div>' +
-            '<div class="soundtrack-chips" id="soundtrack-chips">' + trackPillsHtml + '</div>' +
-            '<div class="soundtrack-actions">' +
-              playlistActionHtml +
-              '<button type="button" class="btn-apple-ghost" id="ipod-shuffle-btn">↻ Shuffle</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-    }
-
     appRoot.innerHTML =
       '<article class="case-study-wrap">' +
         '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
@@ -1533,10 +1477,44 @@
     });
   }
 
+  function syncActiveNavLink() {
+    var navLinks = document.querySelectorAll(".top-nav__links a");
+    if (!navLinks.length) return;
+
+    var hash = window.location.hash || "#/";
+    var activeKey = "sec-about";
+    if (hash === "#/guestbook") {
+      activeKey = "#/guestbook";
+    } else if (hash.indexOf("#/work/") === 0) {
+      activeKey = "sec-projects";
+    } else {
+      var projectsEl = document.getElementById("sec-projects");
+      var craftEl = document.getElementById("sec-side-hustle");
+      var probeY = 180;
+      if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
+        activeKey = "sec-projects";
+      } else if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
+        activeKey = "sec-side-hustle";
+      } else {
+        activeKey = "sec-about";
+      }
+    }
+
+    navLinks.forEach(function (a) {
+      var key = a.getAttribute("data-anchor") || a.getAttribute("href");
+      a.classList.toggle("is-active", key === activeKey);
+    });
+  }
+
   window.addEventListener("DOMContentLoaded", function () {
     initThemeToggle();
     if (window.initCustomCursor) window.initCustomCursor();
-    window.addEventListener("hashchange", renderRoute);
+    window.addEventListener("hashchange", function () {
+      renderRoute();
+      syncActiveNavLink();
+    });
+    window.addEventListener("scroll", syncActiveNavLink, { passive: true });
     renderRoute();
+    syncActiveNavLink();
   });
 })();
