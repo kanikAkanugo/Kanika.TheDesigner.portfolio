@@ -37,98 +37,21 @@
     );
   }
 
-  function renderFooterIpadHtml() {
-    if (!DATA.soundtrack || !DATA.soundtrack.tracks || !DATA.soundtrack.tracks.length) return "";
-    var tracks = DATA.soundtrack.tracks;
-    var first = tracks[0];
-    var queueHtml = tracks
-      .map(function (t, i) {
-        return (
-          '<button type="button" class="ipad-queue-item' + (i === 0 ? ' is-active' : '') + '" data-ipad-track="' + i + '">' +
-            '<span class="ipad-queue-idx">0' + (i + 1) + '</span>' +
-            '<span class="ipad-queue-meta">' +
-              '<span class="ipad-queue-title">' + escapeHtml(t.title) + '</span>' +
-              '<span class="ipad-queue-artist">' + escapeHtml(t.artist) + '</span>' +
-            '</span>' +
-          '</button>'
-        );
-      })
-      .join("");
-
-    var playlistActionHtml = DATA.soundtrack.playlistUrl
-      ? '<a class="ipad-playlist-btn" href="' + escapeHtml(DATA.soundtrack.playlistUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">STEAL MY APPLE MUSIC ♫</a>'
-      : '<button type="button" class="ipad-playlist-btn" id="ipad-steal-btn">STEAL MY APPLE MUSIC ♫</button>';
-
-    return (
-      '<div class="site-footer__ipad-col">' +
-        '<div class="ipad-device" id="ipad-device" data-playing="false" aria-label="Kanika iPad Apple Music Player">' +
-          '<span class="ipad-camera" aria-hidden="true"></span>' +
-          '<div class="ipad-screen">' +
-            '<div class="ipad-music-app">' +
-              '<aside class="ipad-music-sidebar">' +
-                '<div class="ipad-music-brand">' +
-                  '<span class="ipad-apple-logo" aria-hidden="true"></span>' +
-                  '<span>Music</span>' +
-                  '<span class="ipad-live-dot" aria-hidden="true"></span>' +
-                '</div>' +
-                '<div class="ipad-queue-label">UP NEXT · IPAD</div>' +
-                '<div class="ipad-queue-list" id="ipad-queue-list">' + queueHtml + '</div>' +
-              '</aside>' +
-              '<div class="ipad-music-stage">' +
-                '<div class="ipad-stage-top">' +
-                  '<div class="ipad-now-cover" id="ipad-now-cover" style="background:' + escapeHtml(first.coverBg) + ';">' +
-                    '<span class="ipad-cover-star" aria-hidden="true">✸</span>' +
-                    '<span class="ipad-cover-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-                  '</div>' +
-                  '<div class="ipad-now-info">' +
-                    '<div class="ipad-now-badge" id="ipad-now-mood">' + escapeHtml(first.mood) + '</div>' +
-                    '<div class="ipad-now-title" id="ipad-now-title">' + escapeHtml(first.title) + '</div>' +
-                    '<div class="ipad-now-artist" id="ipad-now-artist">' + escapeHtml(first.artist) + '</div>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="ipad-progress-wrap">' +
-                  '<div class="ipad-scrub-track" id="ipad-scrub-track" role="slider" aria-label="Seek track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">' +
-                    '<div class="ipad-scrub-fill" id="ipad-scrub-fill" style="width:0%;"></div>' +
-                  '</div>' +
-                  '<div class="ipad-scrub-times">' +
-                    '<span id="ipad-time-elapsed">0:00</span>' +
-                    '<span id="ipad-time-rem">-' + Math.floor(first.durationSec / 60) + ':' + (first.durationSec % 60 < 10 ? '0' : '') + (first.durationSec % 60) + '</span>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="ipad-controls-row">' +
-                  '<button type="button" class="ipad-ctrl-btn ipad-ctrl-btn--sm" id="ipad-btn-shuffle" aria-label="Shuffle track">↻</button>' +
-                  '<button type="button" class="ipad-ctrl-btn" id="ipad-btn-prev" aria-label="Previous track">⏮</button>' +
-                  '<button type="button" class="ipad-ctrl-btn ipad-ctrl-btn--play" id="ipad-btn-play" aria-label="Play or pause">▶</button>' +
-                  '<button type="button" class="ipad-ctrl-btn" id="ipad-btn-next" aria-label="Next track">⏭</button>' +
-                  '<span class="ipad-audio-badge" id="ipad-audio-badge"></span>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="ipad-home-bar" aria-hidden="true"></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="footer-ipad-bar">' +
-          playlistActionHtml +
-          '<button type="button" class="footer-top-btn" data-scroll-top="true" aria-label="Back to top">Top ↑</button>' +
-        '</div>' +
-      '</div>'
-    );
-  }
-
   function renderFooter() {
     return (
       '<footer class="site-footer">' +
-        '<div class="site-footer__inner site-footer__inner--ipad">' +
-          '<div class="site-footer__brand-col">' +
-            '<div class="site-footer__eyebrow">LET\'S BUILD SOMETHING THOUGHTFUL</div>' +
+        '<div class="site-footer__inner">' +
+          '<div class="site-footer__brand">' +
             '<p class="site-footer__quote">“' + escapeHtml(DATA.owner.quote) + '”</p>' +
+          '</div>' +
+          '<div class="site-footer__actions">' +
             '<div class="footer-cta-group" aria-label="Connect with Kanika">' +
               '<a class="footer-cta-btn" href="mailto:' + escapeHtml(DATA.owner.email) + '">Email ↗</a>' +
               '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LinkedIn ↗</a>' +
               '<a class="footer-cta-btn" href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Behance ↗</a>' +
             '</div>' +
+            '<button type="button" class="footer-top-btn" data-scroll-top="true" aria-label="Back to top">Top ↑</button>' +
           '</div>' +
-          renderFooterIpadHtml() +
         '</div>' +
       '</footer>'
     );
@@ -838,193 +761,6 @@
     });
   }
 
-  var cleanupIpadPlayer = null;
-
-  function initIpadMusicPlayer() {
-    if (cleanupIpadPlayer) {
-      cleanupIpadPlayer();
-      cleanupIpadPlayer = null;
-    }
-
-    var deviceEl = document.getElementById("ipad-device");
-    var queueWrap = document.getElementById("ipad-queue-list");
-    var coverEl = document.getElementById("ipad-now-cover");
-    var moodEl = document.getElementById("ipad-now-mood");
-    var titleEl = document.getElementById("ipad-now-title");
-    var artistEl = document.getElementById("ipad-now-artist");
-    var scrubTrack = document.getElementById("ipad-scrub-track");
-    var scrubFill = document.getElementById("ipad-scrub-fill");
-    var elapsedEl = document.getElementById("ipad-time-elapsed");
-    var remEl = document.getElementById("ipad-time-rem");
-    var playBtn = document.getElementById("ipad-btn-play");
-    var prevBtn = document.getElementById("ipad-btn-prev");
-    var nextBtn = document.getElementById("ipad-btn-next");
-    var shuffleBtn = document.getElementById("ipad-btn-shuffle");
-    var stealBtn = document.getElementById("ipad-steal-btn");
-
-    if (!deviceEl || !DATA.soundtrack || !DATA.soundtrack.tracks) return;
-
-    var tracks = DATA.soundtrack.tracks;
-    var songIdx = 0;
-    var playing = false;
-    var elapsedSec = 0;
-    var tickTimer = null;
-    var audioCtx = null;
-    var audioPulseTimer = null;
-    var copyTimer = null;
-
-    function formatTime(sec) {
-      var s = Math.max(0, Math.floor(sec));
-      var m = Math.floor(s / 60);
-      var r = s % 60;
-      return m + ":" + (r < 10 ? "0" : "") + r;
-    }
-
-    function stopAudioLoop() {
-      if (audioPulseTimer) {
-        clearInterval(audioPulseTimer);
-        audioPulseTimer = null;
-      }
-    }
-
-    function playAmbientChord(freqs) {
-      try {
-        var AudioCtor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtor) return;
-        if (!audioCtx) audioCtx = new AudioCtor();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        var now = audioCtx.currentTime;
-        freqs.forEach(function (hz, idx) {
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = idx === 0 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(hz, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.028 / freqs.length, now + 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.04);
-          osc.stop(now + 1.55);
-        });
-      } catch (e) {}
-    }
-
-    function renderIpadUi() {
-      var cur = tracks[songIdx];
-      var pct = Math.min(100, Math.round((elapsedSec / cur.durationSec) * 100));
-      var rem = Math.max(0, cur.durationSec - elapsedSec);
-
-      deviceEl.setAttribute("data-playing", playing ? "true" : "false");
-      if (playBtn) playBtn.textContent = playing ? "❚❚" : "▶";
-      if (coverEl) coverEl.style.background = cur.coverBg;
-      if (moodEl) moodEl.textContent = cur.mood;
-      if (titleEl) titleEl.textContent = cur.title;
-      if (artistEl) artistEl.textContent = cur.artist;
-      if (scrubFill) scrubFill.style.width = pct + "%";
-      if (scrubTrack) scrubTrack.setAttribute("aria-valuenow", String(pct));
-      if (elapsedEl) elapsedEl.textContent = formatTime(elapsedSec);
-      if (remEl) remEl.textContent = "-" + formatTime(rem);
-
-      if (queueWrap) {
-        queueWrap.querySelectorAll(".ipad-queue-item").forEach(function (btn, idx) {
-          btn.classList.toggle("is-active", idx === songIdx);
-        });
-      }
-    }
-
-    function setPlaying(nextState) {
-      playing = nextState;
-      if (tickTimer) {
-        clearInterval(tickTimer);
-        tickTimer = null;
-      }
-      stopAudioLoop();
-      if (playing) {
-        playAmbientChord(tracks[songIdx].chordHz);
-        audioPulseTimer = setInterval(function () {
-          if (playing) playAmbientChord(tracks[songIdx].chordHz);
-        }, 2800);
-        tickTimer = setInterval(function () {
-          elapsedSec += 1;
-          if (elapsedSec >= tracks[songIdx].durationSec) {
-            elapsedSec = 0;
-            songIdx = (songIdx + 1) % tracks.length;
-          }
-          renderIpadUi();
-        }, 1000);
-      }
-      renderIpadUi();
-    }
-
-    function selectTrack(idx) {
-      songIdx = (idx + tracks.length) % tracks.length;
-      elapsedSec = 0;
-      setPlaying(true);
-    }
-
-    if (playBtn) {
-      playBtn.addEventListener("click", function () {
-        setPlaying(!playing);
-      });
-    }
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        selectTrack(songIdx - 1);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        selectTrack(songIdx + 1);
-      });
-    }
-    if (shuffleBtn) {
-      shuffleBtn.addEventListener("click", function () {
-        var next = tracks.length > 1 ? (songIdx + 1 + Math.floor(Math.random() * (tracks.length - 1))) % tracks.length : 0;
-        selectTrack(next);
-      });
-    }
-    if (queueWrap) {
-      queueWrap.addEventListener("click", function (e) {
-        var item = e.target.closest("[data-ipad-track]");
-        if (!item) return;
-        selectTrack(Number(item.getAttribute("data-ipad-track")) || 0);
-      });
-    }
-    if (scrubTrack) {
-      scrubTrack.addEventListener("click", function (e) {
-        var r = scrubTrack.getBoundingClientRect();
-        var ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-        elapsedSec = Math.round(tracks[songIdx].durationSec * ratio);
-        renderIpadUi();
-      });
-    }
-    if (stealBtn) {
-      stealBtn.addEventListener("click", function () {
-        var summary = tracks.map(function (t, i) { return (i + 1) + ". " + t.title + " — " + t.artist; }).join("\n");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(summary).catch(function () {});
-        }
-        stealBtn.textContent = "✓ TRACKLIST COPIED!";
-        if (copyTimer) clearTimeout(copyTimer);
-        copyTimer = setTimeout(function () {
-          stealBtn.textContent = "STEAL MY APPLE MUSIC ♫";
-        }, 2000);
-      });
-    }
-
-    cleanupIpadPlayer = function () {
-      if (tickTimer) clearInterval(tickTimer);
-      stopAudioLoop();
-      if (copyTimer) clearTimeout(copyTimer);
-      if (audioCtx && audioCtx.close) {
-        audioCtx.close().catch(function () {});
-      }
-    };
-
-    renderIpadUi();
-  }
-
   /* ---------- Case Study View (#/work/:slug) ---------- */
   function renderCaseStudy(slug) {
     var idx = DATA.projects.findIndex(function (p) { return p.slug === slug; });
@@ -1318,10 +1054,6 @@
 
   /* ---------- Router ---------- */
   function renderRoute() {
-    if (cleanupIpadPlayer) {
-      cleanupIpadPlayer();
-      cleanupIpadPlayer = null;
-    }
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
@@ -1339,7 +1071,6 @@
         window.scrollTo(0, 0);
       }
     }
-    initIpadMusicPlayer();
   }
 
   function openSideChooserModal(sideId) {

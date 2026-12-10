@@ -413,55 +413,6 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  soundtrack: {
-    eyebrow: "KANIKA'S IPAD · APPLE MUSIC",
-    heading: "On repeat while designing.",
-    note: "Tap any track or scrub the bar right inside my iPad Apple Music player.",
-    playlistUrl: "",
-    tracks: [
-      {
-        title: "All I Need",
-        artist: "Radiohead",
-        mood: "Deep Focus",
-        durationSec: 229,
-        coverBg: "linear-gradient(135deg, #1e1b4b, #ff583b)",
-        chordHz: [220, 277.18, 329.63]
-      },
-      {
-        title: "Pink + White",
-        artist: "Frank Ocean",
-        mood: "Warm Flow",
-        durationSec: 184,
-        coverBg: "linear-gradient(135deg, #be185d, #fb7185)",
-        chordHz: [261.63, 329.63, 392.0]
-      },
-      {
-        title: "The Less I Know",
-        artist: "Tame Impala",
-        mood: "Late Wireframes",
-        durationSec: 216,
-        coverBg: "linear-gradient(135deg, #4c1d95, #f97316)",
-        chordHz: [246.94, 293.66, 369.99]
-      },
-      {
-        title: "Art Deco",
-        artist: "Lana Del Rey",
-        mood: "Midnight Polish",
-        durationSec: 295,
-        coverBg: "linear-gradient(135deg, #111827, #dc2626)",
-        chordHz: [196.0, 246.94, 293.66]
-      },
-      {
-        title: "Midnight City",
-        artist: "M83",
-        mood: "Prototype Sprint",
-        durationSec: 243,
-        coverBg: "linear-gradient(135deg, #0f172a, #ef4444)",
-        chordHz: [293.66, 369.99, 440.0]
-      }
-    ]
-  },
-
   aliasAdjectives: ["crisp", "quiet", "bright", "curious", "pixel", "bold", "swift", "lucid"],
   aliasNouns: ["star", "grid", "spark", "cursor", "canvas", "frame", "prism", "wave"]
 };
