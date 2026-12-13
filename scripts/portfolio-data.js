@@ -396,23 +396,5 @@ window.PORTFOLIO_DATA = {
         }
       ]
     }
-  ],
-
-  seededVisitors: [
-    {
-      id: "seed-1",
-      alias: "clean grid",
-      date: "Dec 7, 2026",
-      signature: "M 18 48 C 40 20, 74 62, 108 32 C 138 14, 168 54, 202 36"
-    },
-    {
-      id: "seed-2",
-      alias: "single star",
-      date: "Dec 6, 2026",
-      signature: "M 22 44 Q 58 14 96 44 T 192 38"
-    }
-  ],
-
-  aliasAdjectives: ["crisp", "quiet", "bright", "curious", "pixel", "bold", "swift", "lucid"],
-  aliasNouns: ["star", "grid", "spark", "cursor", "canvas", "frame", "prism", "wave"]
+  ]
 };

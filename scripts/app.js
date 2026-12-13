@@ -4,7 +4,6 @@
 
 (function () {
   var DATA = window.PORTFOLIO_DATA;
-  var STORAGE_PASSES_KEY = "kanika_guestbook_v2";
   var appRoot = document.getElementById("app-root");
   var pendingScrollId = null;
 
@@ -885,181 +884,11 @@
     }
   }
 
-  /* ---------- Minimal Guestbook (#/guestbook) ---------- */
-  function getSavedVisitors() {
-    try {
-      var raw = localStorage.getItem(STORAGE_PASSES_KEY);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch (e) {}
-    return DATA.seededVisitors.slice();
-  }
-
-  function randomAlias() {
-    var a = DATA.aliasAdjectives[Math.floor(Math.random() * DATA.aliasAdjectives.length)];
-    var n = DATA.aliasNouns[Math.floor(Math.random() * DATA.aliasNouns.length)];
-    return a + " " + n;
-  }
-
-  function renderGuestbook() {
-    var alias = randomAlias();
-    var visitors = getSavedVisitors();
-    var drawing = false;
-    var hasDrawn = false;
-
-    var cardsHtml = visitors
-      .map(function (v) {
-        var sig = v.imageData
-          ? '<img src="' + escapeHtml(v.imageData) + '" alt="Signature" style="max-height:60px;" />'
-          : '<svg viewBox="0 0 220 70" style="width:100%;height:56px;"><path d="' + escapeHtml(v.signature) + '" fill="none" stroke="#FF583B" stroke-width="2.5" stroke-linecap="round"/></svg>';
-
-        return (
-          '<div class="guest-card">' +
-            '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--color-ink-muted);">' +
-              '<span>★ ' + escapeHtml(v.alias) + '</span><span>' + escapeHtml(v.date) + '</span>' +
-            '</div>' +
-            '<div style="margin-top:8px;">' + sig + '</div>' +
-          '</div>'
-        );
-      })
-      .join("");
-
-    var soundtrackHtml = "";
-    if (DATA.soundtrack && DATA.soundtrack.tracks && DATA.soundtrack.tracks.length) {
-      var firstTrack = DATA.soundtrack.tracks[0];
-      var trackPillsHtml = DATA.soundtrack.tracks
-        .map(function (t, tIdx) {
-          return (
-            '<button type="button" class="soundtrack-chip' + (tIdx === 0 ? ' is-active' : '') + '" data-ipod-pick="' + tIdx + '">' +
-              '<span class="soundtrack-chip__num">0' + (tIdx + 1) + '</span>' +
-              '<span>' + escapeHtml(t.title) + '</span>' +
-            '</button>'
-          );
-        })
-        .join("");
-
-      var playlistActionHtml = DATA.soundtrack.playlistUrl
-        ? '<a class="ipod-playlist-btn" href="' + escapeHtml(DATA.soundtrack.playlistUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">STEAL MY PLAYLIST ♫</a>'
-        : '<button type="button" class="ipod-playlist-btn" id="ipod-steal-btn">STEAL MY PLAYLIST ♫</button>';
-
-      soundtrackHtml =
-        '<div class="soundtrack-bento" id="soundtrack-bento">' +
-          '<div class="ipod-stage">' +
-            '<div class="ipod-device" id="ipod-device" data-playing="false">' +
-              '<div class="ipod-screen is-backlit" id="ipod-screen">' +
-                '<div class="ipod-status-bar">' +
-                  '<span class="ipod-status-play" id="ipod-status-play">▶</span>' +
-                  '<span class="ipod-status-title" id="ipod-status-title">All Songs</span>' +
-                  '<span class="ipod-battery" aria-hidden="true"><span class="ipod-battery__fill"></span></span>' +
-                '</div>' +
-                '<div class="ipod-lcd-body" id="ipod-lcd-body"></div>' +
-              '</div>' +
-              '<div class="ipod-wheel" id="ipod-wheel" aria-label="iPod Click Wheel">' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--top" id="ipod-btn-menu" aria-label="iPod Menu">MENU</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--left" id="ipod-btn-prev" aria-label="Previous track or scroll up">⏮</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--right" id="ipod-btn-next" aria-label="Next track or scroll down">⏭</button>' +
-                '<button type="button" class="ipod-wheel-btn ipod-wheel-btn--bottom" id="ipod-btn-play" aria-label="Play or pause">▶⏸</button>' +
-                '<button type="button" class="ipod-center-btn" id="ipod-btn-select" aria-label="Select item"></button>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="soundtrack-copy">' +
-            '<div class="soundtrack-eyebrow">' + escapeHtml(DATA.soundtrack.eyebrow) + '</div>' +
-            '<h3 class="soundtrack-title">' + escapeHtml(DATA.soundtrack.heading) + '</h3>' +
-            '<p class="soundtrack-desc">' + escapeHtml(DATA.soundtrack.note) + '</p>' +
-            '<div class="soundtrack-now-pill">' +
-              '<span class="soundtrack-eq" id="soundtrack-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
-              '<span id="soundtrack-now-label">' + escapeHtml(firstTrack.title + ' — ' + firstTrack.artist) + '</span>' +
-            '</div>' +
-            '<div class="soundtrack-chips" id="soundtrack-chips">' + trackPillsHtml + '</div>' +
-            '<div class="soundtrack-actions">' +
-              playlistActionHtml +
-              '<button type="button" class="btn-apple-ghost" id="ipod-shuffle-btn">↻ Shuffle</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-    }
-
-    appRoot.innerHTML =
-      '<div class="guestbook-shell">' +
-        '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
-        '<h1 class="section-heading-apple" style="margin-bottom:8px;">Sign Kanika’s Guestbook</h1>' +
-        '<p style="color:var(--color-ink-secondary);margin:0 0 24px;">Leave a quick doodle or signature below.</p>' +
-        '<div class="pass-creator-card">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
-            '<strong id="gb-alias" style="font-size:18px;">' + escapeHtml(alias) + '</strong>' +
-            '<button type="button" class="btn-apple-ghost" id="gb-shuffle">↻ Shuffle name</button>' +
-          '</div>' +
-          '<div class="sig-canvas-box"><canvas id="gb-canvas" width="520" height="120"></canvas></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:12px;">' +
-            '<button type="button" class="btn-apple-ghost" id="gb-clear">Clear</button>' +
-            '<button type="button" class="btn-apple-primary" id="gb-save">Sign &amp; Post ★</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="guestbook-grid">' + cardsHtml + '</div>' +
-      '</div>' +
-      renderFooter();
-
-    var canvas = document.getElementById("gb-canvas");
-    var ctx = canvas.getContext("2d");
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 2.8;
-    ctx.strokeStyle = "#FF583B";
-
-    function pos(e) {
-      var r = canvas.getBoundingClientRect();
-      return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
-    }
-
-    canvas.addEventListener("pointerdown", function (e) {
-      drawing = true;
-      hasDrawn = true;
-      canvas.setPointerCapture(e.pointerId);
-      var p = pos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    });
-    canvas.addEventListener("pointermove", function (e) {
-      if (!drawing) return;
-      var p = pos(e);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    });
-    canvas.addEventListener("pointerup", function () { drawing = false; });
-
-    document.getElementById("gb-shuffle").addEventListener("click", function () {
-      alias = randomAlias();
-      document.getElementById("gb-alias").textContent = alias;
-    });
-    document.getElementById("gb-clear").addEventListener("click", function () {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      hasDrawn = false;
-    });
-    document.getElementById("gb-save").addEventListener("click", function () {
-      var next = getSavedVisitors();
-      next.unshift({
-        id: "g-" + Date.now(),
-        alias: alias,
-        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-        imageData: hasDrawn ? canvas.toDataURL("image/png") : "",
-        signature: hasDrawn ? "" : "M 22 44 Q 75 18 135 44 T 205 38"
-      });
-      try { localStorage.setItem(STORAGE_PASSES_KEY, JSON.stringify(next.slice(0, 20))); } catch (e) {}
-      renderGuestbook();
-    });
-  }
-
   /* ---------- Router ---------- */
   function renderRoute() {
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
-      window.scrollTo(0, 0);
-    } else if (hash === "#/guestbook") {
-      renderGuestbook();
       window.scrollTo(0, 0);
     } else {
       renderMainPortfolio();
@@ -1160,7 +989,7 @@
       if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
       var targetId = link.getAttribute("data-anchor");
       var hash = window.location.hash || "#/";
-      if (hash.indexOf("#/work/") === 0 || hash === "#/guestbook") {
+      if (hash.indexOf("#/work/") === 0) {
         pendingScrollId = targetId;
         window.location.hash = "#/";
       } else {
@@ -1214,9 +1043,7 @@
 
     var hash = window.location.hash || "#/";
     var activeKey = "sec-about";
-    if (hash === "#/guestbook") {
-      activeKey = "#/guestbook";
-    } else if (hash.indexOf("#/work/") === 0) {
+    if (hash.indexOf("#/work/") === 0) {
       activeKey = "sec-projects";
     } else {
       var projectsEl = document.getElementById("sec-projects");
