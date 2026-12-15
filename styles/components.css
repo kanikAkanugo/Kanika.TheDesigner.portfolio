@@ -224,9 +224,7 @@
 
 .top-nav__links a:hover,
 .top-nav__links a.is-active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(210, 220, 235, 0.14) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(210, 220, 235, 0.16) 100%);
   color: var(--color-ink);
   font-weight: 600;
   box-shadow:
@@ -239,9 +237,7 @@
   padding: 7px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(15, 23, 42, 0.1);
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.22);
   box-shadow:
     0 2px 8px rgba(15, 23, 42, 0.05),
     inset 0 1px 1.5px rgba(255, 255, 255, 0.88),
@@ -1333,7 +1329,7 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     margin: 0;
-    padding: 10px 4px 18px;
+    padding: 18px 8px 28px;
   }
 
   .dna-cards-grid::-webkit-scrollbar {
@@ -1487,10 +1483,30 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 16px 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  padding: 30px 0 42px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.ticker-chip-stage::before,
+.ticker-chip-stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(28px, 6vw, 84px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ticker-chip-stage::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-surface) 0%, transparent 100%);
+}
+
+.ticker-chip-stage::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-surface) 0%, transparent 100%);
 }
 
 .ticker-track {
@@ -1517,9 +1533,9 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   align-items: center;
   padding: 10px 20px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.34) 100%);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(241, 245, 249, 0.24) 100%);
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow:
     0 8px 20px rgba(15, 23, 42, 0.05),
@@ -1588,9 +1604,14 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   .ticker-chip-stage {
     width: 100%;
     margin-left: 0;
-    padding: 12px 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    padding: 24px 0 34px;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .ticker-chip-stage::before,
+  .ticker-chip-stage::after {
+    width: 22px;
   }
 
   .ticker-group {
@@ -2079,7 +2100,7 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   position: relative;
   height: 190px;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .side-img--vibe-1 {
@@ -2134,9 +2155,9 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 .side-folder-flap {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
   border-top: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 22px 22px 0 0;
   padding: 20px 22px 22px;
@@ -2780,13 +2801,14 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   border-top: 1px solid var(--color-border);
   background: var(--color-surface);
   padding: 48px 0 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .site-footer__inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 24px 28px;
+  padding: 0 24px 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2797,9 +2819,10 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 .footer-garden-stage {
   position: relative;
   width: 100%;
-  margin-top: 8px;
-  padding: 26px 12px 0;
-  overflow: hidden;
+  margin-top: 4px;
+  padding: 64px 12px 0;
+  overflow-x: clip;
+  overflow-y: visible;
   user-select: none;
   --garden-scale: 1;
 }
@@ -3106,7 +3129,8 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 
 .garden-pour-burst {
@@ -3799,7 +3823,9 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   }
 
   .footer-garden-stage {
-    padding: 18px 4px 0;
+    padding: 40px 4px 0;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .garden-studio-shelf {
@@ -3983,8 +4009,8 @@ html[data-theme="dark"] .star-highlight-row.is-spotlighted {
 }
 
 html[data-theme="dark"] .side-folder-flap {
-  background: rgba(21, 23, 28, 0.84);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(21, 23, 28, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 html[data-theme="dark"] .chooser-modal-backdrop {
