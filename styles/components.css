@@ -1916,9 +1916,59 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 
 .star-highlight-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 10px;
+}
+
+.star-highlight-tag-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.li-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+}
+
+.li-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+html[data-theme="dark"] .li-live-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.star-highlight-post-link {
+  display: block;
+  margin-top: 2px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.star-highlight-detail {
+  font-size: 13.5px;
+  color: var(--color-ink-secondary);
+}
+
+.star-highlight-post-link:hover .star-highlight-metric {
+  color: var(--color-primary);
 }
 
 .star-highlight-actions {

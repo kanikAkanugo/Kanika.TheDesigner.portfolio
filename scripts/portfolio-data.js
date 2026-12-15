@@ -158,18 +158,26 @@ window.PORTFOLIO_DATA = {
         metric: "100k+ impressions",
         detail: "7,490+ followers · Sharing UX/UI craft, systems thinking & AI experiments",
         profileUrl: "https://www.linkedin.com/in/kanika-kanugo-638388286",
+        activityUrl: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/",
+        liveJsonUrl: "",
         posts: [
           {
+            badge: "Latest activity",
             metric: "100k+ impressions",
-            detail: "7,490+ followers · Sharing UX/UI craft, systems thinking & AI experiments"
+            detail: "7,490+ followers · Sharing UX/UI craft, systems thinking & AI experiments",
+            url: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/"
           },
           {
+            badge: "AI × Taste",
             metric: "Taste × AI Play",
-            detail: "\"Great taste builds better products, and playing with AI keeps my thinking evolving.\""
+            detail: "\"Great taste builds better products, and playing with AI keeps my thinking evolving.\"",
+            url: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/"
           },
           {
+            badge: "Craft note",
             metric: "Design Philosophy",
-            detail: "\"Design is the art of making complexity disappear, one thoughtful flow at a time.\""
+            detail: "\"Design is the art of making complexity disappear, one thoughtful flow at a time.\"",
+            url: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/"
           }
         ]
       },

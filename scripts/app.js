@@ -353,17 +353,24 @@
     var highlightsHtml = DATA.starSpotlight.highlights
       .map(function (h, idx) {
         if (h.posts && h.posts.length) {
+          var defaultHref = h.posts[0].url || h.activityUrl || h.profileUrl;
+          var firstBadge = h.posts[0].badge || "Recent activity";
           return (
             '<div class="star-highlight-row" id="linkedin-live-card" data-hi="' + idx + '">' +
               '<div class="star-highlight-top">' +
-                '<div class="star-highlight-tag">' + escapeHtml(h.tag) + '</div>' +
+                '<div class="star-highlight-tag-group">' +
+                  '<div class="star-highlight-tag">' + escapeHtml(h.tag) + '</div>' +
+                  '<span class="li-live-pill" id="li-live-pill"><span class="li-live-dot" aria-hidden="true"></span><span id="li-live-label">' + escapeHtml(firstBadge) + '</span></span>' +
+                '</div>' +
                 '<div class="star-highlight-actions">' +
                   '<button type="button" class="star-mini-btn" id="li-next-btn">1/' + h.posts.length + ' · Next ↻</button>' +
-                  '<a class="star-mini-btn" href="' + escapeHtml(h.profileUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Open ↗</a>' +
+                  '<a class="star-mini-btn star-mini-btn--open" id="li-open-link" href="' + escapeHtml(defaultHref) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Recent posts ↗</a>' +
                 '</div>' +
               '</div>' +
-              '<div class="star-highlight-metric" id="li-metric">' + escapeHtml(h.posts[0].metric) + '</div>' +
-              '<div id="li-detail" style="font-size:13.5px;color:var(--color-ink-secondary);">' + escapeHtml(h.posts[0].detail) + '</div>' +
+              '<a class="star-highlight-post-link" id="li-post-link" href="' + escapeHtml(defaultHref) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">' +
+                '<div class="star-highlight-metric" id="li-metric">' + escapeHtml(h.posts[0].metric) + '</div>' +
+                '<div class="star-highlight-detail" id="li-detail">' + escapeHtml(h.posts[0].detail) + '</div>' +
+              '</a>' +
             '</div>'
           );
         }
@@ -717,22 +724,44 @@
     var nextBtn = document.getElementById("li-next-btn");
     var metricEl = document.getElementById("li-metric");
     var detailEl = document.getElementById("li-detail");
+    var badgeLabelEl = document.getElementById("li-live-label");
+    var openLinkEl = document.getElementById("li-open-link");
+    var postLinkEl = document.getElementById("li-post-link");
     var liItem = DATA.starSpotlight.highlights.find(function (h) { return h.posts && h.posts.length; });
     if (!nextBtn || !metricEl || !detailEl || !liItem) return;
 
+    var posts = liItem.posts.slice();
     var postIdx = 0;
+
     function applyPost(idx) {
-      postIdx = ((idx % liItem.posts.length) + liItem.posts.length) % liItem.posts.length;
-      var cur = liItem.posts[postIdx];
+      if (!posts.length) return;
+      postIdx = ((idx % posts.length) + posts.length) % posts.length;
+      var cur = posts[postIdx];
+      var href = cur.url || liItem.activityUrl || liItem.profileUrl;
       metricEl.textContent = cur.metric;
       detailEl.textContent = cur.detail;
-      nextBtn.textContent = (postIdx + 1) + "/" + liItem.posts.length + " · Next ↻";
+      if (badgeLabelEl) badgeLabelEl.textContent = cur.badge || "Recent activity";
+      if (openLinkEl && href) openLinkEl.setAttribute("href", href);
+      if (postLinkEl && href) postLinkEl.setAttribute("href", href);
+      nextBtn.textContent = (postIdx + 1) + "/" + posts.length + " · Next ↻";
     }
     setLinkedInPostFn = applyPost;
 
     nextBtn.addEventListener("click", function () {
       applyPost(postIdx + 1);
     });
+
+    if (liItem.liveJsonUrl && window.fetch) {
+      fetch(liItem.liveJsonUrl, { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (remote) {
+          if (remote && Array.isArray(remote.posts) && remote.posts.length) {
+            posts = remote.posts;
+            applyPost(0);
+          }
+        })
+        .catch(function () {});
+    }
   }
 
   function initStarOrbitHub() {
