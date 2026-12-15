@@ -1332,11 +1332,291 @@
     }
   }
 
+  function renderSayHiPage() {
+    var userSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    var mailSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>';
+    var phoneSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+    var chevronSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var linkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+    var pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
+
+    appRoot.innerHTML =
+      '<section class="sayhi-page-wrap" aria-labelledby="sayhi-heading">' +
+        '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
+        '<div class="sayhi-grid">' +
+          '<div class="sayhi-info-col">' +
+            '<div class="sayhi-eyebrow"><span class="live-loc-dot" aria-hidden="true"></span><span>SAY HI · AVAILABLE FOR WORK</span></div>' +
+            '<h1 class="sayhi-headline" id="sayhi-heading"><span class="sayhi-highlight">Contact</span> me</h1>' +
+            '<p class="sayhi-subcopy">Have a product problem, design role, or creative collaboration in mind? Drop a note and I will get back to you soon.</p>' +
+            '<div class="sayhi-direct-card">' +
+              '<div class="sayhi-direct-row">' +
+                '<a class="sayhi-direct-link" href="mailto:' + escapeHtml(DATA.owner.email) + '">' +
+                  '<span class="sayhi-direct-badge sayhi-direct-badge--mail">' + mailSvg + '</span>' +
+                  '<span class="sayhi-direct-text">' + escapeHtml(DATA.owner.email) + '</span>' +
+                '</a>' +
+                '<button type="button" class="sayhi-copy-btn" id="sayhi-copy-email" aria-label="Copy email address">Copy</button>' +
+              '</div>' +
+              '<div class="sayhi-direct-row">' +
+                '<a class="sayhi-direct-link" href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">' +
+                  '<span class="sayhi-direct-badge sayhi-direct-badge--social">' + linkSvg + '</span>' +
+                  '<span class="sayhi-direct-text">LinkedIn Profile ↗</span>' +
+                '</a>' +
+              '</div>' +
+              '<div class="sayhi-direct-row">' +
+                '<a class="sayhi-direct-link" href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">' +
+                  '<span class="sayhi-direct-badge sayhi-direct-badge--behance">' + linkSvg + '</span>' +
+                  '<span class="sayhi-direct-text">Behance Portfolio ↗</span>' +
+                '</a>' +
+              '</div>' +
+              '<div class="sayhi-direct-row sayhi-direct-row--static">' +
+                '<span class="sayhi-direct-badge sayhi-direct-badge--loc">' + pinSvg + '</span>' +
+                '<span class="sayhi-direct-text">' + escapeHtml(DATA.owner.location) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="sayhi-form-card">' +
+            '<form id="sayhi-form" class="sayhi-form" novalidate>' +
+              '<div class="sayhi-fields-row">' +
+                '<div class="sayhi-field">' +
+                  '<label class="sayhi-label" for="sayhi-name">Name</label>' +
+                  '<div class="sayhi-input-box">' +
+                    '<span class="sayhi-input-icon">' + userSvg + '</span>' +
+                    '<input type="text" id="sayhi-name" name="name" placeholder="Your name" required />' +
+                  '</div>' +
+                '</div>' +
+                '<div class="sayhi-field">' +
+                  '<label class="sayhi-label" for="sayhi-email">Email</label>' +
+                  '<div class="sayhi-input-box">' +
+                    '<span class="sayhi-input-icon">' + mailSvg + '</span>' +
+                    '<input type="email" id="sayhi-email" name="email" placeholder="you@email.com" required />' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="sayhi-fields-row">' +
+                '<div class="sayhi-field">' +
+                  '<label class="sayhi-label" for="sayhi-phone">Phone</label>' +
+                  '<div class="sayhi-input-box">' +
+                    '<span class="sayhi-input-icon">' + phoneSvg + '</span>' +
+                    '<input type="tel" id="sayhi-phone" name="phone" placeholder="+91 98765 43210" />' +
+                  '</div>' +
+                '</div>' +
+                '<div class="sayhi-field">' +
+                  '<label class="sayhi-label" id="sayhi-subject-label" for="sayhi-subject-trigger">Subject</label>' +
+                  '<div class="sayhi-dropdown" id="sayhi-dropdown">' +
+                    '<input type="hidden" id="sayhi-subject" name="subject" value="" />' +
+                    '<button type="button" class="sayhi-input-box sayhi-select-trigger is-placeholder" id="sayhi-subject-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sayhi-subject-label sayhi-subject-value">' +
+                      '<span class="sayhi-select-value" id="sayhi-subject-value">Select</span>' +
+                      '<span class="sayhi-select-chevron" aria-hidden="true">' + chevronSvg + '</span>' +
+                    '</button>' +
+                    '<div class="sayhi-select-menu hidden" id="sayhi-subject-menu" role="listbox" aria-labelledby="sayhi-subject-label">' +
+                      '<button type="button" class="sayhi-select-option" role="option" data-subject-value="Product Design / UX Role">Product Design / UX Role</button>' +
+                      '<button type="button" class="sayhi-select-option" role="option" data-subject-value="Freelance Project">Freelance Project</button>' +
+                      '<button type="button" class="sayhi-select-option" role="option" data-subject-value="Design Jury / Mentoring">Design Jury / Mentoring</button>' +
+                      '<button type="button" class="sayhi-select-option" role="option" data-subject-value="UGC / Brand Collaboration">UGC / Brand Collaboration</button>' +
+                      '<button type="button" class="sayhi-select-option" role="option" data-subject-value="Just saying hi!">Just saying hi!</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="sayhi-field">' +
+                '<label class="sayhi-label" for="sayhi-message">Message</label>' +
+                '<div class="sayhi-input-box sayhi-textarea-box">' +
+                  '<textarea id="sayhi-message" name="message" rows="5" placeholder="Please write your message..." required></textarea>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="sayhi-error hidden" id="sayhi-error" role="alert"></div>' +
+
+              '<div class="sayhi-form-footer">' +
+                '<button type="submit" class="sayhi-submit-btn">Send message</button>' +
+                '<span class="sayhi-form-hint">Sends to ' + escapeHtml(DATA.owner.email) + '</span>' +
+              '</div>' +
+            '</form>' +
+
+            '<div id="sayhi-success" class="sayhi-success hidden" aria-live="polite">' +
+              '<div class="sayhi-success-star">' + renderSingleStarSvg(36, "#FF583B") + '</div>' +
+              '<h2 class="sayhi-success-title">Message ready for Kanika!</h2>' +
+              '<p class="sayhi-success-copy">Your email client should open automatically. If it did not open, launch Gmail with one click or copy the message below.</p>' +
+              '<div class="sayhi-success-preview" id="sayhi-success-preview"></div>' +
+              '<div class="sayhi-success-actions">' +
+                '<a class="sayhi-submit-btn" id="sayhi-gmail-btn" href="#" target="_blank" rel="noopener noreferrer" data-cursor="external">Open in Gmail ↗</a>' +
+                '<button type="button" class="sayhi-secondary-btn" id="sayhi-copy-msg">Copy message</button>' +
+                '<button type="button" class="sayhi-text-btn" id="sayhi-reset-btn">Write another note</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+
+    var copyEmailBtn = document.getElementById("sayhi-copy-email");
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(DATA.owner.email).catch(function () {});
+        }
+        copyEmailBtn.textContent = "Copied ✓";
+        setTimeout(function () {
+          copyEmailBtn.textContent = "Copy";
+        }, 1800);
+      });
+    }
+
+    var dropdownEl = document.getElementById("sayhi-dropdown");
+    var subjectHidden = document.getElementById("sayhi-subject");
+    var subjectTrigger = document.getElementById("sayhi-subject-trigger");
+    var subjectValueEl = document.getElementById("sayhi-subject-value");
+    var subjectMenu = document.getElementById("sayhi-subject-menu");
+    if (dropdownEl && subjectTrigger && subjectMenu && subjectHidden && subjectValueEl) {
+      function setDropdownOpen(open) {
+        subjectMenu.classList.toggle("hidden", !open);
+        subjectTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+        dropdownEl.classList.toggle("is-open", open);
+      }
+
+      subjectTrigger.addEventListener("click", function () {
+        var willOpen = subjectMenu.classList.contains("hidden");
+        setDropdownOpen(willOpen);
+      });
+
+      subjectMenu.querySelectorAll(".sayhi-select-option").forEach(function (optBtn) {
+        optBtn.addEventListener("click", function () {
+          var val = optBtn.getAttribute("data-subject-value") || "";
+          subjectHidden.value = val;
+          subjectValueEl.textContent = val || "Select";
+          subjectTrigger.classList.toggle("is-placeholder", !val);
+          subjectMenu.querySelectorAll(".sayhi-select-option").forEach(function (o) {
+            o.classList.toggle("is-selected", o === optBtn);
+            o.setAttribute("aria-selected", o === optBtn ? "true" : "false");
+          });
+          setDropdownOpen(false);
+        });
+      });
+
+      document.addEventListener("click", function (ev) {
+        if (!document.body.contains(dropdownEl)) return;
+        if (!dropdownEl.contains(ev.target)) setDropdownOpen(false);
+      });
+    }
+
+    var formEl = document.getElementById("sayhi-form");
+    var errorEl = document.getElementById("sayhi-error");
+    var successEl = document.getElementById("sayhi-success");
+    var previewEl = document.getElementById("sayhi-success-preview");
+    var gmailBtn = document.getElementById("sayhi-gmail-btn");
+    var copyMsgBtn = document.getElementById("sayhi-copy-msg");
+    var resetBtn = document.getElementById("sayhi-reset-btn");
+    var lastComposedText = "";
+
+    if (formEl) {
+      formEl.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var nameVal = (document.getElementById("sayhi-name").value || "").trim();
+        var emailVal = (document.getElementById("sayhi-email").value || "").trim();
+        var phoneVal = (document.getElementById("sayhi-phone").value || "").trim();
+        var subjectSelect = document.getElementById("sayhi-subject");
+        var subjectVal = (subjectSelect && subjectSelect.value ? subjectSelect.value : "").trim() || "Saying Hi from Portfolio";
+        var msgVal = (document.getElementById("sayhi-message").value || "").trim();
+
+        if (!nameVal || !emailVal || emailVal.indexOf("@") === -1 || !msgVal) {
+          if (errorEl) {
+            errorEl.textContent = !nameVal
+              ? "Please enter your name."
+              : !emailVal || emailVal.indexOf("@") === -1
+                ? "Please enter a valid email address."
+                : "Please write a short message before sending.";
+            errorEl.classList.remove("hidden");
+          }
+          return;
+        }
+
+        if (errorEl) errorEl.classList.add("hidden");
+
+        var fullSubject = "[Portfolio · " + subjectVal + "] from " + nameVal;
+        var bodyLines = [
+          "Hi Kanika,",
+          "",
+          msgVal,
+          "",
+          "Name: " + nameVal,
+          "Email: " + emailVal
+        ];
+        if (phoneVal) bodyLines.push("Phone: " + phoneVal);
+        bodyLines.push("Topic: " + subjectVal);
+        var fullBody = bodyLines.join("\n");
+        lastComposedText = "To: " + DATA.owner.email + "\nSubject: " + fullSubject + "\n\n" + fullBody;
+
+        var mailtoUrl =
+          "mailto:" + encodeURIComponent(DATA.owner.email) +
+          "?subject=" + encodeURIComponent(fullSubject) +
+          "&body=" + encodeURIComponent(fullBody);
+
+        var gmailUrl =
+          "https://mail.google.com/mail/?view=cm&fs=1" +
+          "&to=" + encodeURIComponent(DATA.owner.email) +
+          "&su=" + encodeURIComponent(fullSubject) +
+          "&body=" + encodeURIComponent(fullBody);
+
+        if (previewEl) {
+          previewEl.innerHTML =
+            '<div><strong>From:</strong> ' + escapeHtml(nameVal) + ' (' + escapeHtml(emailVal) + ')</div>' +
+            '<div><strong>Subject:</strong> ' + escapeHtml(subjectVal) + '</div>' +
+            '<div class="sayhi-success-msg">' + escapeHtml(msgVal) + '</div>';
+        }
+        if (gmailBtn) gmailBtn.href = gmailUrl;
+
+        formEl.classList.add("hidden");
+        if (successEl) successEl.classList.remove("hidden");
+
+        var hiddenLink = document.createElement("a");
+        hiddenLink.href = mailtoUrl;
+        hiddenLink.style.display = "none";
+        document.body.appendChild(hiddenLink);
+        hiddenLink.click();
+        hiddenLink.remove();
+      });
+    }
+
+    if (copyMsgBtn) {
+      copyMsgBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText && lastComposedText) {
+          navigator.clipboard.writeText(lastComposedText).catch(function () {});
+        }
+        copyMsgBtn.textContent = "Copied ✓";
+        setTimeout(function () {
+          copyMsgBtn.textContent = "Copy message";
+        }, 1800);
+      });
+    }
+
+    if (resetBtn && formEl && successEl) {
+      resetBtn.addEventListener("click", function () {
+        formEl.reset();
+        if (subjectHidden) subjectHidden.value = "";
+        if (subjectValueEl) subjectValueEl.textContent = "Select";
+        if (subjectTrigger) subjectTrigger.classList.add("is-placeholder");
+        if (subjectMenu) {
+          subjectMenu.querySelectorAll(".sayhi-select-option").forEach(function (o) {
+            o.classList.remove("is-selected");
+            o.setAttribute("aria-selected", "false");
+          });
+        }
+        successEl.classList.add("hidden");
+        formEl.classList.remove("hidden");
+      });
+    }
+  }
+
   /* ---------- Router ---------- */
   function renderRoute() {
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
+      window.scrollTo(0, 0);
+    } else if (hash.indexOf("#/say-hi") === 0) {
+      renderSayHiPage();
       window.scrollTo(0, 0);
     } else {
       renderMainPortfolio();
@@ -1431,6 +1711,12 @@
       return;
     }
 
+    var drawerLink = e.target.closest("#mobile-nav-drawer a");
+    if (drawerLink && drawer && menuBtn) {
+      drawer.classList.add("hidden");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
     var link = e.target.closest("[data-anchor]");
     if (link) {
       e.preventDefault();
@@ -1438,7 +1724,7 @@
       if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
       var targetId = link.getAttribute("data-anchor");
       var hash = window.location.hash || "#/";
-      if (hash.indexOf("#/work/") === 0) {
+      if (hash.indexOf("#/work/") === 0 || hash.indexOf("#/say-hi") === 0) {
         pendingScrollId = targetId;
         window.location.hash = "#/";
       } else {
@@ -1488,11 +1774,16 @@
 
   function syncActiveNavLink() {
     var navLinks = document.querySelectorAll(".top-nav__links a");
+    var ctaLink = document.querySelector(".top-nav__cta");
+    var hash = window.location.hash || "#/";
+    var isSayHi = hash.indexOf("#/say-hi") === 0;
+    if (ctaLink) ctaLink.classList.toggle("is-active", isSayHi);
     if (!navLinks.length) return;
 
-    var hash = window.location.hash || "#/";
     var activeKey = "sec-about";
-    if (hash.indexOf("#/work/") === 0) {
+    if (isSayHi) {
+      activeKey = "";
+    } else if (hash.indexOf("#/work/") === 0) {
       activeKey = "sec-projects";
     } else {
       var projectsEl = document.getElementById("sec-projects");
@@ -1509,7 +1800,7 @@
 
     navLinks.forEach(function (a) {
       var key = a.getAttribute("data-anchor") || a.getAttribute("href");
-      a.classList.toggle("is-active", key === activeKey);
+      a.classList.toggle("is-active", Boolean(activeKey) && key === activeKey);
     });
   }
 
