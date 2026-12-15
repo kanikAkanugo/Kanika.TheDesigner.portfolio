@@ -13,6 +13,10 @@
     var pourTimer = null;
 
     window.addEventListener("mousemove", function (e) {
+      if (window.innerWidth <= 760) {
+        cursor.classList.remove("is-visible", "is-pressed", "is-link", "is-pill", "is-water-can");
+        return;
+      }
       cursor.style.transform = "translate3d(" + e.clientX + "px, " + e.clientY + "px, 0)";
       cursor.classList.add("is-visible");
 

@@ -425,7 +425,7 @@
       .join("");
 
     var sideHustlesHtml = DATA.sideHustles
-      .map(function (item) {
+      .map(function (item, idx) {
         var imgs = (item.images || [])
           .map(function (im) {
             return '<img class="' + escapeHtml(im.className) + '" src="' + escapeHtml(im.src) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" />';
@@ -441,7 +441,7 @@
         var cardClose = item.url ? '</a>' : hasMultiLinks ? '</button>' : '</div>';
 
         return (
-          '<div class="side-card-wrap">' +
+          '<div class="side-card-wrap' + (idx === 0 ? " is-mobile-active" : "") + '" data-side-idx="' + idx + '">' +
             (item.stickerTopRight ? '<img class="side-sticker-tr" src="' + escapeHtml(item.stickerTopRight) + '" alt="" aria-hidden="true" loading="lazy" />' : "") +
             cardOpen +
               '<div class="side-folder-media side-folder-media--' + escapeHtml(item.id) + '">' + imgs + '</div>' +
@@ -455,6 +455,20 @@
         );
       })
       .join("");
+
+    var sideTabsHtml =
+      '<div class="side-mobile-tabs" id="side-mobile-tabs" role="tablist" aria-label="Switch side hustle project">' +
+        DATA.sideHustles
+          .map(function (item, idx) {
+            var shortLabel = idx === 1 ? "Front-end" : idx === 2 ? "Brand Design" : item.title;
+            return (
+              '<button type="button" class="side-mobile-tab' + (idx === 0 ? " is-active" : "") + '" data-side-tab="' + idx + '" role="tab" aria-selected="' + (idx === 0 ? "true" : "false") + '">' +
+                escapeHtml(shortLabel) +
+              '</button>'
+            );
+          })
+          .join("") +
+      '</div>';
 
     var folderFxBySlug = {
       "pharmaceutical":
@@ -615,7 +629,8 @@
               '<p class="section-sub-apple">( Side Hustle )</p>' +
             '</div>' +
           '</div>' +
-          '<div class="side-hustle-grid">' + sideHustlesHtml + '</div>' +
+          sideTabsHtml +
+          '<div class="side-hustle-grid" id="side-hustle-grid">' + sideHustlesHtml + '</div>' +
         '</section>' +
 
         '<!-- Section 7: Slide 7 Selected Projects -->' +
@@ -636,6 +651,31 @@
     initCapabilityPills();
     initLinkedInCard();
     initStarOrbitHub();
+    initSideMobileTabs();
+  }
+
+  function initSideMobileTabs() {
+    var tabsWrap = document.getElementById("side-mobile-tabs");
+    var grid = document.getElementById("side-hustle-grid");
+    if (!tabsWrap || !grid) return;
+
+    var tabBtns = Array.prototype.slice.call(tabsWrap.querySelectorAll(".side-mobile-tab"));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".side-card-wrap"));
+    if (!tabBtns.length || !cards.length) return;
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-side-tab"));
+        tabBtns.forEach(function (t, i) {
+          var active = i === idx;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        cards.forEach(function (c, i) {
+          c.classList.toggle("is-mobile-active", i === idx);
+        });
+      });
+    });
   }
 
   function initDnaCards() {
