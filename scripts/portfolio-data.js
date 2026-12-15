@@ -156,15 +156,15 @@ window.PORTFOLIO_DATA = {
       {
         tag: "LINKEDIN",
         metric: "100k+ impressions",
-        detail: "7,490+ followers · Sharing UX/UI craft, systems thinking & AI experiments",
+        detail: "7,650+ followers · Sharing UX/UI craft, systems thinking & AI experiments",
         profileUrl: "https://www.linkedin.com/in/kanika-kanugo-638388286",
         activityUrl: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/",
-        liveJsonUrl: "",
+        liveJsonUrl: "https://gist.githubusercontent.com/kanikAkanugo/a315ad6eab3ff3f24ea090ff152a0572/raw/linkedin.json",
         posts: [
           {
             badge: "Latest activity",
             metric: "100k+ impressions",
-            detail: "7,490+ followers · Sharing UX/UI craft, systems thinking & AI experiments",
+            detail: "7,650+ followers · Sharing UX/UI craft, systems thinking & AI experiments",
             url: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/"
           },
           {

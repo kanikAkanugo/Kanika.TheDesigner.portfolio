@@ -757,7 +757,7 @@
         .then(function (remote) {
           if (remote && Array.isArray(remote.posts) && remote.posts.length) {
             posts = remote.posts;
-            applyPost(0);
+            applyPost(postIdx);
           }
         })
         .catch(function () {});
