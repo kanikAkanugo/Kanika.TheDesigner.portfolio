@@ -362,16 +362,6 @@
       '<div class="capability-row">' + row1Html + '</div>' +
       '<div class="capability-row">' + row2Html + '</div>';
 
-    var marqueeSegment = DATA.owner.marqueeItems
-      .map(function (item) {
-        return (
-          '<span class="ticker-chip">' + escapeHtml(item) + '</span>' +
-          '<span class="ticker-star" aria-hidden="true">' + renderBurstStarSvg("ticker-star__svg") + '</span>'
-        );
-      })
-      .join("");
-    var marqueeHalf = marqueeSegment + marqueeSegment;
-
     var highlightsHtml = DATA.starSpotlight.highlights
       .map(function (h, idx) {
         var photos = Array.isArray(h.photos) ? h.photos : [];
@@ -570,19 +560,12 @@
           '</div>' +
         '</section>' +
 
-        '<!-- Section 3: Slide 3 Statement + Slide 4 Marquee -->' +
+        '<!-- Section 3: Slide 3 Statement -->' +
         '<section class="statement-section">' +
           '<h2 class="statement-headline">' + statementHtml + '</h2>' +
           '<div class="capability-pills" id="capability-pills">' + capabilityPillsHtml + '</div>' +
           '<div class="capability-note-line" id="capability-note-line"><span class="capability-note-dot" id="capability-note-dot"></span><span id="capability-note-text">Tap any pill to see how it shapes my work.</span></div>' +
         '</section>' +
-
-        '<div class="ticker-chip-stage" aria-hidden="true">' +
-          '<div class="ticker-track">' +
-            '<div class="ticker-group">' + marqueeHalf + '</div>' +
-            '<div class="ticker-group">' + marqueeHalf + '</div>' +
-          '</div>' +
-        '</div>' +
 
         '<!-- Section 4: Slide 5 Interactive Orbiting Role Hub -->' +
         '<section class="star-spotlight-wrap" id="star-spotlight-section">' +

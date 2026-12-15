@@ -15,13 +15,7 @@ window.PORTFOLIO_DATA = {
     heroYear: "2026",
     heroBadge: "UX/UI designer",
     quote: "Great products start with great taste, and the curiosity to make complexity disappear.",
-    philosophy: "I believe great taste builds better products. Outside design work, I love to play with AI, experimenting hands-on to evolve my thinking and technical craft.",
-    marqueeItems: [
-      "User Interface",
-      "User Experience",
-      "Researcher",
-      "AI-Enabled Experiences"
-    ]
+    philosophy: "I believe great taste builds better products. Outside design work, I love to play with AI, experimenting hands-on to evolve my thinking and technical craft."
   },
 
   meetDesigner: {
