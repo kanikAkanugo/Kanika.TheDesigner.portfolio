@@ -1337,7 +1337,8 @@
     var mailSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>';
     var phoneSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
     var chevronSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-    var linkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+    var linkedinSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>';
+    var behanceSvg = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2.2 6.5H7.2C9.1 6.5 10.4 7.5 10.4 9.2C10.4 10.3 9.7 11.2 8.7 11.6C10.0 11.9 10.8 13.0 10.8 14.4C10.8 16.3 9.4 17.5 7.2 17.5H2.2V6.5ZM4.4 8.2V10.6H6.8C7.7 10.6 8.2 10.1 8.2 9.4C8.2 8.7 7.7 8.2 6.8 8.2H4.4ZM4.4 12.4V15.2H7.0C8.0 15.2 8.6 14.7 8.6 13.8C8.6 12.9 8.0 12.4 7.0 12.4H4.4Z"/><path d="M14.6 7.3H19.7V8.7H14.6V7.3Z"/><path d="M17.1 9.9C19.5 9.9 21.1 11.5 21.1 13.8V14.4H15.0C15.2 15.5 16.0 16.2 17.2 16.2C18.1 16.2 18.8 15.9 19.3 15.4L20.7 16.5C19.9 17.4 18.7 17.9 17.1 17.9C14.6 17.9 13.0 16.3 13.0 13.9C13.0 11.5 14.6 9.9 17.1 9.9ZM15.0 13.0H19.1C18.9 12.0 18.1 11.4 17.1 11.4C16.0 11.4 15.2 12.0 15.0 13.0Z"/></svg>';
     var pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
 
     appRoot.innerHTML =
@@ -1358,13 +1359,13 @@
               '</div>' +
               '<div class="sayhi-direct-row">' +
                 '<a class="sayhi-direct-link" href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">' +
-                  '<span class="sayhi-direct-badge sayhi-direct-badge--social">' + linkSvg + '</span>' +
+                  '<span class="sayhi-direct-badge sayhi-direct-badge--linkedin">' + linkedinSvg + '</span>' +
                   '<span class="sayhi-direct-text">LinkedIn Profile ↗</span>' +
                 '</a>' +
               '</div>' +
               '<div class="sayhi-direct-row">' +
                 '<a class="sayhi-direct-link" href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">' +
-                  '<span class="sayhi-direct-badge sayhi-direct-badge--behance">' + linkSvg + '</span>' +
+                  '<span class="sayhi-direct-badge sayhi-direct-badge--behance">' + behanceSvg + '</span>' +
                   '<span class="sayhi-direct-text">Behance Portfolio ↗</span>' +
                 '</a>' +
               '</div>' +
