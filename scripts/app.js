@@ -40,46 +40,219 @@
 
   function renderFooterGardenSvg() {
     return (
-      '<svg class="garden-svg" id="garden-svg" viewBox="0 0 360 220" fill="none" role="img" aria-label="Illustrated cluster of rubber plant, money plant, sunflower, and lilies">' +
+      '<svg class="garden-svg" id="garden-svg" viewBox="0 0 1200 225" preserveAspectRatio="xMidYMax slice" fill="none" role="img" aria-label="Interactive plants and flowers across the footer — click anywhere to water and grow">' +
         '<defs>' +
-          '<filter id="garden-crayon" x="-6%" y="-6%" width="112%" height="112%">' +
-            '<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" />' +
+          '<filter id="garden-crayon" x="-4%" y="-6%" width="108%" height="112%">' +
+            '<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />' +
             '<feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />' +
           '</filter>' +
         '</defs>' +
-        '<ellipse cx="180" cy="202" rx="142" ry="9" fill="rgba(15, 23, 42, 0.08)" />' +
+        '<rect x="0" y="213" width="1200" height="12" fill="rgba(15, 23, 42, 0.06)" />' +
         '<g filter="url(#garden-crayon)">' +
-          '<!-- 1. Sunflower (Back-center terracotta pot) -->' +
-          '<g class="garden-plant garden-plant--sunflower">' +
-            '<path d="M188 158 Q186 112 190 68" stroke="#3b7a48" stroke-width="5" stroke-linecap="round" />' +
-            '<path d="M187 124 Q166 112 162 126 Q174 134 187 124 Z" fill="#469156" />' +
-            '<path d="M189 108 Q211 94 214 110 Q200 120 189 108 Z" fill="#3b7a48" />' +
-            '<g transform="translate(190 64)">' +
-              '<g class="sunflower-bloom">' +
-              '<g fill="#fbbf24" stroke="#f59e0b" stroke-width="1.2">' +
-                '<ellipse cx="0" cy="-22" rx="6.5" ry="12" />' +
-                '<ellipse cx="0" cy="22" rx="6.5" ry="12" />' +
-                '<ellipse cx="-22" cy="0" rx="12" ry="6.5" />' +
-                '<ellipse cx="22" cy="0" rx="12" ry="6.5" />' +
-                '<ellipse cx="-16" cy="-16" rx="11" ry="6" transform="rotate(45 -16 -16)" />' +
-                '<ellipse cx="16" cy="-16" rx="11" ry="6" transform="rotate(-45 16 -16)" />' +
-                '<ellipse cx="-16" cy="16" rx="11" ry="6" transform="rotate(-45 -16 16)" />' +
-                '<ellipse cx="16" cy="16" rx="11" ry="6" transform="rotate(45 16 16)" />' +
+
+          '<!-- CLUSTER 1 (Left Edge): Broad Rubber Plant + Trailing Money Plant + Coral Lily -->' +
+          '<g transform="translate(36 16)">' +
+            '<g class="garden-plant garden-plant--rubber">' +
+            '<path d="M84 166 Q80 124 88 84" stroke="#4d3b32" stroke-width="5.2" stroke-linecap="round" />' +
+            '<path d="M84 142 C48 130 36 104 58 94 C76 86 86 114 84 142 Z" fill="#214f3b" stroke="#183a2b" stroke-width="1.3" />' +
+            '<path d="M84 140 Q65 114 60 98" stroke="#8ec49f" stroke-width="1.4" stroke-linecap="round" />' +
+            '<path d="M85 130 C118 118 130 92 108 82 C90 74 82 102 85 130 Z" fill="#4d2638" stroke="#361926" stroke-width="1.3" />' +
+            '<path d="M86 127 Q104 102 108 86" stroke="#d99aaa" stroke-width="1.3" stroke-linecap="round" />' +
+            '<path d="M86 98 C66 74 75 46 89 46 C103 46 108 74 86 98 Z" fill="#296248" stroke="#183a2b" stroke-width="1.3" />' +
+            '<path d="M88 94 L89 52" stroke="#9ad4ae" stroke-width="1.3" stroke-linecap="round" />' +
+            '<g class="garden-sprout garden-sprout--rubber">' +
+              '<path d="M88 78 Q83 48 91 26" stroke="#296248" stroke-width="3.6" stroke-linecap="round" />' +
+              '<path d="M89 54 C58 44 52 22 72 18 C86 16 90 38 89 54 Z" fill="#347556" stroke="#183a2b" stroke-width="1.3" />' +
+              '<path d="M89 46 C114 34 118 14 102 12 C89 10 86 32 89 46 Z" fill="#ff583b" opacity="0.9" />' +
+              '<path d="M90 30 Q97 6 88 0 Q80 12 90 30 Z" fill="#ff7e67" />' +
+            '</g>' +
+            '<path d="M52 162 L116 162 L109 208 Q84 212 59 208 Z" fill="#323542" stroke="#1e2029" stroke-width="1.5" />' +
+            '<rect x="47" y="155" width="74" height="10" rx="4" fill="#3f4352" stroke="#1e2029" stroke-width="1.5" />' +
+            '</g>' +
+          '</g>' +
+
+          '<g transform="translate(152 22)">' +
+            '<g class="garden-plant garden-plant--money">' +
+            '<path d="M58 162 Q48 134 36 122" stroke="#358654" stroke-width="3.2" stroke-linecap="round" />' +
+            '<path d="M64 162 Q76 132 88 122" stroke="#358654" stroke-width="3.2" stroke-linecap="round" />' +
+            '<path d="M36 124 C18 116 18 96 36 104 C46 94 56 110 36 124 Z" fill="#46ae6e" stroke="#287246" stroke-width="1.3" />' +
+            '<path d="M88 124 C106 116 104 94 86 106 C76 96 70 110 88 124 Z" fill="#358654" stroke="#245d3a" stroke-width="1.3" />' +
+            '<path d="M61 154 C42 134 52 116 62 125 C72 116 82 134 61 154 Z" fill="#57c482" stroke="#2d7a4c" stroke-width="1.3" />' +
+            '<g class="garden-sprout garden-sprout--money">' +
+              '<path d="M46 164 Q24 182 36 202" stroke="#2d7a4c" stroke-width="2.8" stroke-linecap="round" />' +
+              '<path d="M32 184 C14 178 13 196 29 198 C36 202 42 190 32 184 Z" fill="#8ee3af" stroke="#2d7a4c" stroke-width="1.2" />' +
+              '<path d="M76 164 Q98 182 86 202" stroke="#2d7a4c" stroke-width="2.8" stroke-linecap="round" />' +
+              '<path d="M90 186 C108 180 109 198 93 200 C86 204 80 192 90 186 Z" fill="#46ae6e" stroke="#245d3a" stroke-width="1.2" />' +
+            '</g>' +
+            '<path d="M36 160 L88 160 L82 200 Q62 204 42 200 Z" fill="#f2eadc" stroke="#cfc2ae" stroke-width="1.5" />' +
+            '<rect x="31" y="154" width="62" height="9" rx="4" fill="#fbf6ee" stroke="#cfc2ae" stroke-width="1.5" />' +
+            '<circle cx="52" cy="178" r="1.6" fill="#b8aa96" />' +
+            '<circle cx="69" cy="186" r="1.4" fill="#b8aa96" />' +
+            '</g>' +
+          '</g>' +
+
+          '<g transform="translate(262 18)">' +
+            '<g class="garden-plant garden-plant--lily">' +
+            '<path d="M54 162 Q38 112 34 80" stroke="#2f7d54" stroke-width="4" stroke-linecap="round" />' +
+            '<path d="M64 162 Q78 114 86 84" stroke="#276946" stroke-width="4" stroke-linecap="round" />' +
+            '<g transform="translate(36 74) rotate(-10)">' +
+              '<path d="M0 6 C-18 -2 -22 -20 -4 -18 C-10 -32 10 -32 4 -18 C22 -20 18 -2 0 6 Z" fill="#fff8f6" stroke="#e4b3a6" stroke-width="1.4" />' +
+              '<circle cx="0" cy="-9" r="3" fill="#ff583b" />' +
+            '</g>' +
+            '<g class="garden-sprout garden-sprout--lily">' +
+              '<path d="M60 120 Q72 80 76 50" stroke="#368b5e" stroke-width="3.2" stroke-linecap="round" />' +
+              '<g transform="translate(77 48) rotate(12)">' +
+                '<path d="M0 6 C-16 -2 -20 -18 -4 -16 C-8 -28 8 -28 4 -16 C20 -18 16 -2 0 6 Z" fill="#fff5f2" stroke="#ff7e67" stroke-width="1.4" />' +
+                '<circle cx="0" cy="-8" r="2.8" fill="#ff3d1b" />' +
               '</g>' +
-              '<circle cx="0" cy="0" r="15" fill="#4a2816" />' +
-              '<circle cx="-5" cy="-2" r="2.2" fill="#ffffff" />' +
-              '<circle cx="5" cy="-2" r="2.2" fill="#ffffff" />' +
-              '<circle cx="-4.5" cy="-2" r="1.1" fill="#111111" />' +
-              '<circle cx="5.5" cy="-2" r="1.1" fill="#111111" />' +
-              '<ellipse cx="-8" cy="2.5" rx="2.6" ry="1.5" fill="#ff7e79" opacity="0.85" />' +
-              '<ellipse cx="8" cy="2.5" rx="2.6" ry="1.5" fill="#ff7e79" opacity="0.85" />' +
-              '<path d="M-3.5 4.5 Q0 7.5 3.5 4.5" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" />' +
+            '</g>' +
+            '<path d="M30 160 L88 160 L82 204 Q59 208 36 204 Z" fill="#cedbd0" stroke="#9fb3a2" stroke-width="1.5" />' +
+            '<rect x="25" y="153" width="68" height="10" rx="4" fill="#dde7df" stroke="#9fb3a2" stroke-width="1.5" />' +
+            '</g>' +
+          '</g>' +
+
+          '<!-- CLUSTER 2 (Center): Radiant Smiling Sunflowers + Money Plant + Lilies -->' +
+          '<g transform="translate(390 12)">' +
+            '<g class="garden-plant garden-plant--sunflower">' +
+            '<path d="M98 168 Q94 114 100 66" stroke="#3b7a48" stroke-width="5.6" stroke-linecap="round" />' +
+            '<path d="M96 130 Q70 116 66 132 Q80 142 96 130 Z" fill="#469156" />' +
+            '<path d="M98 110 Q124 94 128 112 Q112 124 98 110 Z" fill="#3b7a48" />' +
+            '<g transform="translate(100 62)">' +
+              '<g class="sunflower-bloom">' +
+                '<g fill="#fbbf24" stroke="#f59e0b" stroke-width="1.3">' +
+                  '<ellipse cx="0" cy="-24" rx="7" ry="13" />' +
+                  '<ellipse cx="0" cy="24" rx="7" ry="13" />' +
+                  '<ellipse cx="-24" cy="0" rx="13" ry="7" />' +
+                  '<ellipse cx="24" cy="0" rx="13" ry="7" />' +
+                  '<ellipse cx="-17" cy="-17" rx="12" ry="6.5" transform="rotate(45 -17 -17)" />' +
+                  '<ellipse cx="17" cy="-17" rx="12" ry="6.5" transform="rotate(-45 17 -17)" />' +
+                  '<ellipse cx="-17" cy="17" rx="12" ry="6.5" transform="rotate(-45 -17 17)" />' +
+                  '<ellipse cx="17" cy="17" rx="12" ry="6.5" transform="rotate(45 17 17)" />' +
+                '</g>' +
+                '<circle cx="0" cy="0" r="16.5" fill="#4a2816" />' +
+                '<circle cx="-5.5" cy="-2.2" r="2.4" fill="#ffffff" />' +
+                '<circle cx="5.5" cy="-2.2" r="2.4" fill="#ffffff" />' +
+                '<circle cx="-5" cy="-2.2" r="1.2" fill="#111111" />' +
+                '<circle cx="6" cy="-2.2" r="1.2" fill="#111111" />' +
+                '<ellipse cx="-8.5" cy="2.8" rx="2.8" ry="1.6" fill="#ff7e79" opacity="0.88" />' +
+                '<ellipse cx="8.5" cy="2.8" rx="2.8" ry="1.6" fill="#ff7e79" opacity="0.88" />' +
+                '<path d="M-4 5 Q0 8.5 4 5" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" />' +
               '</g>' +
             '</g>' +
             '<g class="garden-sprout garden-sprout--sunflower">' +
-              '<path d="M190 128 Q216 96 225 60" stroke="#3b7a48" stroke-width="4" stroke-linecap="round" />' +
-              '<g transform="translate(226 57) scale(0.74)">' +
-                '<g fill="#fcd34d" stroke="#f59e0b" stroke-width="1.2">' +
+              '<path d="M100 132 Q132 98 142 54" stroke="#3b7a48" stroke-width="4.2" stroke-linecap="round" />' +
+              '<g transform="translate(143 51) scale(0.76)">' +
+                '<g fill="#fcd34d" stroke="#f59e0b" stroke-width="1.3">' +
+                  '<ellipse cx="0" cy="-22" rx="6.5" ry="12" />' +
+                  '<ellipse cx="0" cy="22" rx="6.5" ry="12" />' +
+                  '<ellipse cx="-22" cy="0" rx="12" ry="6.5" />' +
+                  '<ellipse cx="22" cy="0" rx="12" ry="6.5" />' +
+                  '<ellipse cx="-16" cy="-16" rx="11" ry="6" transform="rotate(45 -16 -16)" />' +
+                  '<ellipse cx="16" cy="-16" rx="11" ry="6" transform="rotate(-45 16 -16)" />' +
+                  '<ellipse cx="-16" cy="16" rx="11" ry="6" transform="rotate(-45 -16 16)" />' +
+                  '<ellipse cx="16" cy="16" rx="11" ry="6" transform="rotate(45 16 16)" />' +
+                '</g>' +
+                '<circle cx="0" cy="0" r="14" fill="#4a2816" />' +
+              '</g>' +
+            '</g>' +
+            '<path d="M68 164 L132 164 L124 210 Q100 214 76 210 Z" fill="#d96b43" stroke="#b94d28" stroke-width="1.5" />' +
+            '<rect x="63" y="157" width="74" height="10" rx="4" fill="#e57c56" stroke="#b94d28" stroke-width="1.5" />' +
+            '</g>' +
+          '</g>' +
+
+          '<g transform="translate(556 16)">' +
+            '<g class="garden-plant garden-plant--lily">' +
+            '<path d="M62 162 Q46 112 42 78" stroke="#2f7d54" stroke-width="4.2" stroke-linecap="round" />' +
+            '<path d="M72 162 Q86 114 96 84" stroke="#276946" stroke-width="4.2" stroke-linecap="round" />' +
+            '<path d="M66 162 Q68 118 68 88" stroke="#368b5e" stroke-width="3.8" stroke-linecap="round" />' +
+            '<g transform="translate(68 84)">' +
+              '<path d="M0 6 C-20 -2 -24 -22 -4 -20 C-10 -34 10 -34 4 -20 C24 -22 20 -2 0 6 Z" fill="#fff8f6" stroke="#e4b3a6" stroke-width="1.5" />' +
+              '<circle cx="0" cy="-10" r="3.2" fill="#ff583b" />' +
+              '<path d="M0 -10 L-7 -18 M0 -10 L7 -18 M0 -10 L0 -20" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" />' +
+            '</g>' +
+            '<g class="garden-sprout garden-sprout--lily">' +
+              '<path d="M70 116 Q96 82 104 50" stroke="#2f7d54" stroke-width="3.2" stroke-linecap="round" />' +
+              '<g transform="translate(105 46) rotate(14)">' +
+                '<path d="M0 6 C-16 -2 -20 -18 -4 -16 C-8 -28 8 -28 4 -16 C20 -18 16 -2 0 6 Z" fill="#fff5f2" stroke="#ff7e67" stroke-width="1.4" />' +
+                '<circle cx="0" cy="-8" r="2.8" fill="#ff3d1b" />' +
+              '</g>' +
+              '<g transform="translate(40 54) rotate(-14) scale(0.88)">' +
+                '<path d="M0 6 C-16 -2 -20 -18 -4 -16 C-8 -28 8 -28 4 -16 C20 -18 16 -2 0 6 Z" fill="#fff5f2" stroke="#e4b3a6" stroke-width="1.4" />' +
+                '<circle cx="0" cy="-8" r="2.6" fill="#ff583b" />' +
+              '</g>' +
+              '<path d="M72 22 L75 29 L82 26 L77 32 L84 34 L77 36 L82 42 L75 39 L72 46 L69 39 L62 42 L67 36 L60 34 L67 32 L62 26 L69 29 Z" fill="#ff583b" />' +
+            '</g>' +
+            '<path d="M38 160 L98 160 L91 205 Q68 209 45 205 Z" fill="#cedbd0" stroke="#9fb3a2" stroke-width="1.5" />' +
+            '<rect x="33" y="153" width="70" height="10" rx="4" fill="#dde7df" stroke="#9fb3a2" stroke-width="1.5" />' +
+            '</g>' +
+          '</g>' +
+
+          '<!-- CLUSTER 3 (Center-Right & Far Right): Second Rubber Plant + Money Plant Cascade + Companion Sunflowers -->' +
+          '<g transform="translate(698 20)">' +
+            '<g class="garden-plant garden-plant--money">' +
+            '<path d="M58 162 Q46 132 34 118" stroke="#358654" stroke-width="3.2" stroke-linecap="round" />' +
+            '<path d="M64 162 Q78 130 92 118" stroke="#358654" stroke-width="3.2" stroke-linecap="round" />' +
+            '<path d="M34 120 C16 112 16 92 34 100 C44 90 54 106 34 120 Z" fill="#46ae6e" stroke="#287246" stroke-width="1.3" />' +
+            '<path d="M92 120 C110 112 108 90 90 102 C80 92 74 106 92 120 Z" fill="#358654" stroke="#245d3a" stroke-width="1.3" />' +
+            '<path d="M61 152 C42 132 52 114 62 123 C72 114 82 132 61 152 Z" fill="#57c482" stroke="#2d7a4c" stroke-width="1.3" />' +
+            '<g class="garden-sprout garden-sprout--money">' +
+              '<path d="M44 164 Q22 184 36 204" stroke="#2d7a4c" stroke-width="2.8" stroke-linecap="round" />' +
+              '<path d="M32 186 C14 180 13 198 29 200 C36 204 42 192 32 186 Z" fill="#8ee3af" stroke="#2d7a4c" stroke-width="1.2" />' +
+              '<path d="M78 164 Q102 184 90 204" stroke="#2d7a4c" stroke-width="2.8" stroke-linecap="round" />' +
+              '<path d="M94 186 C112 180 113 198 97 200 C90 204 84 192 94 186 Z" fill="#46ae6e" stroke="#245d3a" stroke-width="1.2" />' +
+            '</g>' +
+            '<path d="M36 160 L88 160 L82 202 Q62 206 42 202 Z" fill="#e9e1d2" stroke="#c8ba9f" stroke-width="1.5" />' +
+            '<rect x="31" y="154" width="62" height="9" rx="4" fill="#f7f1e6" stroke="#c8ba9f" stroke-width="1.5" />' +
+            '</g>' +
+          '</g>' +
+
+          '<g transform="translate(822 16)">' +
+            '<g class="garden-plant garden-plant--rubber">' +
+            '<path d="M78 164 Q74 124 82 86" stroke="#4d3b32" stroke-width="5" stroke-linecap="round" />' +
+            '<path d="M79 140 C46 128 36 102 56 92 C72 86 82 114 79 140 Z" fill="#4d2638" stroke="#361926" stroke-width="1.3" />' +
+            '<path d="M80 137 Q62 112 58 96" stroke="#d99aaa" stroke-width="1.3" stroke-linecap="round" />' +
+            '<path d="M80 128 C112 116 122 90 102 82 C86 76 78 102 80 128 Z" fill="#214f3b" stroke="#183a2b" stroke-width="1.3" />' +
+            '<path d="M81 125 Q96 102 100 86" stroke="#8ec49f" stroke-width="1.3" stroke-linecap="round" />' +
+            '<path d="M81 100 C62 76 70 48 83 48 C96 48 102 76 81 100 Z" fill="#296248" stroke="#183a2b" stroke-width="1.3" />' +
+            '<g class="garden-sprout garden-sprout--rubber">' +
+              '<path d="M82 78 Q78 48 86 28" stroke="#296248" stroke-width="3.4" stroke-linecap="round" />' +
+              '<path d="M84 54 C54 44 50 22 68 18 C82 16 86 38 84 54 Z" fill="#347556" stroke="#183a2b" stroke-width="1.3" />' +
+              '<path d="M84 44 C108 32 112 14 96 12 C84 10 81 30 84 44 Z" fill="#ff583b" opacity="0.88" />' +
+            '</g>' +
+            '<path d="M48 162 L110 162 L103 208 Q79 212 55 208 Z" fill="#323542" stroke="#1e2029" stroke-width="1.5" />' +
+            '<rect x="43" y="155" width="72" height="10" rx="4" fill="#3f4352" stroke="#1e2029" stroke-width="1.5" />' +
+            '</g>' +
+          '</g>' +
+
+          '<g transform="translate(958 14)">' +
+            '<g class="garden-plant garden-plant--sunflower">' +
+            '<path d="M90 166 Q88 118 94 74" stroke="#3b7a48" stroke-width="5" stroke-linecap="round" />' +
+            '<path d="M89 132 Q66 118 62 132 Q74 140 89 132 Z" fill="#469156" />' +
+            '<path d="M91 112 Q114 98 118 112 Q104 122 91 112 Z" fill="#3b7a48" />' +
+            '<g transform="translate(94 70) scale(0.92)">' +
+              '<g class="sunflower-bloom">' +
+                '<g fill="#fbbf24" stroke="#f59e0b" stroke-width="1.3">' +
+                  '<ellipse cx="0" cy="-22" rx="6.5" ry="12" />' +
+                  '<ellipse cx="0" cy="22" rx="6.5" ry="12" />' +
+                  '<ellipse cx="-22" cy="0" rx="12" ry="6.5" />' +
+                  '<ellipse cx="22" cy="0" rx="12" ry="6.5" />' +
+                  '<ellipse cx="-16" cy="-16" rx="11" ry="6" transform="rotate(45 -16 -16)" />' +
+                  '<ellipse cx="16" cy="-16" rx="11" ry="6" transform="rotate(-45 16 -16)" />' +
+                  '<ellipse cx="-16" cy="16" rx="11" ry="6" transform="rotate(-45 -16 16)" />' +
+                  '<ellipse cx="16" cy="16" rx="11" ry="6" transform="rotate(45 16 16)" />' +
+                '</g>' +
+                '<circle cx="0" cy="0" r="15" fill="#4a2816" />' +
+                '<circle cx="-4.8" cy="-2" r="2" fill="#ffffff" />' +
+                '<circle cx="4.8" cy="-2" r="2" fill="#ffffff" />' +
+                '<circle cx="-4.3" cy="-2" r="1" fill="#111111" />' +
+                '<circle cx="5.3" cy="-2" r="1" fill="#111111" />' +
+                '<path d="M-3.5 4.2 Q0 7.2 3.5 4.2" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" />' +
+              '</g>' +
+            '</g>' +
+            '<g class="garden-sprout garden-sprout--sunflower">' +
+              '<path d="M92 134 Q64 98 56 58" stroke="#3b7a48" stroke-width="4" stroke-linecap="round" />' +
+              '<g transform="translate(55 54) scale(0.7)">' +
+                '<g fill="#fcd34d" stroke="#f59e0b" stroke-width="1.3">' +
                   '<ellipse cx="0" cy="-20" rx="6" ry="11" />' +
                   '<ellipse cx="0" cy="20" rx="6" ry="11" />' +
                   '<ellipse cx="-20" cy="0" rx="11" ry="6" />' +
@@ -92,87 +265,31 @@
                 '<circle cx="0" cy="0" r="13" fill="#4a2816" />' +
               '</g>' +
             '</g>' +
-            '<path d="M162 156 L218 156 L211 197 Q190 202 169 197 Z" fill="#d96b43" stroke="#b94d28" stroke-width="1.4" />' +
-            '<rect x="158" y="150" width="64" height="10" rx="4" fill="#e57c56" stroke="#b94d28" stroke-width="1.4" />' +
-          '</g>' +
-
-          '<!-- 2. Rubber Plant (Left dark clay pot) -->' +
-          '<g class="garden-plant garden-plant--rubber">' +
-            '<path d="M78 160 Q76 122 82 88" stroke="#4d3b32" stroke-width="4.5" stroke-linecap="round" />' +
-            '<path d="M79 138 C52 128 42 104 60 96 C74 90 82 114 79 138 Z" fill="#214f3b" stroke="#183a2b" stroke-width="1.2" />' +
-            '<path d="M79 136 Q64 114 61 100" stroke="#8ec49f" stroke-width="1.3" stroke-linecap="round" />' +
-            '<path d="M80 128 C108 118 118 94 100 86 C86 80 78 104 80 128 Z" fill="#4d2638" stroke="#361926" stroke-width="1.2" />' +
-            '<path d="M81 125 Q95 104 99 90" stroke="#d99aaa" stroke-width="1.2" stroke-linecap="round" />' +
-            '<path d="M81 102 C64 80 72 56 84 56 C96 56 100 80 81 102 Z" fill="#296248" stroke="#183a2b" stroke-width="1.2" />' +
-            '<path d="M82 99 L83 62" stroke="#9ad4ae" stroke-width="1.2" stroke-linecap="round" />' +
-            '<g class="garden-sprout garden-sprout--rubber">' +
-              '<path d="M82 84 Q78 58 84 38" stroke="#296248" stroke-width="3.2" stroke-linecap="round" />' +
-              '<path d="M83 64 C56 54 52 34 68 30 C80 28 84 48 83 64 Z" fill="#347556" stroke="#183a2b" stroke-width="1.2" />' +
-              '<path d="M83 56 C104 44 108 26 94 24 C83 22 80 42 83 56 Z" fill="#ff583b" opacity="0.88" />' +
-              '<path d="M84 42 Q90 20 82 14 Q76 24 84 42 Z" fill="#ff7e67" />' +
+            '<path d="M60 162 L120 162 L113 206 Q90 210 67 206 Z" fill="#d96b43" stroke="#b94d28" stroke-width="1.5" />' +
+            '<rect x="55" y="155" width="70" height="10" rx="4" fill="#e57c56" stroke="#b94d28" stroke-width="1.5" />' +
             '</g>' +
-            '<path d="M52 158 L104 158 L98 197 Q78 201 58 197 Z" fill="#323542" stroke="#1e2029" stroke-width="1.4" />' +
-            '<rect x="48" y="152" width="60" height="9" rx="4" fill="#3f4352" stroke="#1e2029" stroke-width="1.4" />' +
           '</g>' +
 
-          '<!-- 3. Money Plant / Pothos (Front-left speckled ceramic pot) -->' +
-          '<g class="garden-plant garden-plant--money">' +
-            '<path d="M126 164 Q118 140 108 128" stroke="#358654" stroke-width="3" stroke-linecap="round" />' +
-            '<path d="M132 164 Q142 138 152 130" stroke="#358654" stroke-width="3" stroke-linecap="round" />' +
-            '<path d="M108 130 C92 122 92 104 108 112 C116 102 124 116 108 130 Z" fill="#46ae6e" stroke="#287246" stroke-width="1.2" />' +
-            '<path d="M152 132 C168 124 166 104 150 114 C142 104 136 118 152 132 Z" fill="#358654" stroke="#245d3a" stroke-width="1.2" />' +
-            '<path d="M130 156 C114 138 122 122 131 130 C140 122 148 138 130 156 Z" fill="#57c482" stroke="#2d7a4c" stroke-width="1.2" />' +
-            '<g class="garden-sprout garden-sprout--money">' +
-              '<path d="M116 166 Q98 184 108 202" stroke="#2d7a4c" stroke-width="2.6" stroke-linecap="round" />' +
-              '<path d="M105 186 C89 180 88 196 102 198 C108 202 114 192 105 186 Z" fill="#8ee3af" stroke="#2d7a4c" stroke-width="1.1" />' +
-              '<path d="M142 166 Q160 184 150 202" stroke="#2d7a4c" stroke-width="2.6" stroke-linecap="round" />' +
-              '<path d="M153 188 C168 182 169 198 155 200 C149 204 144 194 153 188 Z" fill="#46ae6e" stroke="#245d3a" stroke-width="1.1" />' +
-            '</g>' +
-            '<path d="M108 164 L152 164 L147 198 Q130 202 113 198 Z" fill="#f2eadc" stroke="#cfc2ae" stroke-width="1.4" />' +
-            '<rect x="104" y="159" width="52" height="8" rx="4" fill="#fbf6ee" stroke="#cfc2ae" stroke-width="1.4" />' +
-            '<circle cx="122" cy="179" r="1.4" fill="#b8aa96" />' +
-            '<circle cx="137" cy="186" r="1.2" fill="#b8aa96" />' +
-          '</g>' +
-
-          '<!-- 4. Lilies (Right sage pot) -->' +
-          '<g class="garden-plant garden-plant--lily">' +
-            '<path d="M266 158 Q250 112 246 84" stroke="#2f7d54" stroke-width="4" stroke-linecap="round" />' +
-            '<path d="M276 158 Q290 114 298 86" stroke="#276946" stroke-width="4" stroke-linecap="round" />' +
-            '<path d="M270 158 Q272 118 272 90" stroke="#368b5e" stroke-width="3.6" stroke-linecap="round" />' +
-            '<!-- Base Lily -->' +
-            '<g transform="translate(272 86)">' +
+          '<g transform="translate(1078 22)">' +
+            '<g class="garden-plant garden-plant--lily">' +
+            '<path d="M48 158 Q36 110 34 78" stroke="#2f7d54" stroke-width="4" stroke-linecap="round" />' +
+            '<path d="M58 158 Q72 114 78 86" stroke="#276946" stroke-width="4" stroke-linecap="round" />' +
+            '<g transform="translate(36 74) rotate(-8)">' +
               '<path d="M0 6 C-18 -2 -22 -20 -4 -18 C-10 -32 10 -32 4 -18 C22 -20 18 -2 0 6 Z" fill="#fff8f6" stroke="#e4b3a6" stroke-width="1.4" />' +
               '<circle cx="0" cy="-9" r="3" fill="#ff583b" />' +
-              '<path d="M0 -9 L-6 -16 M0 -9 L6 -16 M0 -9 L0 -18" stroke="#f59e0b" stroke-width="1.3" stroke-linecap="round" />' +
             '</g>' +
-            '<!-- Opening Twin Lily + Star Sparkle -->' +
             '<g class="garden-sprout garden-sprout--lily">' +
-              '<path d="M274 114 Q298 84 304 56" stroke="#2f7d54" stroke-width="3" stroke-linecap="round" />' +
-              '<g transform="translate(305 52) rotate(14)">' +
-                '<path d="M0 6 C-16 -2 -20 -18 -4 -16 C-8 -28 8 -28 4 -16 C20 -18 16 -2 0 6 Z" fill="#fff5f2" stroke="#ff7e67" stroke-width="1.4" />' +
-                '<circle cx="0" cy="-8" r="2.8" fill="#ff3d1b" />' +
+              '<path d="M54 118 Q68 82 72 52" stroke="#368b5e" stroke-width="3" stroke-linecap="round" />' +
+              '<g transform="translate(73 48) rotate(12)">' +
+                '<path d="M0 6 C-15 -2 -19 -17 -4 -15 C-8 -26 8 -26 4 -15 C19 -17 15 -2 0 6 Z" fill="#fff5f2" stroke="#ff7e67" stroke-width="1.4" />' +
+                '<circle cx="0" cy="-8" r="2.6" fill="#ff3d1b" />' +
               '</g>' +
-              '<g transform="translate(245 58) rotate(-14) scale(0.86)">' +
-                '<path d="M0 6 C-16 -2 -20 -18 -4 -16 C-8 -28 8 -28 4 -16 C20 -18 16 -2 0 6 Z" fill="#fff5f2" stroke="#e4b3a6" stroke-width="1.4" />' +
-                '<circle cx="0" cy="-8" r="2.6" fill="#ff583b" />' +
-              '</g>' +
-              '<path class="garden-coral-star" d="M274 28 L277 35 L284 32 L279 38 L286 40 L279 42 L284 48 L277 45 L274 52 L271 45 L264 48 L269 42 L262 40 L269 38 L264 32 L271 35 Z" fill="#ff583b" />' +
             '</g>' +
-            '<path d="M244 158 L298 158 L292 197 Q271 201 250 197 Z" fill="#cedbd0" stroke="#9fb3a2" stroke-width="1.4" />' +
-            '<rect x="240" y="152" width="62" height="9" rx="4" fill="#dde7df" stroke="#9fb3a2" stroke-width="1.4" />' +
+            '<path d="M24 156 L82 156 L76 200 Q53 204 30 200 Z" fill="#cedbd0" stroke="#9fb3a2" stroke-width="1.5" />' +
+            '<rect x="19" y="149" width="68" height="10" rx="4" fill="#dde7df" stroke="#9fb3a2" stroke-width="1.5" />' +
+            '</g>' +
           '</g>' +
-        '</g>' +
 
-        '<!-- Animated Watering Drops & Sparkles -->' +
-        '<g class="garden-water-fx" aria-hidden="true">' +
-          '<path class="water-drop water-drop--1" d="M84 12 C84 12 78 21 78 25 A6 6 0 0 0 90 25 C90 21 84 12 84 12 Z" fill="#38bdf8" />' +
-          '<path class="water-drop water-drop--2" d="M134 18 C134 18 128 27 128 31 A6 6 0 0 0 140 31 C140 27 134 18 134 18 Z" fill="#0ea5e9" />' +
-          '<path class="water-drop water-drop--3" d="M190 8 C190 8 184 17 184 21 A6 6 0 0 0 196 21 C196 17 190 8 190 8 Z" fill="#38bdf8" />' +
-          '<path class="water-drop water-drop--4" d="M244 16 C244 16 238 25 238 29 A6 6 0 0 0 250 29 C250 25 244 16 244 16 Z" fill="#0ea5e9" />' +
-          '<path class="water-drop water-drop--5" d="M294 10 C294 10 288 19 288 23 A6 6 0 0 0 300 23 C300 19 294 10 294 10 Z" fill="#38bdf8" />' +
-          '<circle class="water-sparkle water-sparkle--1" cx="110" cy="48" r="3" fill="#ff583b" />' +
-          '<circle class="water-sparkle water-sparkle--2" cx="218" cy="30" r="3" fill="#fbbf24" />' +
-          '<circle class="water-sparkle water-sparkle--3" cx="268" cy="40" r="2.8" fill="#ff583b" />' +
         '</g>' +
       '</svg>'
     );
@@ -189,22 +306,8 @@
   function renderFooter() {
     var drops = getSavedGardenDrops();
     var stage = Math.min(4, drops);
-    var countText = drops > 0 ? drops + (drops === 1 ? " drop given" : " drops given") : "Needs water";
     return (
       '<footer class="site-footer">' +
-        '<div class="footer-garden-stage garden-stage-' + stage + '" id="footer-garden-stage">' +
-          '<div class="footer-garden-canvas" id="footer-garden-canvas">' +
-            renderFooterGardenSvg() +
-          '</div>' +
-          '<button type="button" class="garden-water-btn" id="garden-water-btn">' +
-            '<span class="garden-water-btn__label">Water the plants</span>' +
-            '<span class="garden-water-btn__drop" aria-hidden="true">💧</span>' +
-          '</button>' +
-          '<p class="footer-garden-caption" id="footer-garden-caption">' +
-            'Help grow Kanika’s studio plants — a rubber plant, money plant, sunflower &amp; lilies. ' +
-            '<span class="footer-garden-count" id="footer-garden-count">(' + escapeHtml(countText) + ')</span>' +
-          '</p>' +
-        '</div>' +
         '<div class="site-footer__inner">' +
           '<div class="site-footer__brand">' +
             '<p class="site-footer__quote">“' + escapeHtml(DATA.owner.quote) + '”</p>' +
@@ -218,6 +321,10 @@
             '<button type="button" class="footer-top-btn" data-scroll-top="true" aria-label="Back to top">Top ↑</button>' +
           '</div>' +
         '</div>' +
+        '<div class="footer-garden-stage garden-stage-' + stage + '" id="footer-garden-stage" data-cursor="water-can" role="button" tabindex="0" aria-label="Water Kanika’s studio plants">' +
+          renderFooterGardenSvg() +
+          '<div class="garden-pour-layer" id="garden-pour-layer" aria-hidden="true"></div>' +
+        '</div>' +
       '</footer>'
     );
   }
@@ -226,40 +333,56 @@
 
   function initFooterGarden() {
     var stageEl = document.getElementById("footer-garden-stage");
-    var waterBtn = document.getElementById("garden-water-btn");
-    var captionEl = document.getElementById("footer-garden-caption");
-    var svgEl = document.getElementById("garden-svg");
-    if (!stageEl || !waterBtn || !captionEl) return;
+    var pourLayer = document.getElementById("garden-pour-layer");
+    if (!stageEl || !pourLayer) return;
 
-    var messages = [
-      "Fresh drop! The Money Plant unfurled new trailing heart leaves.",
-      "Splash! The Rubber Plant pushed up a glossy burgundy-green shoot.",
-      "Sunlight & water — a second golden Sunflower bloomed beside the first!",
-      "Full bloom! Soft ivory & coral Lilies opened with a ✸ sparkle.",
-      "Every visitor drop keeps Kanika’s studio bunch thriving!"
-    ];
+    function spawnPourSplash(clientX, clientY) {
+      var rect = stageEl.getBoundingClientRect();
+      var x = typeof clientX === "number" ? clientX - rect.left : rect.width * 0.5;
+      var y = typeof clientY === "number" ? clientY - rect.top : rect.height * 0.35;
 
-    function triggerWater() {
+      var burst = document.createElement("div");
+      burst.className = "garden-pour-burst";
+      burst.style.left = x + "px";
+      burst.style.top = y + "px";
+      burst.innerHTML =
+        '<span class="pour-drop pour-drop--1"></span>' +
+        '<span class="pour-drop pour-drop--2"></span>' +
+        '<span class="pour-drop pour-drop--3"></span>' +
+        '<span class="pour-drop pour-drop--4"></span>' +
+        '<span class="pour-drop pour-drop--5"></span>' +
+        '<span class="pour-sparkle pour-sparkle--1">✦</span>' +
+        '<span class="pour-sparkle pour-sparkle--2">✸</span>';
+
+      pourLayer.appendChild(burst);
+      setTimeout(function () {
+        if (burst.parentNode) burst.parentNode.removeChild(burst);
+      }, 950);
+    }
+
+    function triggerWater(e) {
       var drops = getSavedGardenDrops() + 1;
-      try { localStorage.setItem(GARDEN_DROPS_KEY, String(drops)); } catch (e) {}
+      try { localStorage.setItem(GARDEN_DROPS_KEY, String(drops)); } catch (err) {}
 
       var stage = Math.min(4, drops);
       stageEl.className = "footer-garden-stage garden-stage-" + stage + " is-watering";
       void stageEl.offsetWidth;
 
+      spawnPourSplash(e && e.clientX, e && e.clientY);
+
       if (gardenShowerTimer) clearTimeout(gardenShowerTimer);
       gardenShowerTimer = setTimeout(function () {
         stageEl.classList.remove("is-watering");
-      }, 900);
-
-      var msg = drops <= 4 ? messages[drops - 1] : messages[(drops - 1) % messages.length];
-      var countLabel = drops + (drops === 1 ? " drop given" : " drops given");
-      captionEl.innerHTML =
-        escapeHtml(msg) + ' <span class="footer-garden-count" id="footer-garden-count">(' + escapeHtml(countLabel) + ')</span>';
+      }, 780);
     }
 
-    waterBtn.addEventListener("click", triggerWater);
-    if (svgEl) svgEl.addEventListener("click", triggerWater);
+    stageEl.addEventListener("click", triggerWater);
+    stageEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerWater();
+      }
+    });
   }
 
   /* ---------- Main Portfolio Page (#/) ---------- */
