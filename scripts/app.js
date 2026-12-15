@@ -342,9 +342,13 @@
 
     var marqueeSegment = DATA.owner.marqueeItems
       .map(function (item) {
-        return '<span>' + escapeHtml(item) + '</span><span class="ticker-star" aria-hidden="true">✸</span>';
+        return (
+          '<span class="ticker-chip">' + escapeHtml(item) + '</span>' +
+          '<span class="ticker-star" aria-hidden="true">' + renderBurstStarSvg("ticker-star__svg") + '</span>'
+        );
       })
       .join("");
+    var marqueeHalf = marqueeSegment + marqueeSegment;
 
     var highlightsHtml = DATA.starSpotlight.highlights
       .map(function (h, idx) {
@@ -527,15 +531,10 @@
           '<div class="capability-note-line" id="capability-note-line"><span class="capability-note-dot" id="capability-note-dot"></span><span id="capability-note-text">Tap any pill to see how it shapes my work.</span></div>' +
         '</section>' +
 
-        '<div class="ticker-glass-stage" aria-hidden="true">' +
-          '<div class="ticker-glass-underlay">' +
-            '<span class="ticker-orb ticker-orb--1"></span>' +
-            '<span class="ticker-orb ticker-orb--2"></span>' +
-            '<span class="ticker-orb ticker-orb--3"></span>' +
-            '<span class="ticker-orb ticker-orb--4"></span>' +
-          '</div>' +
-          '<div class="ticker-ribbon">' +
-            '<div class="ticker-track">' + marqueeSegment + marqueeSegment + marqueeSegment + '</div>' +
+        '<div class="ticker-chip-stage" aria-hidden="true">' +
+          '<div class="ticker-track">' +
+            '<div class="ticker-group">' + marqueeHalf + '</div>' +
+            '<div class="ticker-group">' + marqueeHalf + '</div>' +
           '</div>' +
         '</div>' +
 
