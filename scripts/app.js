@@ -1610,11 +1610,115 @@
     }
   }
 
+  function renderBtsPage() {
+    var aboutData = DATA.aboutSection || {};
+    var certsHtml = (aboutData.certifications || [])
+      .map(function (c) {
+        return '<span class="bts-mini-pill">' + escapeHtml(c.org) + ' · ' + escapeHtml(c.title) + '</span>';
+      })
+      .join("");
+
+    var eduHtml = (aboutData.education || [])
+      .map(function (ed) {
+        return (
+          '<div class="bts-list-item">' +
+            '<strong>' + escapeHtml(ed.school) + '</strong>' +
+            '<span>' + escapeHtml(ed.degree) + ' · ' + escapeHtml(ed.score) + '</span>' +
+            '<small>' + escapeHtml(ed.period) + '</small>' +
+          '</div>'
+        );
+      })
+      .join("");
+
+    var toolsHtml = ((aboutData.skills && aboutData.skills.tools) || [])
+      .map(function (tool) {
+        return '<span class="bts-tool-chip">' + escapeHtml(tool) + '</span>';
+      })
+      .join("");
+
+    appRoot.innerHTML =
+      '<section class="bts-page-wrap" aria-labelledby="bts-heading">' +
+        '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
+        '<div class="bts-header">' +
+          '<div class="bts-eyebrow"><span class="live-loc-dot" aria-hidden="true"></span><span>BTS · BEHIND THE SCENES</span></div>' +
+          '<h1 class="bts-headline" id="bts-heading"><span class="bts-highlight">Behind</span> the scenes</h1>' +
+          '<p class="bts-subcopy">Rooms, certifications, community work, and AI experiments beyond the final case studies.</p>' +
+        '</div>' +
+
+        '<div class="bts-grid">' +
+          '<a class="bts-card bts-card--featured" href="#/bts/certification" data-cursor="case-study">' +
+            '<div class="bts-card-top">' +
+              '<span class="bts-card-num">01 · INTERACTIVE ARTIFACT</span>' +
+              '<span class="bts-card-badge"><span class="live-loc-dot" aria-hidden="true"></span>Interactive</span>' +
+            '</div>' +
+            '<h2 class="bts-card-title">Certification</h2>' +
+            '<p class="bts-card-desc">An interactive gallery of certifications, events, workshops, and field milestones. Hover rows to preview polaroids or tap to launch the story viewer.</p>' +
+            '<div class="bts-mini-pills">' + certsHtml + '</div>' +
+            '<div class="bts-card-cta">Open Certification Artifact ↗</div>' +
+          '</a>' +
+
+          '<div class="bts-card">' +
+            '<div class="bts-card-top">' +
+              '<span class="bts-card-num">02 · FIELD NOTES</span>' +
+            '</div>' +
+            '<h2 class="bts-card-title">Community & Jury Room</h2>' +
+            '<p class="bts-card-desc">Sharing systems thinking, mentoring student teams, and judging live product challenges.</p>' +
+            '<div class="bts-list-group">' +
+              '<div class="bts-list-item"><strong>SkillBlade S4 Founding Judge</strong><span>Evaluated student pitches, UX clarity & product craft</span></div>' +
+              '<div class="bts-list-item"><strong>100k+ LinkedIn Impressions</strong><span>7,650+ community following design & AI experiments</span></div>' +
+              '<div class="bts-list-item"><strong>50+ UGC Brand Stories</strong><span>Creative direction across Indian & international skincare brands</span></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="bts-card">' +
+            '<div class="bts-card-top">' +
+              '<span class="bts-card-num">03 · FOUNDATION</span>' +
+            '</div>' +
+            '<h2 class="bts-card-title">Education & Training</h2>' +
+            '<p class="bts-card-desc">Academic groundwork in UX/UI systems, research methodology, and visual storytelling.</p>' +
+            '<div class="bts-list-group">' + eduHtml + '</div>' +
+          '</div>' +
+
+          '<div class="bts-card">' +
+            '<div class="bts-card-top">' +
+              '<span class="bts-card-num">04 · PROCESS & PLAY</span>' +
+            '</div>' +
+            '<h2 class="bts-card-title">AI & Rapid Prototyping Stack</h2>' +
+            '<p class="bts-card-desc">Hands-on tools used daily to explore interactions, code prototypes, and test bold ideas fast.</p>' +
+            '<div class="bts-tools-wrap">' + toolsHtml + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderBtsCertificationPage() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    var frameSrc = "demos/event-gallery.html?theme=" + (isDark ? "dark" : "light");
+
+    appRoot.innerHTML =
+      '<section class="bts-viewer-wrap" aria-label="Certification interactive gallery">' +
+        '<div class="bts-viewer-bar">' +
+          '<a class="case-back-link bts-viewer-back" href="#/bts">← Back to BTS</a>' +
+          '<div class="bts-viewer-pill"><span class="live-loc-dot" aria-hidden="true"></span><span>BTS · Certification</span></div>' +
+          '<a class="bts-viewer-ext" href="' + escapeHtml(frameSrc) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Open Fullscreen ↗</a>' +
+        '</div>' +
+        '<div class="bts-viewer-shell">' +
+          '<iframe id="bts-artifact-frame" class="bts-artifact-frame" src="' + escapeHtml(frameSrc) + '" title="Certification interactive event gallery"></iframe>' +
+        '</div>' +
+      '</section>';
+  }
+
   /* ---------- Router ---------- */
   function renderRoute() {
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
+      window.scrollTo(0, 0);
+    } else if (hash.indexOf("#/bts/certification") === 0) {
+      renderBtsCertificationPage();
+      window.scrollTo(0, 0);
+    } else if (hash.indexOf("#/bts") === 0) {
+      renderBtsPage();
       window.scrollTo(0, 0);
     } else if (hash.indexOf("#/say-hi") === 0) {
       renderSayHiPage();
@@ -1725,7 +1829,7 @@
       if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
       var targetId = link.getAttribute("data-anchor");
       var hash = window.location.hash || "#/";
-      if (hash.indexOf("#/work/") === 0 || hash.indexOf("#/say-hi") === 0) {
+      if (hash.indexOf("#/work/") === 0 || hash.indexOf("#/say-hi") === 0 || hash.indexOf("#/bts") === 0) {
         pendingScrollId = targetId;
         window.location.hash = "#/";
       } else {
@@ -1770,6 +1874,10 @@
         try { localStorage.setItem("kanika_theme", "light"); } catch (e) {}
       }
       syncThemeUi();
+      var artFrame = document.getElementById("bts-artifact-frame");
+      if (artFrame && artFrame.contentWindow) {
+        artFrame.contentWindow.postMessage({ type: "kanika-theme", theme: nextDark ? "dark" : "light" }, "*");
+      }
     });
   }
 
@@ -1778,12 +1886,15 @@
     var ctaLink = document.querySelector(".top-nav__cta");
     var hash = window.location.hash || "#/";
     var isSayHi = hash.indexOf("#/say-hi") === 0;
+    var isBts = hash.indexOf("#/bts") === 0;
     if (ctaLink) ctaLink.classList.toggle("is-active", isSayHi);
     if (!navLinks.length) return;
 
     var activeKey = "sec-about";
     if (isSayHi) {
       activeKey = "";
+    } else if (isBts) {
+      activeKey = "#/bts";
     } else if (hash.indexOf("#/work/") === 0) {
       activeKey = "sec-projects";
     } else {
