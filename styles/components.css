@@ -1478,19 +1478,32 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .capability-pills {
-    gap: 8px;
+    gap: 10px;
+    margin: 0 -18px;
+    padding: 12px 0 16px 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .capability-pills::-webkit-scrollbar {
+    display: none;
   }
 
   .capability-row {
-    gap: 8px;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 8px 10px;
+    padding-right: 18px;
   }
 
   .capability-pill {
+    flex-shrink: 0;
     padding: 8px 15px;
     font-size: 13px;
-    transform: none;
+    transform: rotate(var(--pill-rot, 0deg));
   }
 
   .capability-pill--icon {
