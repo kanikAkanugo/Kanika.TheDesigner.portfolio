@@ -696,8 +696,16 @@
           '<div class="capability-note-line" id="capability-note-line"><span class="capability-note-dot" id="capability-note-dot"></span><span id="capability-note-text">Tap any pill to see how it shapes my work.</span></div>' +
         '</section>' +
 
-        '<div class="ticker-ribbon" aria-hidden="true">' +
-          '<div class="ticker-track">' + marqueeSegment + marqueeSegment + marqueeSegment + '</div>' +
+        '<div class="ticker-glass-stage" aria-hidden="true">' +
+          '<div class="ticker-glass-underlay">' +
+            '<span class="ticker-orb ticker-orb--1"></span>' +
+            '<span class="ticker-orb ticker-orb--2"></span>' +
+            '<span class="ticker-orb ticker-orb--3"></span>' +
+            '<span class="ticker-orb ticker-orb--4"></span>' +
+          '</div>' +
+          '<div class="ticker-ribbon">' +
+            '<div class="ticker-track">' + marqueeSegment + marqueeSegment + marqueeSegment + '</div>' +
+          '</div>' +
         '</div>' +
 
         '<!-- Section 4: Slide 5 Interactive Orbiting Role Hub -->' +
