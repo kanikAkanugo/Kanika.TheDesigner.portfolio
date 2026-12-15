@@ -1751,13 +1751,21 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 
 .star-orbit-ring {
   position: absolute;
-  width: 248px;
-  height: 248px;
+  width: 256px;
+  height: 256px;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 61, 27, 0.18);
+  border: 1px dashed rgba(255, 61, 27, 0.22);
   pointer-events: none;
   animation: orbitRingSpin 44s linear infinite;
   transition: opacity 0.28s ease, transform 0.34s var(--ease-apple);
+}
+
+.star-orbit-ring--inner {
+  width: 214px;
+  height: 214px;
+  border-color: rgba(255, 61, 27, 0.14);
+  animation-direction: reverse;
+  animation-duration: 36s;
 }
 
 .star-hub-core {
@@ -1909,16 +1917,16 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   filter: drop-shadow(0 16px 34px rgba(255, 61, 27, 0.36));
 }
 
-.star-spotlight-title {
+.star-spotlight-sr-title {
   position: absolute;
-  z-index: 2;
-  margin: 0;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.15;
-  max-width: 136px;
-  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .orbit-pill {
@@ -2181,19 +2189,18 @@ html[data-theme="dark"] .li-live-pill {
   }
 
   .star-hub-core svg {
-    width: 158px;
+    width: 174px;
     height: auto;
   }
 
-  .star-spotlight-title {
-    font-size: 13.5px;
-    max-width: 102px;
-    text-shadow: 0 1px 4px rgba(170, 24, 0, 0.45);
+  .star-orbit-ring {
+    width: 214px;
+    height: 214px;
   }
 
-  .star-orbit-ring {
-    width: 204px;
-    height: 204px;
+  .star-orbit-ring--inner {
+    width: 176px;
+    height: 176px;
   }
 
   .orbit-pill {

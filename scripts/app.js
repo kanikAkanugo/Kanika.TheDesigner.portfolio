@@ -36,6 +36,28 @@
     );
   }
 
+  function renderSpotlightHubStarSvg(size, fill) {
+    var s = size || 214;
+    var c = fill || "#FF3D1B";
+    return (
+      '<svg class="star-hub-svg" width="' + s + '" height="' + s + '" viewBox="0 0 200 200" fill="none" aria-hidden="true">' +
+        '<defs>' +
+          '<path id="star-arc-top" d="M 65 92 Q 100 66 135 92" />' +
+          '<path id="star-arc-bottom" d="M 68 124 Q 100 146 132 124" />' +
+        '</defs>' +
+        '<path d="M100 14 L128 68 L188 78 L145 121 L154 180 L100 153 L46 180 L55 121 L12 78 L72 68 Z" fill="' + c + '" />' +
+        '<path d="M100 23 L125 72 L179 81 L140 119 L149 173 L100 148 L51 173 L60 119 L21 81 L75 72 Z" stroke="#ffffff" stroke-width="1.8" opacity="0.48" />' +
+        '<text fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">' +
+          '<textPath href="#star-arc-top" startOffset="50%" text-anchor="middle">WHAT ELSE</textPath>' +
+        '</text>' +
+        '<text x="100" y="110" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19.5" font-weight="800" letter-spacing="0.4" text-anchor="middle">KANIKA</text>' +
+        '<text fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.9">' +
+          '<textPath href="#star-arc-bottom" startOffset="50%" text-anchor="middle">DOES?</textPath>' +
+        '</text>' +
+      '</svg>'
+    );
+  }
+
   var GARDEN_DROPS_KEY = "kanika_garden_drops";
 
   var FOOTER_PLANTS = [
@@ -552,9 +574,10 @@
         '<section class="star-spotlight-wrap" id="star-spotlight-section">' +
           '<div class="star-spotlight-emblem" id="star-orbit-hub">' +
             '<div class="star-orbit-ring" aria-hidden="true"></div>' +
-            '<button type="button" class="star-hub-core" id="star-hub-core" aria-label="Highlight all roles around Kanika">' +
-              renderSingleStarSvg(190, "#FF3D1B") +
-              '<h2 class="star-spotlight-title">' + escapeHtml(DATA.starSpotlight.headline) + '</h2>' +
+            '<div class="star-orbit-ring star-orbit-ring--inner" aria-hidden="true"></div>' +
+            '<button type="button" class="star-hub-core" id="star-hub-core" aria-label="' + escapeHtml(DATA.starSpotlight.headline) + '">' +
+              renderSpotlightHubStarSvg(214, "#FF3D1B") +
+              '<h2 class="star-spotlight-sr-title">' + escapeHtml(DATA.starSpotlight.headline) + '</h2>' +
             '</button>' +
             '<div class="star-stage-gallery" id="star-stage-gallery" aria-hidden="true">' +
               '<button type="button" class="star-gallery-close" id="star-gallery-close" aria-label="Back to star view">×</button>' +
