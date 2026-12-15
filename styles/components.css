@@ -355,9 +355,7 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   height: 36px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(15, 23, 42, 0.1);
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.22);
   box-shadow:
     0 2px 8px rgba(15, 23, 42, 0.05),
     inset 0 1px 1.5px rgba(255, 255, 255, 0.88),
@@ -517,12 +515,13 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 
 .hero-ambient-glow {
   position: absolute;
-  inset: -24px;
+  inset: -90px -140px;
   pointer-events: none;
   background: radial-gradient(
-    460px circle at var(--hero-mx, 28%) var(--hero-my, 45%),
-    rgba(255, 61, 27, 0.055),
-    transparent 65%
+    ellipse 44% 44% at var(--hero-mx, 30%) var(--hero-my, 46%),
+    rgba(255, 88, 59, 0.055) 0%,
+    rgba(255, 88, 59, 0.014) 36%,
+    transparent 62%
   );
   transition: opacity 0.35s ease;
   z-index: 0;
@@ -540,26 +539,26 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   flex-direction: column;
   font-size: clamp(3.4rem, 7.6vw, 6.4rem);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 1.04;
   letter-spacing: -0.045em;
 }
 
 .hero-line-mask {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
+  overflow: visible;
+  padding: 0.03em 0 0.12em;
 }
 
 .hero-line-mask--name {
   overflow: visible;
-  padding-top: 0.04em;
+  padding: 0.06em 0 0.08em;
 }
 
 .hero-line-in {
   display: inline-block;
-  transform: translateY(112%);
+  transform: translateY(26px);
   opacity: 0;
-  animation: heroMaskRise 0.78s var(--ease-apple) forwards;
+  animation: heroMaskRise 0.72s var(--ease-apple) forwards;
   animation-delay: calc(var(--di, 0) * 120ms);
 }
 
@@ -674,7 +673,7 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 @keyframes heroMaskRise {
   0% {
     opacity: 0;
-    transform: translateY(112%);
+    transform: translateY(26px);
   }
   100% {
     opacity: 1;
@@ -791,6 +790,8 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 4px 0 8px;
+  overflow: visible;
 }
 
 .btn-apple-primary {
@@ -804,13 +805,15 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   color: var(--color-ink-inverted);
   font-size: 13.5px;
   font-weight: 500;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-apple), box-shadow 0.2s ease;
 }
 
 .btn-apple-primary:hover {
   background: var(--color-secondary);
   color: #ffffff;
   transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(255, 61, 27, 0.24);
 }
 
 .btn-apple-ghost {
@@ -819,18 +822,26 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   gap: 8px;
   padding: 10px 20px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-strong);
-  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(241, 245, 249, 0.28) 100%);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94);
   color: var(--color-ink);
   font-size: 13.5px;
   font-weight: 500;
-  transition: border-color 0.18s ease, transform 0.18s var(--ease-apple);
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-apple), box-shadow 0.2s ease;
 }
 
 .btn-apple-ghost:hover {
-  border-color: var(--color-primary);
+  border-color: rgba(255, 88, 59, 0.52);
   color: var(--color-primary);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
 }
 
 /* ---------- Section 2: Meet The Designer (Slide 2) ---------- */
