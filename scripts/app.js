@@ -352,11 +352,30 @@
 
     var highlightsHtml = DATA.starSpotlight.highlights
       .map(function (h, idx) {
+        var photos = Array.isArray(h.photos) ? h.photos : [];
+        var hasPhotos = photos.length > 0;
+        var polaroidHtml = hasPhotos
+          ? (
+            '<div class="star-polaroid-float" data-polaroid-idx="' + idx + '" aria-hidden="true">' +
+              '<div class="star-polaroid-media">' +
+                '<img class="star-polaroid-img" src="' + escapeHtml(photos[0].src) + '" alt="' + escapeHtml(photos[0].caption || h.tag) + '" loading="lazy" />' +
+              '</div>' +
+              '<div class="star-polaroid-foot">' +
+                '<span class="star-polaroid-caption">' + escapeHtml(photos[0].caption || "") + '</span>' +
+                (photos.length > 1
+                  ? '<button type="button" class="star-polaroid-next" aria-label="Next photo">1/' + photos.length + ' →</button>'
+                  : '') +
+              '</div>' +
+            '</div>'
+          )
+          : "";
+        var photoAttr = hasPhotos ? ' data-has-photos="true"' : "";
+
         if (h.posts && h.posts.length) {
           var defaultHref = h.posts[0].url || h.activityUrl || h.profileUrl;
           var firstBadge = h.posts[0].badge || "Recent activity";
           return (
-            '<div class="star-highlight-row" id="linkedin-live-card" data-hi="' + idx + '">' +
+            '<div class="star-highlight-row" id="linkedin-live-card" data-hi="' + idx + '"' + photoAttr + '>' +
               '<div class="star-highlight-top">' +
                 '<div class="star-highlight-tag-group">' +
                   '<div class="star-highlight-tag">' + escapeHtml(h.tag) + '</div>' +
@@ -371,14 +390,16 @@
                 '<div class="star-highlight-metric" id="li-metric">' + escapeHtml(h.posts[0].metric) + '</div>' +
                 '<div class="star-highlight-detail" id="li-detail">' + escapeHtml(h.posts[0].detail) + '</div>' +
               '</a>' +
+              polaroidHtml +
             '</div>'
           );
         }
         return (
-          '<div class="star-highlight-row" data-hi="' + idx + '">' +
+          '<div class="star-highlight-row" data-hi="' + idx + '"' + photoAttr + '>' +
             '<div class="star-highlight-tag">' + escapeHtml(h.tag) + '</div>' +
             '<div class="star-highlight-metric">' + escapeHtml(h.metric) + '</div>' +
             '<div style="font-size:13.5px;color:var(--color-ink-secondary);">' + escapeHtml(h.detail) + '</div>' +
+            polaroidHtml +
           '</div>'
         );
       })
@@ -870,6 +891,54 @@
       row.addEventListener("mouseleave", function () {
         applyHighlightState(lockedMode);
       });
+
+      var itemData = DATA.starSpotlight.highlights[hi];
+      var photos = itemData && Array.isArray(itemData.photos) ? itemData.photos : [];
+      var polaroid = row.querySelector(".star-polaroid-float");
+      if (polaroid && photos.length) {
+        var imgEl = polaroid.querySelector(".star-polaroid-img");
+        var capEl = polaroid.querySelector(".star-polaroid-caption");
+        var nextPhotoBtn = polaroid.querySelector(".star-polaroid-next");
+        var photoPos = 0;
+
+        function setPhoto(n) {
+          photoPos = ((n % photos.length) + photos.length) % photos.length;
+          var p = photos[photoPos];
+          if (imgEl) {
+            imgEl.src = p.src;
+            imgEl.alt = p.caption || itemData.tag;
+          }
+          if (capEl) capEl.textContent = p.caption || "";
+          if (nextPhotoBtn) nextPhotoBtn.textContent = (photoPos + 1) + "/" + photos.length + " →";
+        }
+
+        if (nextPhotoBtn) {
+          nextPhotoBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            setPhoto(photoPos + 1);
+          });
+        }
+
+        row.addEventListener("click", function (e) {
+          if (e.target.closest("a, button")) return;
+          var wasOpen = row.classList.contains("is-polaroid-open");
+          rows.forEach(function (r) { r.classList.remove("is-polaroid-open"); });
+          if (!wasOpen) {
+            row.classList.add("is-polaroid-open");
+            if (photos.length > 1) setPhoto(photoPos);
+          } else if (photos.length > 1) {
+            setPhoto(photoPos + 1);
+            row.classList.add("is-polaroid-open");
+          }
+        });
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".star-highlight-row[data-has-photos='true']")) {
+        rows.forEach(function (r) { r.classList.remove("is-polaroid-open"); });
+      }
     });
   }
 

@@ -160,6 +160,20 @@ window.PORTFOLIO_DATA = {
         profileUrl: "https://www.linkedin.com/in/kanika-kanugo-638388286",
         activityUrl: "https://www.linkedin.com/in/kanika-kanugo-638388286/recent-activity/all/",
         liveJsonUrl: "https://gist.githubusercontent.com/kanikAkanugo/a315ad6eab3ff3f24ea090ff152a0572/raw/linkedin.json",
+        photos: [
+          {
+            src: "assets/spotlight-linkedin-1.jpg",
+            caption: "100K+ impressions milestone"
+          },
+          {
+            src: "assets/spotlight-linkedin-2.jpg",
+            caption: "7,637 followers · UX/UI & UGC"
+          },
+          {
+            src: "assets/spotlight-linkedin-3.jpg",
+            caption: "Featured post · 118+ reactions"
+          }
+        ],
         posts: [
           {
             badge: "Latest activity",
