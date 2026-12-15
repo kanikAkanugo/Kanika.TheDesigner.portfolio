@@ -811,6 +811,10 @@
       pos = ((pos % photos.length) + photos.length) % photos.length;
       photoPositions[targetHi] = pos;
       var p = photos[pos];
+      galleryImg.classList.toggle("is-contain", p.fit === "contain");
+      if (galleryImg.parentElement) {
+        galleryImg.parentElement.style.background = p.bg || "";
+      }
       galleryImg.src = p.src;
       galleryImg.alt = p.caption || itemData.tag || "";
       galleryCap.textContent = p.caption || "";

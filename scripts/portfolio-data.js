@@ -198,7 +198,25 @@ window.PORTFOLIO_DATA = {
       {
         tag: "JURY & COMMUNITY",
         metric: "From designing to judging",
-        detail: "Invited to judge student design challenges and mentor peers"
+        detail: "Invited to judge student design challenges and mentor peers",
+        photos: [
+          {
+            src: "assets/spotlight-jury-1.jpg",
+            caption: "SkillBlade S4 Founding Judge",
+            fit: "contain",
+            bg: "#090c0f"
+          },
+          {
+            src: "assets/spotlight-jury-2.jpg",
+            caption: "Certificate of Judging · S4",
+            fit: "contain",
+            bg: "#f8f6ef"
+          },
+          {
+            src: "assets/spotlight-jury-3.jpg",
+            caption: "Live project reviews & scoring"
+          }
+        ]
       },
       {
         tag: "UGC CREATOR",

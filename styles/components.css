@@ -1860,6 +1860,11 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   cursor: pointer;
 }
 
+.star-gallery-img.is-contain {
+  object-fit: contain;
+  object-position: center center;
+}
+
 .star-gallery-foot {
   display: flex;
   align-items: center;
