@@ -221,7 +221,33 @@ window.PORTFOLIO_DATA = {
       {
         tag: "UGC CREATOR",
         metric: "50+ Brands",
-        detail: "Collaborated with beauty and skincare brands on product storytelling"
+        detail: "Collaborated with beauty and skincare brands on product storytelling",
+        photos: [
+          {
+            src: "assets/spotlight-ugc-1.jpg",
+            caption: "@eeeskin_ · Beauty & Skincare",
+            fit: "contain",
+            bg: "#ffffff"
+          },
+          {
+            src: "assets/spotlight-ugc-2.jpg",
+            caption: "Mixsoon · PR Collaboration",
+            fit: "contain",
+            bg: "#faf3f6"
+          },
+          {
+            src: "assets/spotlight-ugc-3.jpg",
+            caption: "Swiss Beauty · PR Collaboration",
+            fit: "contain",
+            bg: "#ffffff"
+          },
+          {
+            src: "assets/spotlight-ugc-4.jpg",
+            caption: "Love Earth · Lip Mousse Edit",
+            fit: "contain",
+            bg: "#ffffff"
+          }
+        ]
       }
     ]
   },
