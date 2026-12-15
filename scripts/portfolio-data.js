@@ -221,7 +221,7 @@ window.PORTFOLIO_DATA = {
       {
         tag: "UGC CREATOR",
         metric: "50+ Brands",
-        detail: "Collaborated with beauty and skincare brands on product storytelling",
+        detail: "Storytelling with Indian & international beauty & skincare brands",
         photos: [
           {
             src: "assets/spotlight-ugc-1.jpg",
