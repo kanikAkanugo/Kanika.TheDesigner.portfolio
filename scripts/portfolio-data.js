@@ -221,7 +221,7 @@ window.PORTFOLIO_DATA = {
       {
         tag: "UGC CREATOR",
         metric: "50+ Brands",
-        detail: "Collaborated with Indian & international brands on product storytelling"
+        detail: "Collaborated with beauty and skincare brands on product storytelling"
       }
     ]
   },
