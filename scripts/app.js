@@ -591,8 +591,16 @@
             '</div>' +
             orbitPillsHtml +
           '</div>' +
-          '<div class="star-highlights-list" id="star-highlights-list">' +
-            highlightsHtml +
+          '<div class="star-spotlight-cards-col">' +
+            '<div class="star-mobile-tabs" id="star-mobile-tabs" aria-label="Switch highlight card">' +
+              '<button type="button" class="star-mobile-tab is-active" data-star-tab="0">LinkedIn</button>' +
+              '<button type="button" class="star-mobile-tab" data-star-tab="1">Jury</button>' +
+              '<button type="button" class="star-mobile-tab" data-star-tab="2">UGC</button>' +
+              '<span class="star-mobile-hint" aria-hidden="true">Swipe · Tap for photos →</span>' +
+            '</div>' +
+            '<div class="star-highlights-list" id="star-highlights-list">' +
+              highlightsHtml +
+            '</div>' +
           '</div>' +
         '</section>' +
 
@@ -813,11 +821,25 @@
 
     var pills = Array.prototype.slice.call(hub.querySelectorAll(".orbit-pill"));
     var rows = Array.prototype.slice.call(list.querySelectorAll(".star-highlight-row"));
+    var mobileTabs = Array.prototype.slice.call(document.querySelectorAll("#star-mobile-tabs .star-mobile-tab"));
     var lockedMode = null; // null | { type: "pill", idx: number } | { type: "row", hi: number } | { type: "all" }
     var activeGalleryHi = -1;
     var photoPositions = {};
     var hoverLeaveTimer = null;
     var pointerInGallery = false;
+
+    function syncMobileTabs(activeHi) {
+      if (!mobileTabs.length) return;
+      mobileTabs.forEach(function (t, i) {
+        t.classList.toggle("is-active", i === activeHi);
+      });
+    }
+
+    function scrollRowIntoCarousel(hi) {
+      var row = rows[hi];
+      if (!row || window.innerWidth > 860) return;
+      list.scrollTo({ left: Math.max(0, row.offsetLeft - 4), behavior: "smooth" });
+    }
 
     function syncStageGallery(targetHi) {
       if (!gallery || !galleryImg || !galleryCap) return;
@@ -886,6 +908,7 @@
         if (postAttr !== null && setLinkedInPostFn) {
           setLinkedInPostFn(Number(postAttr));
         }
+        syncMobileTabs(targetHi);
         syncStageGallery(targetHi);
       } else if (mode.type === "row") {
         list.classList.add("has-focus");
@@ -899,6 +922,7 @@
             p.classList.add("is-active");
           }
         });
+        syncMobileTabs(mode.hi);
         syncStageGallery(mode.hi);
       }
     }
@@ -980,6 +1004,7 @@
           lockedMode = null;
         } else {
           lockedMode = { type: "pill", idx: idx };
+          scrollRowIntoCarousel(Number(pill.getAttribute("data-target-hi")));
         }
         applyHighlightState(lockedMode);
       });
@@ -1031,10 +1056,42 @@
           lockedMode = null;
         } else {
           lockedMode = { type: "row", hi: hi };
+          scrollRowIntoCarousel(hi);
         }
         applyHighlightState(lockedMode);
       });
     });
+
+    if (mobileTabs.length) {
+      mobileTabs.forEach(function (tab) {
+        tab.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var hi = Number(tab.getAttribute("data-star-tab"));
+          syncMobileTabs(hi);
+          scrollRowIntoCarousel(hi);
+          lockedMode = { type: "row", hi: hi };
+          applyHighlightState(lockedMode);
+        });
+      });
+
+      var starScrollTick = null;
+      list.addEventListener("scroll", function () {
+        if (starScrollTick) return;
+        starScrollTick = window.requestAnimationFrame(function () {
+          starScrollTick = null;
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          rows.forEach(function (r, i) {
+            var dist = Math.abs((r.offsetLeft - 4) - list.scrollLeft);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          });
+          syncMobileTabs(bestIdx);
+        });
+      }, { passive: true });
+    }
 
     document.addEventListener("click", function (e) {
       if (lockedMode && !e.target.closest("#star-spotlight-section")) {
