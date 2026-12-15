@@ -69,7 +69,7 @@ window.PORTFOLIO_DATA = {
       { accent: "PSYCHOLOGIST." }
     ],
     tags: [
-      { row: 1, text: "Information Design", bg: "#3366f5", color: "#ffffff", rot: "-3deg", note: "Structuring complex flows into calm, scannable hierarchies." },
+      { row: 1, text: "Judgement", bg: "#3366f5", color: "#ffffff", rot: "-3deg", note: "Sharpening taste to weigh trade-offs and decide what truly matters." },
       { row: 1, icon: "layers", bg: "#d67ca6", color: "#0a0a0a", rot: "0deg", note: "Cohesive design systems that scale effortlessly." },
       { row: 1, text: "Innovation", bg: "#8b1df0", color: "#ffffff", rot: "-2.5deg", note: "Playing with emerging AI & interactions to push what's next." },
       { row: 1, icon: "bolt", bg: "#a2cf3a", color: "#0a0a0a", rot: "0deg", note: "Fast prototyping to test bold ideas in the real world." },
