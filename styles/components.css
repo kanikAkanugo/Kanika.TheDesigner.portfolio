@@ -5497,12 +5497,7 @@ html[data-theme="dark"] .sayhi-secondary-btn {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--color-border);
   animation: sayhiFadeUp 0.35s 0.05s var(--ease-apple) both;
-}
-
-.bts-events-list li {
-  border-bottom: 1px solid var(--color-border);
 }
 
 .bts-ev-row {
