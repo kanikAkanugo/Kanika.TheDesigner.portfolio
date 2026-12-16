@@ -5506,7 +5506,7 @@ html[data-theme="dark"] .sayhi-secondary-btn {
   overflow: hidden;
   border: 1.5px solid var(--color-primary);
   box-shadow: 7px 7px 0 0 var(--color-primary);
-  background: #e8eae6;
+  background: var(--color-bg);
 }
 
 .bts-artifact-frame {
@@ -5534,7 +5534,7 @@ html[data-theme="dark"] .bts-card--featured {
 }
 
 html[data-theme="dark"] .bts-viewer-shell {
-  background: #15171a;
+  background: var(--color-bg);
   box-shadow: 7px 7px 0 0 rgba(255, 88, 59, 0.85);
 }
 

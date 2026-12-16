@@ -1786,167 +1786,18 @@
   }
 
   function renderBtsPage() {
-    var aboutData = DATA.aboutSection || {};
-    var certsHtml = (aboutData.certifications || [])
-      .map(function (c) {
-        return '<span class="bts-mini-pill">' + escapeHtml(c.org) + ' · ' + escapeHtml(c.title) + '</span>';
-      })
-      .join("");
-
-    var eduHtml = (aboutData.education || [])
-      .map(function (ed) {
-        return (
-          '<div class="bts-list-item">' +
-            '<strong>' + escapeHtml(ed.school) + '</strong>' +
-            '<span>' + escapeHtml(ed.degree) + ' · ' + escapeHtml(ed.score) + '</span>' +
-            '<small>' + escapeHtml(ed.period) + '</small>' +
-          '</div>'
-        );
-      })
-      .join("");
-
-    var toolsHtml = ((aboutData.skills && aboutData.skills.tools) || [])
-      .map(function (tool) {
-        return '<span class="bts-tool-chip">' + escapeHtml(tool) + '</span>';
-      })
-      .join("");
-
-    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
-      ? DATA.meetDesigner.portraits
-      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
-
-    var polaroidCardsHtml = portraitsList
-      .map(function (p, idx) {
-        return (
-          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
-            '<span class="polaroid-photo">' +
-              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
-            '</span>' +
-          '</span>'
-        );
-      })
-      .join("");
-
-    var paperclipSvg =
-      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
-        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
-      '</svg>';
-
-    var portraitDeckHtml =
-      '<div class="portrait-polaroid-wrap">' +
-        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
-          polaroidCardsHtml +
-          paperclipSvg +
-          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
-        '</button>' +
-        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
-      '</div>' +
-      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
-
-    appRoot.innerHTML =
-      '<section class="bts-page-wrap" aria-labelledby="bts-heading">' +
-        '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
-        '<div class="bts-header">' +
-          '<div class="bts-eyebrow"><span class="live-loc-dot" aria-hidden="true"></span><span>BTS · BEHIND THE SCENES</span></div>' +
-          '<h1 class="bts-headline" id="bts-heading"><span class="bts-highlight">Behind</span> the scenes</h1>' +
-          '<p class="bts-subcopy">Rooms, certifications, community work, and AI experiments beyond the final case studies.</p>' +
-        '</div>' +
-
-        '<div class="bts-grid">' +
-          '<a class="bts-card bts-card--featured" href="#/bts/certification" data-cursor="case-study">' +
-            '<div class="bts-card-top">' +
-              '<span class="bts-card-num">01 · INTERACTIVE ARTIFACT</span>' +
-              '<span class="bts-card-badge"><span class="live-loc-dot" aria-hidden="true"></span>Interactive</span>' +
-            '</div>' +
-            '<h2 class="bts-card-title">Certification</h2>' +
-            '<p class="bts-card-desc">An interactive gallery of certifications, events, workshops, and field milestones. Hover rows to preview polaroids or tap to launch the story viewer.</p>' +
-            '<div class="bts-mini-pills">' + certsHtml + '</div>' +
-            '<div class="bts-card-cta">Open Certification Artifact ↗</div>' +
-          '</a>' +
-
-          '<div class="bts-card">' +
-            '<div class="bts-card-top">' +
-              '<span class="bts-card-num">02 · FIELD NOTES</span>' +
-            '</div>' +
-            '<h2 class="bts-card-title">Community & Jury Room</h2>' +
-            '<p class="bts-card-desc">Sharing systems thinking, mentoring student teams, and judging live product challenges.</p>' +
-            '<div class="bts-list-group">' +
-              '<div class="bts-list-item"><strong>SkillBlade S4 Founding Judge</strong><span>Evaluated student pitches, UX clarity & product craft</span></div>' +
-              '<div class="bts-list-item"><strong>100k+ LinkedIn Impressions</strong><span>7,650+ community following design & AI experiments</span></div>' +
-              '<div class="bts-list-item"><strong>50+ UGC Brand Stories</strong><span>Creative direction across Indian & international skincare brands</span></div>' +
-            '</div>' +
-          '</div>' +
-
-          '<div class="bts-card">' +
-            '<div class="bts-card-top">' +
-              '<span class="bts-card-num">03 · FOUNDATION</span>' +
-            '</div>' +
-            '<h2 class="bts-card-title">Education & Training</h2>' +
-            '<p class="bts-card-desc">Academic groundwork in UX/UI systems, research methodology, and visual storytelling.</p>' +
-            '<div class="bts-list-group">' + eduHtml + '</div>' +
-          '</div>' +
-
-          '<div class="bts-card">' +
-            '<div class="bts-card-top">' +
-              '<span class="bts-card-num">04 · PROCESS & PLAY</span>' +
-            '</div>' +
-            '<h2 class="bts-card-title">AI & Rapid Prototyping Stack</h2>' +
-            '<p class="bts-card-desc">Hands-on tools used daily to explore interactions, code prototypes, and test bold ideas fast.</p>' +
-            '<div class="bts-tools-wrap">' + toolsHtml + '</div>' +
-          '</div>' +
-        '</div>' +
-      '</section>';
-  }
-
-  function renderBtsCertificationPage() {
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     var frameSrc = "demos/event-gallery.html?theme=" + (isDark ? "dark" : "light");
 
-    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
-      ? DATA.meetDesigner.portraits
-      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
-
-    var polaroidCardsHtml = portraitsList
-      .map(function (p, idx) {
-        return (
-          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
-            '<span class="polaroid-photo">' +
-              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
-            '</span>' +
-          '</span>'
-        );
-      })
-      .join("");
-
-    var paperclipSvg =
-      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
-        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
-      '</svg>';
-
-    var portraitDeckHtml =
-      '<div class="portrait-polaroid-wrap">' +
-        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
-          polaroidCardsHtml +
-          paperclipSvg +
-          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
-        '</button>' +
-        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
-      '</div>' +
-      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
-
     appRoot.innerHTML =
-      '<section class="bts-viewer-wrap" aria-label="Certification interactive gallery">' +
+      '<section class="bts-viewer-wrap" aria-label="BTS interactive events and field work gallery">' +
         '<div class="bts-viewer-bar">' +
-          '<a class="case-back-link bts-viewer-back" href="#/bts">← Back to BTS</a>' +
-          '<div class="bts-viewer-pill"><span class="live-loc-dot" aria-hidden="true"></span><span>BTS · Certification</span></div>' +
+          '<a class="case-back-link bts-viewer-back" href="#/">← Back to Portfolio</a>' +
+          '<div class="bts-viewer-pill"><span class="live-loc-dot" aria-hidden="true"></span><span>BTS · Events & Field Work</span></div>' +
           '<a class="bts-viewer-ext" href="' + escapeHtml(frameSrc) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Open Fullscreen ↗</a>' +
         '</div>' +
         '<div class="bts-viewer-shell">' +
-          '<iframe id="bts-artifact-frame" class="bts-artifact-frame" src="' + escapeHtml(frameSrc) + '" title="Certification interactive event gallery"></iframe>' +
+          '<iframe id="bts-artifact-frame" class="bts-artifact-frame" src="' + escapeHtml(frameSrc) + '" title="Events and field work interactive gallery"></iframe>' +
         '</div>' +
       '</section>';
   }
@@ -1956,9 +1807,6 @@
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
-      window.scrollTo(0, 0);
-    } else if (hash.indexOf("#/bts/certification") === 0) {
-      renderBtsCertificationPage();
       window.scrollTo(0, 0);
     } else if (hash.indexOf("#/bts") === 0) {
       renderBtsPage();
