@@ -2387,26 +2387,7 @@
             '</div>' +
           '</div>' +
 
-          '<!-- Bottom Showcase Strip (3 Horizontal Showcase Tiles) -->' +
-          '<div class="craft-bento-bottom">' +
-            '<a class="craft-tile craft-tile--bottom craft-tile--flipkart" href="https://www.behance.net/gallery/252749255/Flipkart-UXUI-Case-study" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="Flipkart Try Before You Buy case study">' +
-              '<img src="assets/side-flipkart.png" alt="Flipkart Try Before You Buy" decoding="async" />' +
-              '<span class="craft-tile-tag">FLIPKART · CASE STUDY ↗</span>' +
-            '</a>' +
-            '<a class="craft-tile craft-tile--bottom craft-tile--sushi" href="https://www.behance.net/gallery/257372059/Sushi-website-Modern-UI-Design" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="MORESUSHI Modern UI design">' +
-              '<img src="assets/side-sushi.png" alt="MORESUSHI Brand and UI Design" decoding="async" />' +
-              '<span class="craft-tile-tag">MORESUSHI · BRAND &amp; UI ↗</span>' +
-            '</a>' +
-            '<a class="craft-tile craft-tile--bottom craft-tile--mark" href="#/work/pharmaceutical" data-cursor="case-study" aria-label="SealQ Verification UX Project">' +
-              '<span class="craft-mark-emblem" aria-hidden="true">' + renderBurstStarSvg("craft-mark-star", "#FF583B") + '</span>' +
-              '<div class="craft-mark-copy">' +
-                '<strong>SEALQ</strong>' +
-                '<span>VERIFICATION<br/>PRODUCT<br/>SYSTEMS</span>' +
-              '</div>' +
-            '</a>' +
-          '</div>' +
-
-          '<!-- Full-Width Toolkit Tile Below Last Row -->' +
+          '<!-- Full-Width Toolkit Tile Below Top Bento Row -->' +
           '<section class="craft-tile craft-tile--toolkit" id="craft-toolkit-tile" aria-labelledby="craft-toolkit-heading">' +
             '<header class="craft-toolkit-head">' +
               '<h2 class="craft-toolkit-title" id="craft-toolkit-heading">The <span style="color:var(--color-primary);">toolkit</span> <span class="bts-events-star" aria-hidden="true">✸</span></h2>' +
