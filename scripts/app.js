@@ -2179,6 +2179,68 @@
     { name: "Perplexity", category: "THINK WITH AI", caption: "I use it to understand the market." }
   ];
 
+  // Replace image: "" with your own 4:5 photo path (e.g. "assets/fav-coffee.jpg")
+  var CRAFT_FAVOURITES = [
+    {
+      name: "Black coffee",
+      caption: "Strong, no sugar. My design fuel.",
+      image: ""
+    },
+    {
+      name: "Pizza",
+      caption: "Always a yes.",
+      image: ""
+    },
+    {
+      name: "Driving",
+      caption: "Where I think best.",
+      image: ""
+    }
+  ];
+
+  function renderCraftFavPlaceholderSvg(fav, idx) {
+    var palettes = [
+      ["#1c1714", "#ff7e67", "#f5ebe0"],
+      ["#2a1814", "#ff583b", "#ffe3dc"],
+      ["#141820", "#ff583b", "#d6dce8"]
+    ];
+    var pal = palettes[idx % palettes.length];
+    var art = "";
+    if (idx === 0) {
+      art =
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M136 228h110v68a44 44 0 0 1-44 44h-22a44 44 0 0 1-44-44v-68Z" fill="' + pal[1] + '" fill-opacity="0.16"/>' +
+          '<path d="M246 244h22a22 22 0 0 1 0 44h-22"/>' +
+          '<path d="M168 184c0-18 14-20 14-36M198 184c0-18 14-20 14-36M228 184c0-18 14-20 14-36" stroke="' + pal[1] + '"/>' +
+        '</g>';
+    } else if (idx === 1) {
+      art =
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M200 144 294 336c-60 22-128 22-188 0L200 144Z" fill="' + pal[1] + '" fill-opacity="0.18"/>' +
+          '<path d="M118 312c54 18 110 18 164 0" stroke="' + pal[1] + '"/>' +
+          '<circle cx="190" cy="248" r="13" fill="' + pal[1] + '" stroke="none"/>' +
+          '<circle cx="222" cy="276" r="11" fill="' + pal[1] + '" stroke="none"/>' +
+          '<circle cx="176" cy="288" r="10" fill="' + pal[2] + '" fill-opacity="0.85" stroke="none"/>' +
+        '</g>';
+    } else {
+      art =
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="200" cy="252" r="76" fill="' + pal[1] + '" fill-opacity="0.12"/>' +
+          '<circle cx="200" cy="252" r="18" stroke="' + pal[1] + '"/>' +
+          '<path d="M126 244h56M218 244h56M200 270v58"/>' +
+          '<path d="M96 156c54-22 154-22 208 0" stroke="' + pal[1] + '" stroke-opacity="0.7"/>' +
+        '</g>';
+    }
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
+        '<rect width="400" height="500" fill="' + pal[0] + '"/>' +
+        '<circle cx="315" cy="95" r="110" fill="' + pal[1] + '" opacity="0.14"/>' +
+        art +
+        '<text x="200" y="424" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" letter-spacing="3" fill="' + pal[1] + '">' + escapeHtml(fav.name.toUpperCase()) + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
   function renderToolkitItemHtml(tool, globalIdx) {
     return (
       '<button type="button" class="craft-tool-link" data-tool-idx="' + globalIdx + '" data-tool-cat="' + escapeHtml(tool.category) + '" aria-pressed="false">' +
@@ -2231,12 +2293,24 @@
       })
       .join("");
 
-    var notes = [
-      { label: "ALWAYS ITERATING", btn: "OKAY" },
-      { label: "TASTEFULLY OVERTHINKING", btn: "NEXT ↻" },
-      { label: "OPEN TO WORK · LET'S TALK", btn: "SAY HI ↗", link: "#/say-hi" }
-    ];
-    var noteIdx = 0;
+    var favCardsHtml = CRAFT_FAVOURITES
+      .map(function (fav, idx) {
+        var imgSrc = fav.image && fav.image.trim() ? fav.image.trim() : renderCraftFavPlaceholderSvg(fav, idx);
+        return (
+          '<div class="craft-fav-card" data-fav-idx="' + idx + '" data-pos="' + idx + '">' +
+            '<div class="craft-fav-polaroid craft-fav-polaroid--' + idx + '">' +
+              '<img class="craft-fav-img" src="' + imgSrc + '" alt="' + escapeHtml(fav.name) + '" decoding="async" />' +
+            '</div>' +
+          '</div>'
+        );
+      })
+      .join("");
+
+    var favDotsHtml = CRAFT_FAVOURITES
+      .map(function (fav, idx) {
+        return '<span class="craft-fav-dot' + (idx === 0 ? " is-active" : "") + '" data-dot-idx="' + idx + '"></span>';
+      })
+      .join("");
 
     appRoot.innerHTML =
       '<section class="craft-bento-wrap" aria-label="Kanika Craft Bento">' +
@@ -2291,7 +2365,7 @@
               '</button>' +
             '</div>' +
 
-            '<!-- Right Column: Online Pill + Plus, Badge Card, Pixel Interactive Card -->' +
+            '<!-- Right Column: Online Pill + Plus, Badge Card, Favourites Card -->' +
             '<div class="craft-right-col">' +
               '<div class="craft-status-row">' +
                 '<div class="craft-online-pill"><span class="craft-online-dot" aria-hidden="true"></span>ONLINE</div>' +
@@ -2301,11 +2375,20 @@
                 '<img class="craft-sticker-img" src="assets/side-badge-design.png" alt="I design stuff sticker" decoding="async" />' +
                 '<img class="craft-sticker-img craft-sticker-img--vibe" src="assets/side-badge-vibe.png" alt="Vibe coder sticker" decoding="async" />' +
               '</a>' +
-              '<div class="craft-tile craft-tile--pixel">' +
-                '<img class="craft-pixel-avatar" src="assets/side-avatar.png" alt="Kanika pixel avatar" decoding="async" />' +
-                '<div class="craft-pixel-msg" id="craft-pixel-msg">' + notes[0].label + '</div>' +
-                '<button type="button" class="craft-pixel-btn" id="craft-pixel-btn">' + notes[0].btn + '</button>' +
-              '</div>' +
+              '<section class="craft-tile craft-tile--favs" id="craft-favs-tile" aria-label="Favourite things">' +
+                '<div class="craft-fav-head">' +
+                  '<span class="craft-fav-heading">Favourite things <span class="craft-fav-star" aria-hidden="true">✸</span></span>' +
+                  '<button type="button" class="craft-fav-next" id="craft-fav-next" aria-label="Next favourite">Next →</button>' +
+                '</div>' +
+                '<button type="button" class="craft-fav-stack" id="craft-fav-stack" aria-label="Favourite things photo stack, click for next">' +
+                  favCardsHtml +
+                '</button>' +
+                '<div class="craft-fav-meta">' +
+                  '<strong class="craft-fav-name" id="craft-fav-name">' + escapeHtml(CRAFT_FAVOURITES[0].name) + '</strong>' +
+                  '<p class="craft-fav-caption" id="craft-fav-caption" aria-live="polite">' + escapeHtml(CRAFT_FAVOURITES[0].caption) + '</p>' +
+                  '<div class="craft-fav-dots" id="craft-fav-dots" aria-hidden="true">' + favDotsHtml + '</div>' +
+                '</div>' +
+              '</section>' +
             '</div>' +
           '</div>' +
 
@@ -2328,20 +2411,116 @@
       if (dateEl) dateEl.textContent = d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
     }, 15000);
 
-    var pixelBtn = document.getElementById("craft-pixel-btn");
-    var pixelMsg = document.getElementById("craft-pixel-msg");
-    if (pixelBtn && pixelMsg) {
-      pixelBtn.addEventListener("click", function () {
-        var current = notes[noteIdx];
-        if (current && current.link) {
-          window.location.hash = current.link;
+    var favTile = document.getElementById("craft-favs-tile");
+    var favStack = document.getElementById("craft-fav-stack");
+    var favNextBtn = document.getElementById("craft-fav-next");
+    var favNameEl = document.getElementById("craft-fav-name");
+    var favCapEl = document.getElementById("craft-fav-caption");
+    var favDotsEl = document.getElementById("craft-fav-dots");
+    var favTimer = null;
+    var favSwipeTimer = null;
+
+    if (favTile && favStack && favNameEl && favCapEl) {
+      var reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var favCards = Array.prototype.slice.call(favStack.querySelectorAll(".craft-fav-card"));
+      var favDots = favDotsEl ? Array.prototype.slice.call(favDotsEl.querySelectorAll(".craft-fav-dot")) : [];
+      var favIdx = 0;
+      var favTotal = CRAFT_FAVOURITES.length;
+      var isFavPaused = false;
+      var isFavSwiping = false;
+
+      function syncFavState() {
+        var cur = CRAFT_FAVOURITES[favIdx];
+        favNameEl.textContent = cur.name;
+        favCapEl.textContent = cur.caption;
+        favCards.forEach(function (card, i) {
+          var relPos = (i - favIdx + favTotal) % favTotal;
+          card.setAttribute("data-pos", String(relPos));
+        });
+        favDots.forEach(function (dot, i) {
+          dot.classList.toggle("is-active", i === favIdx);
+        });
+      }
+
+      function stepFavourite(delta) {
+        if (isFavSwiping) return;
+        var nextIdx = (favIdx + delta + favTotal) % favTotal;
+        if (reduceMotionQuery.matches) {
+          favIdx = nextIdx;
+          syncFavState();
           return;
         }
-        noteIdx = (noteIdx + 1) % notes.length;
-        var nextNote = notes[noteIdx];
-        pixelMsg.textContent = nextNote.label;
-        pixelBtn.textContent = nextNote.btn;
+        var topCard = favCards[favIdx];
+        if (!topCard) {
+          favIdx = nextIdx;
+          syncFavState();
+          return;
+        }
+        isFavSwiping = true;
+        topCard.classList.add("is-swiping");
+        favSwipeTimer = window.setTimeout(function () {
+          topCard.classList.remove("is-swiping");
+          favIdx = nextIdx;
+          syncFavState();
+          isFavSwiping = false;
+        }, 210);
+      }
+
+      function resetFavAutoCycle() {
+        if (favTimer) {
+          window.clearInterval(favTimer);
+          favTimer = null;
+        }
+        if (reduceMotionQuery.matches || isFavPaused) return;
+        favTimer = window.setInterval(function () {
+          stepFavourite(1);
+        }, 4000);
+      }
+
+      favStack.addEventListener("click", function () {
+        stepFavourite(1);
+        resetFavAutoCycle();
       });
+
+      if (favNextBtn) {
+        favNextBtn.addEventListener("click", function () {
+          stepFavourite(1);
+          resetFavAutoCycle();
+        });
+      }
+
+      favTile.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepFavourite(1);
+          resetFavAutoCycle();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepFavourite(-1);
+          resetFavAutoCycle();
+        }
+      });
+
+      favTile.addEventListener("mouseenter", function () {
+        isFavPaused = true;
+        resetFavAutoCycle();
+      });
+      favTile.addEventListener("mouseleave", function () {
+        isFavPaused = false;
+        resetFavAutoCycle();
+      });
+      favTile.addEventListener("focusin", function () {
+        isFavPaused = true;
+        resetFavAutoCycle();
+      });
+      favTile.addEventListener("focusout", function (e) {
+        if (!favTile.contains(e.relatedTarget)) {
+          isFavPaused = false;
+          resetFavAutoCycle();
+        }
+      });
+
+      resetFavAutoCycle();
     }
 
     var teaserBtn = document.getElementById("craft-daily-teaser");
@@ -2420,6 +2599,8 @@
 
     activeCraftCleanup = function () {
       window.clearInterval(clockTimer);
+      if (favTimer) window.clearInterval(favTimer);
+      if (favSwipeTimer) window.clearTimeout(favSwipeTimer);
     };
   }
 
