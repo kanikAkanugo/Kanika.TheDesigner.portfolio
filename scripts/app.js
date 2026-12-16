@@ -2161,114 +2161,28 @@
   }
 
   var CRAFT_TOOLKIT = [
-    {
-      name: "Figma",
-      category: "DESIGN",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z" fill="#F24E1E"/><path d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z" fill="#FF7262"/><path d="M12 9h3.5a3 3 0 1 1 0 6H12V9Z" fill="#1ABCFE"/><path d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z" fill="#A259FF"/><path d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z" fill="#0ACF83"/></svg>',
-      caption: "I design and prototype every interface here."
-    },
-    {
-      name: "Photoshop",
-      category: "DESIGN",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#31A8FF">Ps</text></svg>',
-      caption: "I edit images and polish visuals."
-    },
-    {
-      name: "Illustrator",
-      category: "DESIGN",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#330000"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#FF9A00">Ai</text></svg>',
-      caption: "I make vector graphics, icons and brand marks."
-    },
-    {
-      name: "Canva",
-      category: "DESIGN",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><path d="M15.4 14.3a4.1 4.1 0 0 1-3.2 1.5c-2.3 0-3.9-1.7-3.9-3.9 0-2.3 1.7-4 3.9-4 1.3 0 2.3.5 3 1.3l-1.3 1.2a2.1 2.1 0 0 0-1.7-.8c-1.2 0-2 .9-2 2.3s.8 2.2 2 2.2c.8 0 1.4-.3 1.9-.9l1.3 1.1Z" fill="#ffffff"/></svg>',
-      caption: "Where I started. I still use it for quick visuals."
-    },
-    {
-      name: "HTML",
-      category: "CODE",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#E34F26"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#EF652A"/><path d="M7.8 8h8.4l-.3 2.3H10.1l.2 2.2h5.3l-.5 4.5L12 18l-3.1-1-.2-2.3h2.1l.1 1 1.1.3 1.2-.3.2-1.7H8.4L7.8 8Z" fill="#ffffff"/></svg>',
-      caption: "I write the structure of my pages."
-    },
-    {
-      name: "CSS",
-      category: "CODE",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#1572B6"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#33A9DC"/><path d="M7.9 8h8.2l-.2 2.2H12l-.1 1.8h3.8l-.4 4.8-3.3 1-3.3-1-.2-2.2h2.1l.1 1 1.3.4 1.3-.4.2-1.7H8.6L7.9 8Z" fill="#ffffff"/></svg>',
-      caption: "I style layouts and make them responsive."
-    },
-    {
-      name: "JavaScript",
-      category: "CODE",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#F7DF1E"/><text x="12.5" y="16.5" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="800" fill="#111111">JS</text></svg>',
-      caption: "I add interactions and make designs behave."
-    },
-    {
-      name: "GitHub",
-      category: "CODE",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.47.09.65-.2.65-.45v-1.6c-2.64.57-3.2-1.12-3.2-1.12-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.46.98 1.46.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.88.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.51 1.31.19 2.28.09 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.45-4.34 4.68.34.29.65.87.65 1.76v2.61c0 .25.18.55.66.45A9.5 9.5 0 0 0 12 2.5Z"/></svg>',
-      caption: "I version my code and host my projects."
-    },
-    {
-      name: "Vercel",
-      category: "CODE",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3L12 4Z" fill="currentColor"/></svg>',
-      caption: "I deploy my websites with it."
-    },
-    {
-      name: "Lovable",
-      category: "BUILD WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg-lov" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF583B"/><stop offset="55%" stop-color="#FF4D8D"/><stop offset="100%" stop-color="#4F6DFF"/></linearGradient></defs><path d="M12 20.3s-7.2-4.5-8.9-9.2C1.9 7.8 4 4.5 7.4 4.5c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 3.4 0 5.5 3.3 4.3 6.6-1.7 4.7-8.9 9.2-8.9 9.2Z" fill="url(#cg-lov)"/></svg>',
-      caption: "I turn ideas into working prototypes fast."
-    },
-    {
-      name: "Replit",
-      category: "BUILD WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h6.5v5H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5Zm6.5 5H18A1.5 1.5 0 0 1 19.5 11v2A1.5 1.5 0 0 1 18 14.5h-6.5v-5ZM5 14.5h6.5v5H5A1.5 1.5 0 0 1 3.5 18v-2A1.5 1.5 0 0 1 5 14.5Z" fill="#F26207"/></svg>',
-      caption: "I build and test ideas in the browser."
-    },
-    {
-      name: "Antigravity",
-      category: "BUILD WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.3 9l6.2-2.7-4 5.5 6 2.2-6 2.2 4 5.5-6.2-2.7L12 21.5l-2.3-6.5-6.2 2.7 4-5.5-6-2.2 6-2.2-4-5.5L9.7 9 12 2.5Z" fill="#FF583B"/></svg>',
-      caption: "I build and edit my portfolio with it."
-    },
-    {
-      name: "Claude",
-      category: "THINK WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M4.2 7l15.6 10M19.8 7 4.2 17M6.5 4l11 16M17.5 4l-11 16" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg>',
-      caption: "I think through ideas and write code with it."
-    },
-    {
-      name: "ChatGPT",
-      category: "THINK WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4.2"/><circle cx="15" cy="10.2" r="4.2"/><circle cx="15" cy="13.8" r="4.2"/><circle cx="12" cy="15.5" r="4.2"/><circle cx="9" cy="13.8" r="4.2"/><circle cx="9" cy="10.2" r="4.2"/></g></svg>',
-      caption: "I use it to visualise my concepts."
-    },
-    {
-      name: "Gemini",
-      category: "THINK WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4E82EE"/><stop offset="100%" stop-color="#FF583B"/></linearGradient></defs><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="url(#cg-gem)"/></svg>',
-      caption: "I use it to visualise and explore concepts."
-    },
-    {
-      name: "Perplexity",
-      category: "THINK WITH AI",
-      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.5 6.5 12 12l6.5-5.5M5.5 6.5v6.5l6.5 5M18.5 6.5v6.5l-6.5 5M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      caption: "I use it to understand the market."
-    }
+    { name: "Figma", category: "DESIGN", caption: "I design and prototype every interface here." },
+    { name: "Photoshop", category: "DESIGN", caption: "I edit images and polish visuals." },
+    { name: "Illustrator", category: "DESIGN", caption: "I make vector graphics, icons and brand marks." },
+    { name: "Canva", category: "DESIGN", caption: "Where I started. I still use it for quick visuals." },
+    { name: "HTML", category: "CODE", caption: "I write the structure of my pages." },
+    { name: "CSS", category: "CODE", caption: "I style layouts and make them responsive." },
+    { name: "JavaScript", category: "CODE", caption: "I add interactions and make designs behave." },
+    { name: "GitHub", category: "CODE", caption: "I version my code and host my projects." },
+    { name: "Vercel", category: "CODE", caption: "I deploy my websites with it." },
+    { name: "Lovable", category: "BUILD WITH AI", caption: "I turn ideas into working prototypes fast." },
+    { name: "Replit", category: "BUILD WITH AI", caption: "I build and test ideas in the browser." },
+    { name: "Antigravity", category: "BUILD WITH AI", caption: "I build and edit my portfolio with it." },
+    { name: "Claude", category: "THINK WITH AI", caption: "I think through ideas and write code with it." },
+    { name: "ChatGPT", category: "THINK WITH AI", caption: "I use it to visualise my concepts." },
+    { name: "Gemini", category: "THINK WITH AI", caption: "I use it to visualise and explore concepts." },
+    { name: "Perplexity", category: "THINK WITH AI", caption: "I use it to understand the market." }
   ];
 
-  function renderToolChipHtml(tool, interactive, globalIdx) {
-    var inner =
-      '<span class="craft-tool-icon" aria-hidden="true">' + tool.icon + '</span>' +
-      '<span class="craft-tool-name">' + escapeHtml(tool.name) + '</span>';
-    if (!interactive) {
-      return '<span class="craft-tool-chip craft-tool-chip--compact">' + inner + '</span>';
-    }
+  function renderToolkitItemHtml(tool, globalIdx) {
     return (
-      '<button type="button" class="craft-tool-chip" data-tool-idx="' + globalIdx + '" data-tool-cat="' + escapeHtml(tool.category) + '" aria-pressed="false">' +
-        inner +
+      '<button type="button" class="craft-tool-link" data-tool-idx="' + globalIdx + '" data-tool-cat="' + escapeHtml(tool.category) + '" aria-pressed="false">' +
+        '<span class="craft-tool-name">' + escapeHtml(tool.name) + '</span>' +
       '</button>'
     );
   }
@@ -2288,21 +2202,29 @@
       .filter(Boolean);
 
     var dailyChipsHtml = dailyTools
-      .map(function (t) { return renderToolChipHtml(t, false, -1); })
+      .map(function (t, i) {
+        return (
+          '<span class="craft-daily-item">' +
+            '<span class="craft-daily-num">' + String(i + 1).padStart(2, "0") + '</span>' +
+            '<span class="craft-daily-name">' + escapeHtml(t.name) + '</span>' +
+          '</span>'
+        );
+      })
       .join("");
 
     var categories = ["DESIGN", "CODE", "BUILD WITH AI", "THINK WITH AI"];
     var toolkitColsHtml = categories
       .map(function (cat, colIdx) {
-        var chipsHtml = CRAFT_TOOLKIT
+        var catNum = String(colIdx + 1).padStart(2, "0");
+        var itemsHtml = CRAFT_TOOLKIT
           .map(function (t, idx) {
-            return t.category === cat ? renderToolChipHtml(t, true, idx) : "";
+            return t.category === cat ? renderToolkitItemHtml(t, idx) : "";
           })
           .join("");
         return (
           '<div class="craft-toolkit-col" data-cat-col="' + colIdx + '" data-cat-name="' + escapeHtml(cat) + '">' +
-            '<span class="craft-toolkit-cat-label" tabindex="0">' + escapeHtml(cat) + '</span>' +
-            '<div class="craft-toolkit-chips">' + chipsHtml + '</div>' +
+            '<span class="craft-toolkit-cat-label" tabindex="0"><span class="craft-toolkit-cat-num">' + catNum + ' /</span> ' + escapeHtml(cat) + '</span>' +
+            '<div class="craft-toolkit-list">' + itemsHtml + '</div>' +
             '<p class="craft-toolkit-caption" id="craft-cat-cap-' + colIdx + '" aria-live="polite"></p>' +
           '</div>'
         );
@@ -2434,17 +2356,17 @@
     if (toolkitGrid) {
       var cols = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-toolkit-col"));
       var catLabels = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-toolkit-cat-label"));
-      var toolBtns = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-tool-chip[data-tool-idx]"));
+      var toolBtns = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-tool-link[data-tool-idx]"));
       var pinnedByCol = {};
 
       function updateColDisplay(colEl, activeIdx) {
         var colIdx = colEl.getAttribute("data-cat-col");
         var capEl = document.getElementById("craft-cat-cap-" + colIdx);
-        var chips = Array.prototype.slice.call(colEl.querySelectorAll(".craft-tool-chip[data-tool-idx]"));
-        chips.forEach(function (chip) {
-          var isOn = Number(chip.getAttribute("data-tool-idx")) === activeIdx;
-          chip.classList.toggle("is-active", isOn);
-          chip.setAttribute("aria-pressed", pinnedByCol[colIdx] === Number(chip.getAttribute("data-tool-idx")) ? "true" : "false");
+        var items = Array.prototype.slice.call(colEl.querySelectorAll(".craft-tool-link[data-tool-idx]"));
+        items.forEach(function (item) {
+          var isOn = Number(item.getAttribute("data-tool-idx")) === activeIdx;
+          item.classList.toggle("is-active", isOn);
+          item.setAttribute("aria-pressed", pinnedByCol[colIdx] === Number(item.getAttribute("data-tool-idx")) ? "true" : "false");
         });
         if (!capEl) return;
         if (activeIdx >= 0 && CRAFT_TOOLKIT[activeIdx]) {
