@@ -508,6 +508,40 @@
       .join("") +
       '<span class="hero-k-letter hero-k-dot" style="--li:6;" id="hero-k-dot"><span class="hero-k-char">.</span></span>';
 
+    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
+      ? DATA.meetDesigner.portraits
+      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
+
+    var polaroidCardsHtml = portraitsList
+      .map(function (p, idx) {
+        return (
+          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
+            '<span class="polaroid-photo">' +
+              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
+            '</span>' +
+          '</span>'
+        );
+      })
+      .join("");
+
+    var paperclipSvg =
+      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
+        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+
+    var portraitDeckHtml =
+      '<div class="portrait-polaroid-wrap">' +
+        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
+          polaroidCardsHtml +
+          paperclipSvg +
+          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true"><span class="polaroid-pin"></span>usually asking why</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true"><span class="polaroid-pin"></span>work in progress, always</span>' +
+        '</button>' +
+        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
+      '</div>' +
+      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
+
     appRoot.innerHTML =
       '<div class="portfolio-main">' +
         '<!-- Section 1: Kinetic Open Editorial Hero (Kanika) -->' +
@@ -541,11 +575,7 @@
         '<!-- Section 2: Slide 2 Meet The Designer -->' +
         '<section class="meet-grid" id="sec-about">' +
           '<div class="portrait-stage">' +
-            '<div class="portrait-arch-card">' +
-              '<img src="' + escapeHtml(DATA.meetDesigner.portrait) + '" alt="' + escapeHtml(DATA.owner.fullName) + '" decoding="async" />' +
-              '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-            '</div>' +
-            '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
+            portraitDeckHtml +
           '</div>' +
           '<div class="meet-content-col">' +
             '<h2 class="meet-pixel-heading">Meet The<br/>Designer <span style="color:var(--color-primary);font-size:0.65em;">✸</span></h2>' +
@@ -630,6 +660,7 @@
       renderFooter();
 
     initHeroInteraction();
+    initPortraitPolaroidDeck();
     initDnaCards();
     initCapabilityPills();
     initLinkedInCard();
@@ -1147,6 +1178,52 @@
     });
   }
 
+  function initPortraitPolaroidDeck() {
+    var deck = document.getElementById("polaroid-deck");
+    var countEl = document.getElementById("polaroid-count");
+    if (!deck) return;
+
+    var cards = Array.prototype.slice.call(deck.querySelectorAll(".polaroid-card"));
+    if (cards.length < 2) return;
+
+    var activeIdx = 0;
+    var isAnimating = false;
+    var total = cards.length;
+
+    function syncDepths() {
+      cards.forEach(function (card, idx) {
+        var depth = (idx - activeIdx + total) % total;
+        card.setAttribute("data-depth", String(depth));
+        card.classList.remove("is-leaving");
+      });
+      if (countEl) countEl.textContent = (activeIdx + 1) + " / " + total;
+      deck.setAttribute("aria-label", "Click to view more photos of Kanika (showing " + (activeIdx + 1) + " of " + total + ")");
+    }
+
+    syncDepths();
+
+    deck.addEventListener("click", function () {
+      if (isAnimating) return;
+      var topCard = cards[activeIdx];
+      if (!topCard) return;
+
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        activeIdx = (activeIdx + 1) % total;
+        syncDepths();
+        return;
+      }
+
+      isAnimating = true;
+      topCard.classList.add("is-leaving");
+      setTimeout(function () {
+        activeIdx = (activeIdx + 1) % total;
+        syncDepths();
+        isAnimating = false;
+      }, 210);
+    });
+  }
+
   function initHeroInteraction() {
     var canvas = document.getElementById("hero-open-canvas");
     var nameBtn = document.getElementById("hero-name-trigger");
@@ -1286,6 +1363,40 @@
         '</div>';
     }
 
+    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
+      ? DATA.meetDesigner.portraits
+      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
+
+    var polaroidCardsHtml = portraitsList
+      .map(function (p, idx) {
+        return (
+          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
+            '<span class="polaroid-photo">' +
+              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
+            '</span>' +
+          '</span>'
+        );
+      })
+      .join("");
+
+    var paperclipSvg =
+      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
+        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+
+    var portraitDeckHtml =
+      '<div class="portrait-polaroid-wrap">' +
+        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
+          polaroidCardsHtml +
+          paperclipSvg +
+          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true"><span class="polaroid-pin"></span>usually asking why</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true"><span class="polaroid-pin"></span>work in progress, always</span>' +
+        '</button>' +
+        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
+      '</div>' +
+      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
+
     appRoot.innerHTML =
       '<article class="case-study-wrap">' +
         '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
@@ -1340,6 +1451,40 @@
     var linkedinSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>';
     var behanceSvg = '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2.2 6.5H7.2C9.1 6.5 10.4 7.5 10.4 9.2C10.4 10.3 9.7 11.2 8.7 11.6C10.0 11.9 10.8 13.0 10.8 14.4C10.8 16.3 9.4 17.5 7.2 17.5H2.2V6.5ZM4.4 8.2V10.6H6.8C7.7 10.6 8.2 10.1 8.2 9.4C8.2 8.7 7.7 8.2 6.8 8.2H4.4ZM4.4 12.4V15.2H7.0C8.0 15.2 8.6 14.7 8.6 13.8C8.6 12.9 8.0 12.4 7.0 12.4H4.4Z"/><path d="M14.6 7.3H19.7V8.7H14.6V7.3Z"/><path d="M17.1 9.9C19.5 9.9 21.1 11.5 21.1 13.8V14.4H15.0C15.2 15.5 16.0 16.2 17.2 16.2C18.1 16.2 18.8 15.9 19.3 15.4L20.7 16.5C19.9 17.4 18.7 17.9 17.1 17.9C14.6 17.9 13.0 16.3 13.0 13.9C13.0 11.5 14.6 9.9 17.1 9.9ZM15.0 13.0H19.1C18.9 12.0 18.1 11.4 17.1 11.4C16.0 11.4 15.2 12.0 15.0 13.0Z"/></svg>';
     var pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
+
+    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
+      ? DATA.meetDesigner.portraits
+      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
+
+    var polaroidCardsHtml = portraitsList
+      .map(function (p, idx) {
+        return (
+          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
+            '<span class="polaroid-photo">' +
+              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
+            '</span>' +
+          '</span>'
+        );
+      })
+      .join("");
+
+    var paperclipSvg =
+      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
+        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+
+    var portraitDeckHtml =
+      '<div class="portrait-polaroid-wrap">' +
+        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
+          polaroidCardsHtml +
+          paperclipSvg +
+          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true"><span class="polaroid-pin"></span>usually asking why</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true"><span class="polaroid-pin"></span>work in progress, always</span>' +
+        '</button>' +
+        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
+      '</div>' +
+      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
 
     appRoot.innerHTML =
       '<section class="sayhi-page-wrap" aria-labelledby="sayhi-heading">' +
@@ -1636,6 +1781,40 @@
       })
       .join("");
 
+    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
+      ? DATA.meetDesigner.portraits
+      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
+
+    var polaroidCardsHtml = portraitsList
+      .map(function (p, idx) {
+        return (
+          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
+            '<span class="polaroid-photo">' +
+              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
+            '</span>' +
+          '</span>'
+        );
+      })
+      .join("");
+
+    var paperclipSvg =
+      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
+        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+
+    var portraitDeckHtml =
+      '<div class="portrait-polaroid-wrap">' +
+        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
+          polaroidCardsHtml +
+          paperclipSvg +
+          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true"><span class="polaroid-pin"></span>usually asking why</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true"><span class="polaroid-pin"></span>work in progress, always</span>' +
+        '</button>' +
+        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
+      '</div>' +
+      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
+
     appRoot.innerHTML =
       '<section class="bts-page-wrap" aria-labelledby="bts-heading">' +
         '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
@@ -1694,6 +1873,40 @@
   function renderBtsCertificationPage() {
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     var frameSrc = "demos/event-gallery.html?theme=" + (isDark ? "dark" : "light");
+
+    var portraitsList = (DATA.meetDesigner.portraits && DATA.meetDesigner.portraits.length)
+      ? DATA.meetDesigner.portraits
+      : [{ src: DATA.meetDesigner.portrait, alt: DATA.owner.fullName, pos: "62% 28%" }];
+
+    var polaroidCardsHtml = portraitsList
+      .map(function (p, idx) {
+        return (
+          '<span class="polaroid-card" data-photo-idx="' + idx + '" data-depth="' + idx + '">' +
+            '<span class="polaroid-photo">' +
+              '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.alt || DATA.owner.fullName) + '" style="object-position:' + escapeHtml(p.pos || "50% 30%") + ';" decoding="async" />' +
+            '</span>' +
+          '</span>'
+        );
+      })
+      .join("");
+
+    var paperclipSvg =
+      '<svg class="polaroid-paperclip" viewBox="0 0 34 74" fill="none" aria-hidden="true">' +
+        '<path d="M26 24V55C26 63.284 19.284 70 11 70C5.477 70 3 63.284 3 55V16C3 8.268 9.268 2 17 2C24.732 2 31 8.268 31 16V49C31 54.523 26.523 59 21 59C15.477 59 11 54.523 11 49V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' +
+      '</svg>';
+
+    var portraitDeckHtml =
+      '<div class="portrait-polaroid-wrap">' +
+        '<button type="button" class="polaroid-deck" id="polaroid-deck" aria-label="Click to view more photos of Kanika (showing 1 of ' + portraitsList.length + ')">' +
+          polaroidCardsHtml +
+          paperclipSvg +
+          '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true"><span class="polaroid-pin"></span>usually asking why</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true"><span class="polaroid-pin"></span>work in progress, always</span>' +
+        '</button>' +
+        '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
+      '</div>' +
+      '<div class="polaroid-hint" id="polaroid-hint" aria-live="polite">click for more photos · <span id="polaroid-count">1 / ' + portraitsList.length + '</span></div>';
 
     appRoot.innerHTML =
       '<section class="bts-viewer-wrap" aria-label="Certification interactive gallery">' +

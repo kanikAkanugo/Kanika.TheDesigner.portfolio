@@ -20,6 +20,14 @@ window.PORTFOLIO_DATA = {
 
   meetDesigner: {
     portrait: "assets/kanika-portrait.jpg",
+    portraits: [
+      { src: "assets/kanika-portrait.jpg", alt: "Kanika Kanugo portrait", pos: "62% 28%" },
+      { src: "assets/kanika-polaroid-2.jpg", alt: "Kanika close-up studio moment", pos: "50% 24%" },
+      { src: "assets/kanika-polaroid-3.jpg", alt: "Kanika elevator mirror portrait", pos: "42% 32%" },
+      { src: "assets/kanika-polaroid-4.jpg", alt: "Kanika presenting Design Storm 2x Croma", pos: "50% 26%" },
+      { src: "assets/kanika-polaroid-5.jpg", alt: "Kanika golden-hour window portrait", pos: "52% 24%" },
+      { src: "assets/kanika-polaroid-6.jpg", alt: "Kanika leading studio presentation", pos: "40% 35%" }
+    ],
     introLead: "Multidisciplinary designer exploring the intersection of research, interaction, systems thinking, and visual craft. Design, to me, is the art of making complexity disappear.",
     cards: [
       {
