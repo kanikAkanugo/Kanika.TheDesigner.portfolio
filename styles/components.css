@@ -1036,24 +1036,24 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   left: -10px;
   bottom: 10px;
   background: #f6edb4;
-  transform: rotate(-2.8deg);
+  transform: rotate(-6.5deg);
 }
 
 .polaroid-note--right {
   right: -12px;
-  top: -16px;
+  top: -20px;
   left: auto;
   white-space: nowrap;
   background: #f6d5d1;
-  transform: rotate(2.2deg);
+  transform: rotate(-6.5deg);
 }
 
 .polaroid-deck:hover .polaroid-note--left {
-  transform: rotate(-4.5deg) translate(-2px, 1px);
+  transform: rotate(-8.5deg) translate(-2px, 1px);
 }
 
 .polaroid-deck:hover .polaroid-note--right {
-  transform: rotate(0deg) translate(2px, -2px);
+  transform: rotate(-4deg) translate(2px, -2px);
 }
 
 .polaroid-pin {
@@ -1511,7 +1511,7 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 
   .polaroid-note--right {
     right: -10px;
-    top: -14px;
+    top: -17px;
     left: auto;
     font-size: 10px;
     padding: 6px 9px;
