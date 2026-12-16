@@ -2301,6 +2301,8 @@
     var isCraftRoute = hash.indexOf("#/craft") === 0;
     document.documentElement.classList.toggle("is-bts-page", isBtsRoute);
     document.body.classList.toggle("is-bts-page", isBtsRoute);
+    document.documentElement.classList.toggle("is-craft-page", isCraftRoute);
+    document.body.classList.toggle("is-craft-page", isCraftRoute);
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
       window.scrollTo(0, 0);
