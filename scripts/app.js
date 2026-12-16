@@ -6,6 +6,7 @@
   var DATA = window.PORTFOLIO_DATA;
   var appRoot = document.getElementById("app-root");
   var pendingScrollId = null;
+  var activeBtsCleanup = null;
 
   function escapeHtml(str) {
     return String(str || "")
@@ -1785,25 +1786,364 @@
     }
   }
 
+  function renderBtsArtSvg(seed, pal) {
+    var s = seed * 97 + 13;
+    function nextRand() {
+      s = (s * 1664525 + 1013904223) % 4294967296;
+      return s / 4294967296;
+    }
+    var shapes = "";
+    for (var i = 0; i < 6; i++) {
+      var x = nextRand() * 800;
+      var y = nextRand() * 1000;
+      var w = 80 + nextRand() * 340;
+      var c = pal[1 + Math.floor(nextRand() * (pal.length - 1))];
+      shapes += (i % 2)
+        ? '<circle cx="' + x + '" cy="' + y + '" r="' + (w / 2) + '" fill="' + c + '" opacity="' + (0.55 + nextRand() * 0.4) + '"/>'
+        : '<rect x="' + (x - w / 2) + '" y="' + (y - w) + '" width="' + w + '" height="' + (w * 1.6) + '" rx="' + (nextRand() < 0.5 ? 0 : w / 2) + '" fill="' + c + '" opacity="' + (0.5 + nextRand() * 0.45) + '"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="' + pal[0] + '"/>' + shapes + '<rect y="820" width="800" height="180" fill="' + pal[0] + '" opacity=".45"/></svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
   function renderBtsPage() {
-    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    var frameSrc = "demos/event-gallery.html?theme=" + (isDark ? "dark" : "light");
+    var events = [
+      {
+        t: "Design Jury Panel",
+        role: "Juror",
+        y: 2026,
+        tilt: -3.2,
+        pal: ["#15171c", "#ff7e67", "#ffe3dc", "#ff583b"],
+        s: [
+          "Nine finalists, four minutes each. We scored on clarity of problem before polish.",
+          "The pin-up wall at the end: every juror wrote one question on a sticky note.",
+          "Feedback round with the winning team on the stairs, long after the room emptied."
+        ]
+      },
+      {
+        t: "Campus Workshop",
+        role: "Facilitator",
+        y: 2025,
+        tilt: 2.6,
+        pal: ["#fff1ed", "#ff583b", "#0a0a0a", "#ff7e67"],
+        s: [
+          "Sixty first-years, one brief: redesign the library entrance in an afternoon.",
+          "Paper prototypes beat screens. Every group tested theirs on a stranger.",
+          "The final critique ran over by an hour and nobody left."
+        ]
+      },
+      {
+        t: "UGC Shoot",
+        role: "Art director",
+        y: 2025,
+        tilt: -2.4,
+        pal: ["#2A3B2E", "#F0A04B", "#fdfdfd", "#D8503F"],
+        s: [
+          "Creator-led shoot for a skincare launch. Handheld, natural light, no tripods.",
+          "Set dressing came from the creators\u2019 own shelves to keep the frames honest.",
+          "Selects day: we kept the blurry frames that felt most like a real post."
+        ]
+      },
+      {
+        t: "Hackathon",
+        role: "Product designer",
+        y: 2024,
+        tilt: 3.1,
+        pal: ["#0c0d10", "#ff7e67", "#ff583b", "#fdfdfd"],
+        s: [
+          "Thirty-six hours, a team of four, one flow to design for a rural clinic app.",
+          "Design and code ran in parallel from hour six. Shared tokens saved us.",
+          "Demo at 9 a.m.: three screens, one working path, second place."
+        ]
+      },
+      {
+        t: "Community Talk",
+        role: "Speaker",
+        y: 2024,
+        tilt: -1.8,
+        pal: ["#3A2540", "#F7C6E0", "#fdfdfd", "#FFB347"],
+        s: [
+          "Forty students in the evening auditorium on turning research notes into decisions.",
+          "Opened with three messy Figma frames instead of clean final slides.",
+          "Q&A stretched into portfolio reviews over chai outside the hall."
+        ]
+      }
+    ];
+
+    events.forEach(function (ev, idx) {
+      ev.imgs = ev.s.map(function (_, j) {
+        return renderBtsArtSvg((idx + 1) * 10 + j + 1, ev.pal);
+      });
+    });
+
+    var rowsHtml = events
+      .map(function (ev, i) {
+        var num = String(i + 1).padStart(2, "0");
+        return (
+          '<li>' +
+            '<button type="button" class="bts-ev-row" data-ev-idx="' + i + '">' +
+              '<span class="bts-ev-idx">' + num + '</span>' +
+              '<span class="bts-ev-ttl">' + escapeHtml(ev.t) + '</span>' +
+              '<span class="bts-ev-role">' + escapeHtml(ev.role) + '</span>' +
+              '<span class="bts-ev-yr">' + ev.y + '</span>' +
+            '</button>' +
+          '</li>'
+        );
+      })
+      .join("");
 
     appRoot.innerHTML =
-      '<section class="bts-viewer-wrap" aria-label="BTS interactive events and field work gallery">' +
-        '<div class="bts-viewer-bar">' +
-          '<a class="case-back-link bts-viewer-back" href="#/">← Back to Portfolio</a>' +
-          '<div class="bts-viewer-pill"><span class="live-loc-dot" aria-hidden="true"></span><span>BTS · Events & Field Work</span></div>' +
-          '<a class="bts-viewer-ext" href="' + escapeHtml(frameSrc) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">Open Fullscreen ↗</a>' +
-        '</div>' +
-        '<div class="bts-viewer-shell">' +
-          '<iframe id="bts-artifact-frame" class="bts-artifact-frame" src="' + escapeHtml(frameSrc) + '" title="Events and field work interactive gallery"></iframe>' +
+      '<section class="bts-events-wrap" aria-label="BTS events and field work">' +
+        '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
+        '<header class="bts-events-head">' +
+          '<h1 class="bts-events-title">Events and <span style="color:var(--color-primary);">field work</span> <span class="bts-events-star" aria-hidden="true">✸</span></h1>' +
+          '<p class="bts-events-sub">Five rooms I have worked in, 2024–2026. Hover to preview, click to read the story.</p>' +
+        '</header>' +
+        '<ol class="bts-events-list" id="bts-events-list">' + rowsHtml + '</ol>' +
+        '<figure class="bts-pol" id="bts-pol" aria-hidden="true">' +
+          '<div class="bts-pol__in">' +
+            '<img id="bts-pol-img" alt="" />' +
+            '<figcaption><span id="bts-pol-meta"></span><span id="bts-pol-yr"></span></figcaption>' +
+          '</div>' +
+        '</figure>' +
+        '<div class="bts-story-modal" id="bts-story-modal" role="dialog" aria-modal="true" aria-label="Event story">' +
+          '<div class="bts-story-panel">' +
+            '<div class="bts-story-bars" id="bts-story-bars"></div>' +
+            '<div class="bts-story-meta">' +
+              '<span id="bts-story-title"></span>' +
+              '<button type="button" id="bts-story-close" aria-label="Close story">Close</button>' +
+            '</div>' +
+            '<div class="bts-story-shot" id="bts-story-shot">' +
+              '<img id="bts-story-img" alt="" />' +
+              '<button type="button" class="bts-story-nav bts-story-nav--prev" id="bts-story-prev" aria-label="Previous photo"></button>' +
+              '<button type="button" class="bts-story-nav bts-story-nav--next" id="bts-story-next" aria-label="Next photo"></button>' +
+            '</div>' +
+            '<p class="bts-story-cap" id="bts-story-cap" aria-live="polite"></p>' +
+          '</div>' +
         '</div>' +
       '</section>';
+
+    var listEl = document.getElementById("bts-events-list");
+    var pol = document.getElementById("bts-pol");
+    var polImg = document.getElementById("bts-pol-img");
+    var polMeta = document.getElementById("bts-pol-meta");
+    var polYr = document.getElementById("bts-pol-yr");
+    var modal = document.getElementById("bts-story-modal");
+    var barsEl = document.getElementById("bts-story-bars");
+    var mt = document.getElementById("bts-story-title");
+    var mi = document.getElementById("bts-story-img");
+    var mc = document.getElementById("bts-story-cap");
+    var closeBtn = document.getElementById("bts-story-close");
+    var prevBtn = document.getElementById("bts-story-prev");
+    var nextBtn = document.getElementById("bts-story-next");
+    var shotEl = document.getElementById("bts-story-shot");
+    if (!listEl || !pol || !modal) return;
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var rowBtns = Array.prototype.slice.call(listEl.querySelectorAll(".bts-ev-row"));
+    var activeRow = null;
+    var curEvent = -1;
+    var curSlide = 0;
+    var openerBtn = null;
+    var tx = window.innerWidth * 0.5;
+    var ty = window.innerHeight * 0.5;
+    var px = tx;
+    var py = ty;
+    var vx = 0;
+    var vy = 0;
+    var rot = 0;
+    var rafId = null;
+
+    function tickPolaroid() {
+      if (!pol.classList.contains("show")) {
+        rafId = null;
+        return;
+      }
+      var tiltBase = activeRow !== null ? events[activeRow].tilt : 0;
+      var targetX = Math.min(window.innerWidth - 260, Math.max(16, tx + 24));
+      var targetY = Math.min(window.innerHeight - 330, Math.max(16, ty - 120));
+
+      if (reduceMotion.matches) {
+        px = targetX;
+        py = targetY;
+        rot = tiltBase;
+      } else {
+        vx = (vx + (targetX - px) * 0.14) * 0.76;
+        vy = (vy + (targetY - py) * 0.14) * 0.76;
+        px += vx;
+        py += vy;
+        var targetRot = Math.max(-12, Math.min(12, tiltBase + vx * 0.42));
+        rot += (targetRot - rot) * 0.2;
+      }
+
+      pol.style.transform = "translate3d(" + px + "px, " + py + "px, 0) rotate(" + rot.toFixed(2) + "deg)";
+      rafId = window.requestAnimationFrame(tickPolaroid);
+    }
+
+    function startPolaroid() {
+      if (reduceMotion.matches) {
+        px = Math.min(window.innerWidth - 260, Math.max(16, tx + 24));
+        py = Math.min(window.innerHeight - 330, Math.max(16, ty - 120));
+      }
+      if (!rafId) rafId = window.requestAnimationFrame(tickPolaroid);
+    }
+
+    function renderSlide(idx, animate) {
+      var ev = events[curEvent];
+      if (!ev) return;
+      curSlide = idx;
+
+      barsEl.innerHTML = "";
+      ev.s.forEach(function (_, j) {
+        var b = document.createElement("div");
+        b.className = "bts-story-bar";
+        if (j < curSlide) b.classList.add("done");
+        if (j === curSlide) b.classList.add("cur");
+        if (j === curSlide && reduceMotion.matches) b.classList.add("still");
+        var fill = document.createElement("i");
+        if (j === curSlide && !reduceMotion.matches) {
+          fill.addEventListener("animationend", function () { stepStory(1); });
+        }
+        b.appendChild(fill);
+        barsEl.appendChild(b);
+      });
+
+      var num = String(curEvent + 1).padStart(2, "0");
+      mt.textContent = num + " · " + ev.t + " (" + (curSlide + 1) + "/" + ev.s.length + ")";
+
+      if (animate && !reduceMotion.matches) {
+        mi.classList.add("swap");
+        setTimeout(function () {
+          mi.src = ev.imgs[curSlide];
+          mi.alt = ev.t + " — frame " + (curSlide + 1);
+          window.requestAnimationFrame(function () { mi.classList.remove("swap"); });
+        }, 120);
+      } else {
+        mi.src = ev.imgs[curSlide];
+        mi.alt = ev.t + " — frame " + (curSlide + 1);
+      }
+
+      mc.innerHTML = "<small>" + escapeHtml(ev.role.toUpperCase()) + " · " + ev.y + "</small>" + escapeHtml(ev.s[curSlide]);
+    }
+
+    function clearHoverState() {
+      activeRow = null;
+      listEl.classList.remove("hov");
+      rowBtns.forEach(function (r) { r.classList.remove("on"); });
+      pol.classList.remove("show");
+    }
+
+    function closeStory() {
+      modal.classList.remove("open");
+      curEvent = -1;
+      clearHoverState();
+      if (openerBtn && typeof openerBtn.focus === "function") openerBtn.focus();
+    }
+
+    function stepStory(delta) {
+      if (curEvent < 0) return;
+      var ev = events[curEvent];
+      var next = curSlide + delta;
+      if (next < 0) {
+        renderSlide(0, true);
+      } else if (next >= ev.s.length) {
+        if (curEvent + 1 < events.length) {
+          curEvent += 1;
+          renderSlide(0, true);
+        } else {
+          closeStory();
+        }
+      } else {
+        renderSlide(next, true);
+      }
+    }
+
+    function openStory(idx, triggerEl) {
+      openerBtn = triggerEl || null;
+      curEvent = idx;
+      clearHoverState();
+      renderSlide(0, false);
+      modal.classList.add("open");
+      closeBtn.focus();
+    }
+
+    listEl.addEventListener("mouseleave", clearHoverState);
+
+    rowBtns.forEach(function (btn, i) {
+      var ev = events[i];
+      var num = String(i + 1).padStart(2, "0");
+      btn.addEventListener("mouseenter", function () {
+        if (!finePointer.matches) return;
+        activeRow = i;
+        listEl.classList.add("hov");
+        rowBtns.forEach(function (r, idx) { r.classList.toggle("on", idx === i); });
+        polImg.src = ev.imgs[0];
+        polImg.alt = ev.t;
+        polMeta.textContent = num + " · " + ev.role;
+        polYr.textContent = String(ev.y);
+        pol.classList.add("show");
+        startPolaroid();
+      });
+      btn.addEventListener("mouseleave", function () {
+        if (!finePointer.matches) return;
+        btn.classList.remove("on");
+        if (activeRow === i) {
+          activeRow = null;
+          listEl.classList.remove("hov");
+          pol.classList.remove("show");
+        }
+      });
+      btn.addEventListener("click", function () {
+        openStory(i, btn);
+      });
+    });
+
+    function onMouseMove(e) {
+      tx = e.clientX;
+      ty = e.clientY;
+    }
+    function setPaused(paused) {
+      var curBar = barsEl.querySelector(".bts-story-bar.cur");
+      if (curBar) curBar.classList.toggle("paused", paused);
+    }
+    function onPointerUp() { setPaused(false); }
+    function onKeyDown(e) {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeStory();
+      else if (e.key === "ArrowRight") stepStory(1);
+      else if (e.key === "ArrowLeft") stepStory(-1);
+    }
+
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    shotEl.addEventListener("pointerdown", function () { setPaused(true); });
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("keydown", onKeyDown);
+
+    closeBtn.addEventListener("click", closeStory);
+    prevBtn.addEventListener("click", function () { stepStory(-1); });
+    nextBtn.addEventListener("click", function () { stepStory(1); });
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeStory(); });
+
+    activeBtsCleanup = function () {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }
 
   /* ---------- Router ---------- */
   function renderRoute() {
+    if (activeBtsCleanup) {
+      activeBtsCleanup();
+      activeBtsCleanup = null;
+    }
     var hash = window.location.hash || "#/";
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
