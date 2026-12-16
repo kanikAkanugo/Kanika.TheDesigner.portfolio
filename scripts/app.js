@@ -7,6 +7,7 @@
   var appRoot = document.getElementById("app-root");
   var pendingScrollId = null;
   var activeBtsCleanup = null;
+  var activeCraftCleanup = null;
 
   function escapeHtml(str) {
     return String(str || "")
@@ -2138,18 +2139,173 @@
     };
   }
 
+  function renderCraftPage() {
+    var now = new Date();
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var dateStr = now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+    function formatClock(d) {
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+
+    var badgeCircleSvg =
+      '<svg class="craft-orbit-badge" viewBox="0 0 180 180" aria-hidden="true">' +
+        '<defs><path id="craft-circle-path" d="M 90, 90 m -62, 0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" /></defs>' +
+        '<circle cx="90" cy="90" r="78" fill="#ffe3dc" opacity="0.72" />' +
+        '<circle cx="90" cy="90" r="44" fill="#ff7e67" opacity="0.92" />' +
+        '<text fill="#0a0a0a" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.6">' +
+          '<textPath href="#craft-circle-path" textLength="372" lengthAdjust="spacing">AI × TASTE · DESIGN CRAFT · UX/UI · </textPath>' +
+        '</text>' +
+        '<path d="M90 66 L94.5 82 L109 74 L98 86 L114 90 L98 94 L109 106 L94.5 98 L90 114 L85.5 98 L71 106 L82 94 L66 90 L82 86 L71 74 L85.5 82 Z" fill="#ffffff" />' +
+      '</svg>';
+
+    var notes = [
+      { label: "ALWAYS ITERATING", btn: "OKAY" },
+      { label: "TASTEFULLY OVERTHINKING", btn: "NEXT ↻" },
+      { label: "OPEN TO WORK · LET'S TALK", btn: "SAY HI ↗", link: "#/say-hi" }
+    ];
+    var noteIdx = 0;
+
+    appRoot.innerHTML =
+      '<section class="craft-bento-wrap" aria-label="Kanika Craft Bento">' +
+        '<a class="case-back-link craft-back-link" href="#/">← Back to Portfolio</a>' +
+        '<div class="craft-bento-board">' +
+          '<div class="craft-bento-top">' +
+            '<!-- Big Left Intro Hero Tile -->' +
+            '<div class="craft-tile craft-tile--hero">' +
+              '<div class="craft-hero-head">' +
+                '<a class="craft-hero-emblem" href="#/" aria-label="Kanika home">' +
+                  renderBurstStarSvg("craft-hero-star", "#FF583B") +
+                '</a>' +
+                '<div class="craft-hero-clock">' +
+                  '<span class="craft-clock-date" id="craft-clock-date">' + escapeHtml(dateStr) + '</span>' +
+                  '<strong class="craft-clock-time" id="craft-clock-time">' + escapeHtml(formatClock(now)) + '</strong>' +
+                '</div>' +
+              '</div>' +
+              '<div class="craft-hero-main">' +
+                '<h1 class="craft-hero-statement">' +
+                  'HELLO: I AM KANIKA <span class="craft-inline-star" aria-hidden="true">✸</span><br/>' +
+                  'UX/UI + BRAND &amp; AI<br/>' +
+                  'PRODUCT DESIGNER.' +
+                '</h1>' +
+              '</div>' +
+              '<div class="craft-hero-foot">' +
+                '<div class="craft-links-grid">' +
+                  '<a href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">BEHANCE</a>' +
+                  '<a href="mailto:' + escapeHtml(DATA.owner.email) + '">EMAIL</a>' +
+                  '<a href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LINKEDIN</a>' +
+                  '<a href="' + escapeHtml(DATA.owner.resumeUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">RESUME</a>' +
+                '</div>' +
+                '<span class="craft-loc-badge"><span class="live-loc-dot" aria-hidden="true"></span>Chandigarh, IN</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Center Column: Showcase, Wordmark, Circular Craft Emblem -->' +
+            '<div class="craft-mid-col">' +
+              '<a class="craft-tile craft-tile--vibe" href="https://kanika-kango-folio.lovable.app/" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="Vibe Coding on Lovable">' +
+                '<img class="craft-vibe-img" src="assets/side-vibe.png" alt="Vibe Coding craft showcase" decoding="async" />' +
+                '<span class="craft-tile-tag">VIBE CODING ↗</span>' +
+              '</a>' +
+              '<a class="craft-tile craft-tile--type" href="https://www.behance.net/gallery/253219535/StyleHub-HTML-CSS-JavaScript" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="StyleHub Front-end Development">' +
+                '<div class="craft-type-lockup">' +
+                  '<span>STYLEHUB</span>' +
+                  '<span>FRONT-END</span>' +
+                '</div>' +
+                '<span class="craft-tile-sub">HTML · CSS · JS ↗</span>' +
+              '</a>' +
+              '<a class="craft-tile craft-tile--orbit" href="#/bts" data-cursor="case-study" aria-label="Explore BTS & AI Craft">' +
+                badgeCircleSvg +
+                '<span class="craft-tile-tag">BTS &amp; FIELD WORK ↗</span>' +
+              '</a>' +
+            '</div>' +
+
+            '<!-- Right Column: Online Pill + Plus, Badge Card, Pixel Interactive Card -->' +
+            '<div class="craft-right-col">' +
+              '<div class="craft-status-row">' +
+                '<div class="craft-online-pill"><span class="craft-online-dot" aria-hidden="true"></span>ONLINE</div>' +
+                '<a class="craft-plus-btn" href="#/say-hi" aria-label="Say Hi or start a project" title="Say Hi">+</a>' +
+              '</div>' +
+              '<a class="craft-tile craft-tile--sticker" href="https://kanika-kango-folio.lovable.app/" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="I design stuff craft folio">' +
+                '<img class="craft-sticker-img" src="assets/side-badge-design.png" alt="I design stuff sticker" decoding="async" />' +
+                '<img class="craft-sticker-img craft-sticker-img--vibe" src="assets/side-badge-vibe.png" alt="Vibe coder sticker" decoding="async" />' +
+              '</a>' +
+              '<div class="craft-tile craft-tile--pixel">' +
+                '<img class="craft-pixel-avatar" src="assets/side-avatar.png" alt="Kanika pixel avatar" decoding="async" />' +
+                '<div class="craft-pixel-msg" id="craft-pixel-msg">' + notes[0].label + '</div>' +
+                '<button type="button" class="craft-pixel-btn" id="craft-pixel-btn">' + notes[0].btn + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<!-- Bottom Showcase Strip (3 Horizontal Showcase Tiles) -->' +
+          '<div class="craft-bento-bottom">' +
+            '<a class="craft-tile craft-tile--bottom craft-tile--flipkart" href="https://www.behance.net/gallery/252749255/Flipkart-UXUI-Case-study" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="Flipkart Try Before You Buy case study">' +
+              '<img src="assets/side-flipkart.png" alt="Flipkart Try Before You Buy" decoding="async" />' +
+              '<span class="craft-tile-tag">FLIPKART · CASE STUDY ↗</span>' +
+            '</a>' +
+            '<a class="craft-tile craft-tile--bottom craft-tile--sushi" href="https://www.behance.net/gallery/257372059/Sushi-website-Modern-UI-Design" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="MORESUSHI Modern UI design">' +
+              '<img src="assets/side-sushi.png" alt="MORESUSHI Brand and UI Design" decoding="async" />' +
+              '<span class="craft-tile-tag">MORESUSHI · BRAND &amp; UI ↗</span>' +
+            '</a>' +
+            '<a class="craft-tile craft-tile--bottom craft-tile--mark" href="#/work/pharmaceutical" data-cursor="case-study" aria-label="SealQ Verification UX Project">' +
+              '<span class="craft-mark-emblem" aria-hidden="true">' + renderBurstStarSvg("craft-mark-star", "#FF583B") + '</span>' +
+              '<div class="craft-mark-copy">' +
+                '<strong>SEALQ</strong>' +
+                '<span>VERIFICATION<br/>PRODUCT<br/>SYSTEMS</span>' +
+              '</div>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+
+    var clockEl = document.getElementById("craft-clock-time");
+    var dateEl = document.getElementById("craft-clock-date");
+    var clockTimer = window.setInterval(function () {
+      var d = new Date();
+      if (clockEl) clockEl.textContent = formatClock(d);
+      if (dateEl) dateEl.textContent = d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+    }, 15000);
+
+    var pixelBtn = document.getElementById("craft-pixel-btn");
+    var pixelMsg = document.getElementById("craft-pixel-msg");
+    if (pixelBtn && pixelMsg) {
+      pixelBtn.addEventListener("click", function () {
+        var current = notes[noteIdx];
+        if (current && current.link) {
+          window.location.hash = current.link;
+          return;
+        }
+        noteIdx = (noteIdx + 1) % notes.length;
+        var nextNote = notes[noteIdx];
+        pixelMsg.textContent = nextNote.label;
+        pixelBtn.textContent = nextNote.btn;
+      });
+    }
+
+    activeCraftCleanup = function () {
+      window.clearInterval(clockTimer);
+    };
+  }
+
   /* ---------- Router ---------- */
   function renderRoute() {
     if (activeBtsCleanup) {
       activeBtsCleanup();
       activeBtsCleanup = null;
     }
+    if (activeCraftCleanup) {
+      activeCraftCleanup();
+      activeCraftCleanup = null;
+    }
     var hash = window.location.hash || "#/";
     var isBtsRoute = hash.indexOf("#/bts") === 0;
+    var isCraftRoute = hash.indexOf("#/craft") === 0;
     document.documentElement.classList.toggle("is-bts-page", isBtsRoute);
     document.body.classList.toggle("is-bts-page", isBtsRoute);
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
+      window.scrollTo(0, 0);
+    } else if (isCraftRoute) {
+      renderCraftPage();
       window.scrollTo(0, 0);
     } else if (isBtsRoute) {
       renderBtsPage();
@@ -2321,12 +2477,15 @@
     var hash = window.location.hash || "#/";
     var isSayHi = hash.indexOf("#/say-hi") === 0;
     var isBts = hash.indexOf("#/bts") === 0;
+    var isCraft = hash.indexOf("#/craft") === 0;
     if (floatingHi) floatingHi.classList.toggle("is-hidden", isSayHi);
     if (!navLinks.length) return;
 
     var activeKey = "sec-about";
     if (isSayHi) {
       activeKey = "";
+    } else if (isCraft) {
+      activeKey = "#/craft";
     } else if (isBts) {
       activeKey = "#/bts";
     } else if (hash.indexOf("#/work/") === 0) {
