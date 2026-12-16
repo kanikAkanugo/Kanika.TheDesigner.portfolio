@@ -2160,6 +2160,119 @@
     };
   }
 
+  var CRAFT_TOOLKIT = [
+    {
+      name: "Figma",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z" fill="#F24E1E"/><path d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z" fill="#FF7262"/><path d="M12 9h3.5a3 3 0 1 1 0 6H12V9Z" fill="#1ABCFE"/><path d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z" fill="#A259FF"/><path d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z" fill="#0ACF83"/></svg>',
+      caption: "I design and prototype every interface here."
+    },
+    {
+      name: "Photoshop",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#31A8FF">Ps</text></svg>',
+      caption: "I edit images and polish visuals."
+    },
+    {
+      name: "Illustrator",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#330000"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#FF9A00">Ai</text></svg>',
+      caption: "I make vector graphics, icons and brand marks."
+    },
+    {
+      name: "Canva",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><path d="M15.4 14.3a4.1 4.1 0 0 1-3.2 1.5c-2.3 0-3.9-1.7-3.9-3.9 0-2.3 1.7-4 3.9-4 1.3 0 2.3.5 3 1.3l-1.3 1.2a2.1 2.1 0 0 0-1.7-.8c-1.2 0-2 .9-2 2.3s.8 2.2 2 2.2c.8 0 1.4-.3 1.9-.9l1.3 1.1Z" fill="#ffffff"/></svg>',
+      caption: "Where I started. I still use it for quick visuals."
+    },
+    {
+      name: "HTML",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#E34F26"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#EF652A"/><path d="M7.8 8h8.4l-.3 2.3H10.1l.2 2.2h5.3l-.5 4.5L12 18l-3.1-1-.2-2.3h2.1l.1 1 1.1.3 1.2-.3.2-1.7H8.4L7.8 8Z" fill="#ffffff"/></svg>',
+      caption: "I write the structure of my pages."
+    },
+    {
+      name: "CSS",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#1572B6"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#33A9DC"/><path d="M7.9 8h8.2l-.2 2.2H12l-.1 1.8h3.8l-.4 4.8-3.3 1-3.3-1-.2-2.2h2.1l.1 1 1.3.4 1.3-.4.2-1.7H8.6L7.9 8Z" fill="#ffffff"/></svg>',
+      caption: "I style layouts and make them responsive."
+    },
+    {
+      name: "JavaScript",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#F7DF1E"/><text x="12.5" y="16.5" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="800" fill="#111111">JS</text></svg>',
+      caption: "I add interactions and make designs behave."
+    },
+    {
+      name: "GitHub",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.47.09.65-.2.65-.45v-1.6c-2.64.57-3.2-1.12-3.2-1.12-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.46.98 1.46.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.88.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.51 1.31.19 2.28.09 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.45-4.34 4.68.34.29.65.87.65 1.76v2.61c0 .25.18.55.66.45A9.5 9.5 0 0 0 12 2.5Z"/></svg>',
+      caption: "I version my code and host my projects."
+    },
+    {
+      name: "Vercel",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3L12 4Z" fill="currentColor"/></svg>',
+      caption: "I deploy my websites with it."
+    },
+    {
+      name: "Lovable",
+      category: "BUILD WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg-lov" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF583B"/><stop offset="55%" stop-color="#FF4D8D"/><stop offset="100%" stop-color="#4F6DFF"/></linearGradient></defs><path d="M12 20.3s-7.2-4.5-8.9-9.2C1.9 7.8 4 4.5 7.4 4.5c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 3.4 0 5.5 3.3 4.3 6.6-1.7 4.7-8.9 9.2-8.9 9.2Z" fill="url(#cg-lov)"/></svg>',
+      caption: "I turn ideas into working prototypes fast."
+    },
+    {
+      name: "Replit",
+      category: "BUILD WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h6.5v5H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5Zm6.5 5H18A1.5 1.5 0 0 1 19.5 11v2A1.5 1.5 0 0 1 18 14.5h-6.5v-5ZM5 14.5h6.5v5H5A1.5 1.5 0 0 1 3.5 18v-2A1.5 1.5 0 0 1 5 14.5Z" fill="#F26207"/></svg>',
+      caption: "I build and test ideas in the browser."
+    },
+    {
+      name: "Antigravity",
+      category: "BUILD WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.3 9l6.2-2.7-4 5.5 6 2.2-6 2.2 4 5.5-6.2-2.7L12 21.5l-2.3-6.5-6.2 2.7 4-5.5-6-2.2 6-2.2-4-5.5L9.7 9 12 2.5Z" fill="#FF583B"/></svg>',
+      caption: "I build and edit my portfolio with it."
+    },
+    {
+      name: "Claude",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M4.2 7l15.6 10M19.8 7 4.2 17M6.5 4l11 16M17.5 4l-11 16" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg>',
+      caption: "I think through ideas and write code with it."
+    },
+    {
+      name: "ChatGPT",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4.2"/><circle cx="15" cy="10.2" r="4.2"/><circle cx="15" cy="13.8" r="4.2"/><circle cx="12" cy="15.5" r="4.2"/><circle cx="9" cy="13.8" r="4.2"/><circle cx="9" cy="10.2" r="4.2"/></g></svg>',
+      caption: "I use it to visualise my concepts."
+    },
+    {
+      name: "Gemini",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4E82EE"/><stop offset="100%" stop-color="#FF583B"/></linearGradient></defs><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="url(#cg-gem)"/></svg>',
+      caption: "I use it to visualise and explore concepts."
+    },
+    {
+      name: "Perplexity",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.5 6.5 12 12l6.5-5.5M5.5 6.5v6.5l6.5 5M18.5 6.5v6.5l-6.5 5M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      caption: "I use it to understand the market."
+    }
+  ];
+
+  function renderToolChipHtml(tool, interactive, globalIdx) {
+    var inner =
+      '<span class="craft-tool-icon" aria-hidden="true">' + tool.icon + '</span>' +
+      '<span class="craft-tool-name">' + escapeHtml(tool.name) + '</span>';
+    if (!interactive) {
+      return '<span class="craft-tool-chip craft-tool-chip--compact">' + inner + '</span>';
+    }
+    return (
+      '<button type="button" class="craft-tool-chip" data-tool-idx="' + globalIdx + '" data-tool-cat="' + escapeHtml(tool.category) + '" aria-pressed="false">' +
+        inner +
+      '</button>'
+    );
+  }
+
   function renderCraftPage() {
     var now = new Date();
     var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -2168,16 +2281,33 @@
       return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
 
-    var badgeCircleSvg =
-      '<svg class="craft-orbit-badge" viewBox="0 0 180 180" aria-hidden="true">' +
-        '<defs><path id="craft-circle-path" d="M 90, 90 m -62, 0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" /></defs>' +
-        '<circle cx="90" cy="90" r="78" fill="#ffe3dc" opacity="0.72" />' +
-        '<circle cx="90" cy="90" r="44" fill="#ff7e67" opacity="0.92" />' +
-        '<text fill="#0a0a0a" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1.6">' +
-          '<textPath href="#craft-circle-path" textLength="372" lengthAdjust="spacing">AI × TASTE · DESIGN CRAFT · UX/UI · </textPath>' +
-        '</text>' +
-        '<path d="M90 66 L94.5 82 L109 74 L98 86 L114 90 L98 94 L109 106 L94.5 98 L90 114 L85.5 98 L71 106 L82 94 L66 90 L82 86 L71 74 L85.5 82 Z" fill="#ffffff" />' +
-      '</svg>';
+    var dailyTools = ["Figma", "Photoshop", "Illustrator", "Canva"]
+      .map(function (n) {
+        return CRAFT_TOOLKIT.find(function (t) { return t.name === n; });
+      })
+      .filter(Boolean);
+
+    var dailyChipsHtml = dailyTools
+      .map(function (t) { return renderToolChipHtml(t, false, -1); })
+      .join("");
+
+    var categories = ["DESIGN", "CODE", "BUILD WITH AI", "THINK WITH AI"];
+    var toolkitColsHtml = categories
+      .map(function (cat, colIdx) {
+        var chipsHtml = CRAFT_TOOLKIT
+          .map(function (t, idx) {
+            return t.category === cat ? renderToolChipHtml(t, true, idx) : "";
+          })
+          .join("");
+        return (
+          '<div class="craft-toolkit-col" data-cat-col="' + colIdx + '" data-cat-name="' + escapeHtml(cat) + '">' +
+            '<span class="craft-toolkit-cat-label" tabindex="0">' + escapeHtml(cat) + '</span>' +
+            '<div class="craft-toolkit-chips">' + chipsHtml + '</div>' +
+            '<p class="craft-toolkit-caption" id="craft-cat-cap-' + colIdx + '" aria-live="polite"></p>' +
+          '</div>'
+        );
+      })
+      .join("");
 
     var notes = [
       { label: "ALWAYS ITERATING", btn: "OKAY" },
@@ -2220,7 +2350,7 @@
               '</div>' +
             '</div>' +
 
-            '<!-- Center Column: Showcase, Wordmark, Circular Craft Emblem -->' +
+            '<!-- Center Column: Showcase, Wordmark, Daily Four Teaser -->' +
             '<div class="craft-mid-col">' +
               '<a class="craft-tile craft-tile--vibe" href="https://kanika-kango-folio.lovable.app/" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="Vibe Coding on Lovable">' +
                 '<img class="craft-vibe-img" src="assets/side-vibe.png" alt="Vibe Coding craft showcase" decoding="async" />' +
@@ -2233,10 +2363,10 @@
                 '</div>' +
                 '<span class="craft-tile-sub">HTML · CSS · JS ↗</span>' +
               '</a>' +
-              '<a class="craft-tile craft-tile--orbit" href="#/bts" data-cursor="case-study" aria-label="Explore BTS & AI Craft">' +
-                badgeCircleSvg +
-                '<span class="craft-tile-tag">BTS &amp; FIELD WORK ↗</span>' +
-              '</a>' +
+              '<button type="button" class="craft-tile craft-tile--daily" id="craft-daily-teaser" aria-label="Daily four tools — scroll to The toolkit">' +
+                '<span class="craft-daily-label">Daily four</span>' +
+                '<div class="craft-daily-grid">' + dailyChipsHtml + '</div>' +
+              '</button>' +
             '</div>' +
 
             '<!-- Right Column: Online Pill + Plus, Badge Card, Pixel Interactive Card -->' +
@@ -2275,6 +2405,15 @@
               '</div>' +
             '</a>' +
           '</div>' +
+
+          '<!-- Full-Width Toolkit Tile Below Last Row -->' +
+          '<section class="craft-tile craft-tile--toolkit" id="craft-toolkit-tile" aria-labelledby="craft-toolkit-heading">' +
+            '<header class="craft-toolkit-head">' +
+              '<h2 class="craft-toolkit-title" id="craft-toolkit-heading">The <span style="color:var(--color-primary);">toolkit</span> <span class="bts-events-star" aria-hidden="true">✸</span></h2>' +
+              '<p class="craft-toolkit-sub">Hover a tool to see how I use it</p>' +
+            '</header>' +
+            '<div class="craft-toolkit-grid" id="craft-toolkit-grid">' + toolkitColsHtml + '</div>' +
+          '</section>' +
         '</div>' +
       '</section>';
 
@@ -2299,6 +2438,80 @@
         var nextNote = notes[noteIdx];
         pixelMsg.textContent = nextNote.label;
         pixelBtn.textContent = nextNote.btn;
+      });
+    }
+
+    var teaserBtn = document.getElementById("craft-daily-teaser");
+    var toolkitTile = document.getElementById("craft-toolkit-tile");
+    if (teaserBtn && toolkitTile) {
+      teaserBtn.addEventListener("click", function () {
+        toolkitTile.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    var toolkitGrid = document.getElementById("craft-toolkit-grid");
+    if (toolkitGrid) {
+      var cols = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-toolkit-col"));
+      var catLabels = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-toolkit-cat-label"));
+      var toolBtns = Array.prototype.slice.call(toolkitGrid.querySelectorAll(".craft-tool-chip[data-tool-idx]"));
+      var pinnedByCol = {};
+
+      function updateColDisplay(colEl, activeIdx) {
+        var colIdx = colEl.getAttribute("data-cat-col");
+        var capEl = document.getElementById("craft-cat-cap-" + colIdx);
+        var chips = Array.prototype.slice.call(colEl.querySelectorAll(".craft-tool-chip[data-tool-idx]"));
+        chips.forEach(function (chip) {
+          var isOn = Number(chip.getAttribute("data-tool-idx")) === activeIdx;
+          chip.classList.toggle("is-active", isOn);
+          chip.setAttribute("aria-pressed", pinnedByCol[colIdx] === Number(chip.getAttribute("data-tool-idx")) ? "true" : "false");
+        });
+        if (!capEl) return;
+        if (activeIdx >= 0 && CRAFT_TOOLKIT[activeIdx]) {
+          capEl.textContent = CRAFT_TOOLKIT[activeIdx].caption;
+          capEl.classList.add("is-visible");
+        } else {
+          capEl.textContent = "";
+          capEl.classList.remove("is-visible");
+        }
+      }
+
+      catLabels.forEach(function (lbl) {
+        var parentCol = lbl.closest(".craft-toolkit-col");
+        function activateDim() {
+          toolkitGrid.classList.add("is-dimming");
+          cols.forEach(function (c) { c.classList.toggle("is-cat-active", c === parentCol); });
+        }
+        function clearDim() {
+          toolkitGrid.classList.remove("is-dimming");
+          cols.forEach(function (c) { c.classList.remove("is-cat-active"); });
+        }
+        lbl.addEventListener("mouseenter", activateDim);
+        lbl.addEventListener("mouseleave", clearDim);
+        lbl.addEventListener("focus", activateDim);
+        lbl.addEventListener("blur", clearDim);
+      });
+
+      toolBtns.forEach(function (btn) {
+        var parentCol = btn.closest(".craft-toolkit-col");
+        var colIdx = parentCol.getAttribute("data-cat-col");
+        var idx = Number(btn.getAttribute("data-tool-idx"));
+
+        function showTemp() {
+          updateColDisplay(parentCol, idx);
+        }
+        function restoreCol() {
+          var pinnedIdx = typeof pinnedByCol[colIdx] === "number" ? pinnedByCol[colIdx] : -1;
+          updateColDisplay(parentCol, pinnedIdx);
+        }
+
+        btn.addEventListener("mouseenter", showTemp);
+        btn.addEventListener("focus", showTemp);
+        btn.addEventListener("mouseleave", restoreCol);
+        btn.addEventListener("blur", restoreCol);
+        btn.addEventListener("click", function () {
+          pinnedByCol[colIdx] = pinnedByCol[colIdx] === idx ? -1 : idx;
+          updateColDisplay(parentCol, pinnedByCol[colIdx]);
+        });
       });
     }
 
