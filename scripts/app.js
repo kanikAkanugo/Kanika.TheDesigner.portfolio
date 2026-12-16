@@ -2113,11 +2113,14 @@
     } else if (isBts) {
       activeKey = "#/bts";
     } else if (hash.indexOf("#/work/") === 0) {
-      activeKey = "sec-side-hustle";
+      activeKey = "sec-projects";
     } else {
+      var projectsEl = document.getElementById("sec-projects");
       var craftEl = document.getElementById("sec-side-hustle");
       var probeY = 180;
-      if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
+      if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
+        activeKey = "sec-projects";
+      } else if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
         activeKey = "sec-side-hustle";
       } else {
         activeKey = "sec-about";
