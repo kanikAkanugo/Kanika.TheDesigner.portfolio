@@ -2145,10 +2145,13 @@
       activeBtsCleanup = null;
     }
     var hash = window.location.hash || "#/";
+    var isBtsRoute = hash.indexOf("#/bts") === 0;
+    document.documentElement.classList.toggle("is-bts-page", isBtsRoute);
+    document.body.classList.toggle("is-bts-page", isBtsRoute);
     if (hash.indexOf("#/work/") === 0) {
       renderCaseStudy(hash.replace("#/work/", ""));
       window.scrollTo(0, 0);
-    } else if (hash.indexOf("#/bts") === 0) {
+    } else if (isBtsRoute) {
       renderBtsPage();
       window.scrollTo(0, 0);
     } else if (hash.indexOf("#/say-hi") === 0) {
