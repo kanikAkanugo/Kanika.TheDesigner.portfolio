@@ -1041,13 +1041,13 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 }
 
 .polaroid-note--right {
-  right: -10px;
-  top: 14px;
+  right: -24px;
+  top: 10px;
   left: auto;
   padding: 8px 14px;
   white-space: nowrap;
   background: #f6d5d1;
-  transform: rotate(12deg);
+  transform: rotate(13deg);
 }
 
 .polaroid-deck:hover .polaroid-note--left {
@@ -1055,17 +1055,19 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 }
 
 .polaroid-deck:hover .polaroid-note--right {
-  transform: rotate(14deg) translate(2px, -1px);
+  transform: rotate(15deg) translate(2px, -1px);
 }
 
 .polaroid-pin {
   position: absolute;
   top: -9px;
+  left: 50%;
   width: 14px;
   height: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transform: translateX(-50%);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
   transition: transform 0.35s var(--ease-spring);
 }
@@ -1076,21 +1078,8 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   height: 100%;
 }
 
-.polaroid-note--left .polaroid-pin {
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.polaroid-note--right .polaroid-pin {
-  right: 16px;
-}
-
-.polaroid-deck:hover .polaroid-note--left .polaroid-pin {
+.polaroid-deck:hover .polaroid-pin {
   transform: translateX(-50%) rotate(22deg) scale(1.12);
-}
-
-.polaroid-deck:hover .polaroid-note--right .polaroid-pin {
-  transform: rotate(22deg) scale(1.12);
 }
 
 .portrait-caption-pill {
@@ -1517,8 +1506,8 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   }
 
   .polaroid-note--right {
-    right: -8px;
-    top: 12px;
+    right: -18px;
+    top: 8px;
     left: auto;
     font-size: 10px;
     padding: 6px 11px;
@@ -1528,14 +1517,6 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
     top: -7px;
     width: 12px;
     height: 12px;
-  }
-
-  .polaroid-note--left .polaroid-pin {
-    left: 50%;
-  }
-
-  .polaroid-note--right .polaroid-pin {
-    right: 13px;
   }
 
   .portrait-star-accent {
