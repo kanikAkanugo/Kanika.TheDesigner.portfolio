@@ -5450,12 +5450,14 @@ html[data-theme="dark"] .sayhi-secondary-btn {
   color: var(--color-ink-muted);
 }
 
-/* Native BTS Events & Field Work (#/bts) — One Full Screen, Non-Scrollable */
-html.is-bts-page,
-body.is-bts-page {
-  height: 100dvh;
-  min-height: 100dvh;
-  overflow: hidden;
+/* Native BTS Story Timeline (#/bts) — One Full Screen Desktop, Scroll-Safe Mobile */
+@media (min-width: 761px) {
+  html.is-bts-page,
+  body.is-bts-page {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
 }
 
 .bts-events-wrap {
@@ -5527,6 +5529,34 @@ body.is-bts-page {
   align-items: center;
 }
 
+.bts-events-list li.bts-ev-item--pinned {
+  flex: 1.38;
+}
+
+.bts-events-list li.bts-story-divider {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(6px, 1vh, 12px) 0;
+}
+
+.bts-story-divider-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.bts-story-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-strong);
+  opacity: 0.7;
+}
+
 .bts-ev-row {
   appearance: none;
   background: transparent;
@@ -5537,13 +5567,25 @@ body.is-bts-page {
   text-align: left;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: 96px minmax(0, 1.85fr) minmax(0, 0.95fr) 108px;
   gap: 20px;
   align-items: baseline;
   width: 100%;
   padding: clamp(4px, 0.9vh, 12px) 0;
   cursor: pointer;
-  transition: opacity 0.24s var(--ease-apple);
+  transition: opacity 0.24s var(--ease-apple), border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.bts-ev-row--pinned {
+  padding: clamp(12px, 1.7vh, 20px) 16px;
+  border-radius: 14px;
+  background: rgba(255, 88, 59, 0.05);
+  border: 1px solid rgba(255, 88, 59, 0.22);
+}
+
+html[data-theme="dark"] .bts-ev-row--pinned {
+  background: rgba(255, 88, 59, 0.09);
+  border-color: rgba(255, 88, 59, 0.3);
 }
 
 .bts-ev-row:focus-visible {
@@ -5552,18 +5594,28 @@ body.is-bts-page {
 }
 
 .bts-ev-idx {
-  grid-column: 1 / 2;
+  grid-column: 1;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-ink-muted);
+  white-space: nowrap;
   transition: color 0.22s ease;
 }
 
+.bts-ev-row--pinned .bts-ev-idx {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
 .bts-ev-ttl {
-  grid-column: 2 / 8;
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-sans);
-  font-size: clamp(1.3rem, min(2.7vw, 4.1vh), 2.35rem);
+  font-size: clamp(1.24rem, min(2.45vw, 3.8vh), 2.15rem);
   letter-spacing: -0.03em;
   font-weight: 600;
   line-height: 1.08;
@@ -5571,19 +5623,69 @@ body.is-bts-page {
   transition: transform 0.48s var(--ease-apple), color 0.22s ease;
 }
 
+.bts-ev-row--pinned .bts-ev-ttl {
+  font-size: clamp(1.48rem, min(3vw, 4.6vh), 2.65rem);
+  color: var(--color-primary);
+}
+
+.bts-now-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 88, 59, 0.13);
+  border: 1px solid rgba(255, 88, 59, 0.28);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.bts-now-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 0 rgba(255, 88, 59, 0.65);
+  animation: btsNowPulse 1.8s ease-out infinite;
+}
+
+@keyframes btsNowPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 88, 59, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 88, 59, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 88, 59, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bts-now-dot {
+    animation: none;
+  }
+}
+
 .bts-ev-role {
-  grid-column: 8 / 12;
+  grid-column: 3;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-ink-muted);
 }
 
 .bts-ev-yr {
-  grid-column: 12 / 13;
+  grid-column: 4;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-ink-secondary);
   text-align: right;
+  white-space: nowrap;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -5777,9 +5879,9 @@ body.is-bts-page {
   position: relative;
   border-radius: 18px;
   overflow: hidden;
-  width: min(100%, 310px);
+  width: min(100%, 300px);
   aspect-ratio: 4 / 5;
-  max-height: min(46vh, 390px);
+  max-height: min(38vh, 330px);
   margin: 0 auto;
   background: #15171c;
 }
@@ -5834,18 +5936,19 @@ body.is-bts-page {
 
 @media (max-width: 760px) {
   .bts-events-wrap {
-    height: calc(100dvh - 54px);
-    padding: 8px 18px 66px;
+    height: auto;
+    min-height: calc(100dvh - 54px);
+    padding: 24px 18px 80px;
   }
 
   .bts-events-wrap .case-back-link {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-size: 12.5px;
   }
 
   .bts-events-head {
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
 
   .bts-events-title,
@@ -5854,7 +5957,7 @@ body.is-bts-page {
   }
 
   .bts-events-title {
-    font-size: clamp(1.65rem, 4.2vh, 2.25rem);
+    font-size: clamp(1.7rem, 4.4vh, 2.25rem);
   }
 
   .bts-events-sub {
@@ -5862,23 +5965,38 @@ body.is-bts-page {
     line-height: 1.45;
   }
 
+  .bts-events-list li,
+  .bts-events-list li.bts-ev-item--pinned {
+    flex: 0 0 auto;
+  }
+
+  .bts-events-list li.bts-story-divider {
+    padding: 12px 0;
+  }
+
   .bts-ev-row {
-    grid-template-columns: 34px 1fr auto;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
     gap: 10px;
-    row-gap: 2px;
-    padding: 5px 0;
+    row-gap: 4px;
+    padding: 10px 0;
   }
 
-  .bts-ev-ttl {
-    font-size: clamp(1.12rem, 2.7vh, 1.42rem);
-  }
-
-  .bts-ev-idx {
-    grid-column: 1;
+  .bts-ev-row--pinned {
+    padding: 12px;
   }
 
   .bts-ev-ttl {
     grid-column: 2 / 4;
+    font-size: clamp(1.12rem, 2.7vh, 1.42rem);
+    gap: 8px;
+  }
+
+  .bts-ev-row--pinned .bts-ev-ttl {
+    font-size: clamp(1.24rem, 3vh, 1.56rem);
+  }
+
+  .bts-ev-idx {
+    grid-column: 1;
   }
 
   .bts-ev-role {

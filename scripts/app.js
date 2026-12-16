@@ -1787,118 +1787,134 @@
     }
   }
 
-  function renderBtsArtSvg(seed, pal) {
-    var s = seed * 97 + 13;
-    function nextRand() {
-      s = (s * 1664525 + 1013904223) % 4294967296;
-      return s / 4294967296;
-    }
-    var shapes = "";
-    for (var i = 0; i < 6; i++) {
-      var x = nextRand() * 800;
-      var y = nextRand() * 1000;
-      var w = 80 + nextRand() * 340;
-      var c = pal[1 + Math.floor(nextRand() * (pal.length - 1))];
-      shapes += (i % 2)
-        ? '<circle cx="' + x + '" cy="' + y + '" r="' + (w / 2) + '" fill="' + c + '" opacity="' + (0.55 + nextRand() * 0.4) + '"/>'
-        : '<rect x="' + (x - w / 2) + '" y="' + (y - w) + '" width="' + w + '" height="' + (w * 1.6) + '" rx="' + (nextRand() < 0.5 ? 0 : w / 2) + '" fill="' + c + '" opacity="' + (0.5 + nextRand() * 0.45) + '"/>';
-    }
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="' + pal[0] + '"/>' + shapes + '<rect y="820" width="800" height="180" fill="' + pal[0] + '" opacity=".45"/></svg>';
+  function renderBtsArtSvg(ev) {
+    var pal = ev.pal || ["#15171c", "#ff583b", "#ffe3dc", "#ff7e67"];
+    var labelText = (ev.label || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    var yearText = String(ev.y || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    var titleText = (ev.t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">' +
+        '<rect width="800" height="1000" fill="' + pal[0] + '"/>' +
+        '<circle cx="640" cy="180" r="210" fill="' + pal[1] + '" opacity="0.16"/>' +
+        '<circle cx="170" cy="810" r="180" fill="' + pal[3] + '" opacity="0.14"/>' +
+        '<rect x="64" y="64" width="672" height="872" rx="28" fill="none" stroke="' + pal[2] + '" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="10 10"/>' +
+        '<g transform="translate(400 420)" fill="none" stroke="' + pal[1] + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="-76" y="-56" width="152" height="112" rx="18"/>' +
+          '<circle cx="-30" cy="-16" r="14"/>' +
+          '<path d="M-56 34 L-12 -8 L24 24 L48 0 L62 34"/>' +
+        '</g>' +
+        '<text x="400" y="538" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" letter-spacing="3" fill="' + pal[1] + '">' + labelText.toUpperCase() + ' · ' + yearText + '</text>' +
+        '<text x="400" y="582" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="' + pal[2] + '">' + titleText + '</text>' +
+        '<text x="400" y="626" text-anchor="middle" font-family="monospace" font-size="18" fill="' + pal[2] + '" opacity="0.65">PHOTO PLACEHOLDER · SWAP PATH IN app.js</text>' +
+      '</svg>';
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
   function renderBtsPage() {
+    // Story chapters (newest/future at top, earliest at bottom).
+    // To add your own photograph for any chapter, replace image: "" with a file path (e.g. "assets/bts/now-next.jpg").
     var events = [
       {
-        t: "Design Jury Panel",
-        role: "Juror",
-        y: 2026,
-        tilt: -3.2,
-        pal: ["#15171c", "#ff7e67", "#ffe3dc", "#ff583b"],
-        s: [
-          "Nine finalists, four minutes each. We scored on clarity of problem before polish.",
-          "The pin-up wall at the end: every juror wrote one question on a sticky note.",
-          "Feedback round with the winning team on the stairs, long after the room emptied."
-        ]
-      },
-      {
-        t: "Campus Workshop",
-        role: "Facilitator",
-        y: 2025,
-        tilt: 2.6,
-        pal: ["#fff1ed", "#ff583b", "#0a0a0a", "#ff7e67"],
-        s: [
-          "Sixty first-years, one brief: redesign the library entrance in an afternoon.",
-          "Paper prototypes beat screens. Every group tested theirs on a stranger.",
-          "The final critique ran over by an hour and nobody left."
-        ]
-      },
-      {
-        t: "UGC Shoot",
-        role: "Art director",
-        y: 2025,
+        label: "Now → Next",
+        pinned: true,
+        tag: "Now",
+        t: "Design Engineer, AI-driven",
+        role: "Designer who codes",
+        y: "2026 → 2027",
         tilt: -2.4,
-        pal: ["#2A3B2E", "#F0A04B", "#fdfdfd", "#D8503F"],
+        pal: ["#15171c", "#ff583b", "#f4f4f6", "#ff7e67"],
+        image: "",
         s: [
-          "Creator-led shoot for a skincare launch. Handheld, natural light, no tripods.",
-          "Set dressing came from the creators\u2019 own shelves to keep the frames honest.",
-          "Selects day: we kept the blurry frames that felt most like a real post."
+          "I design, I code, and I'm building AI into how I work. I started as a designer, became a UX/UI designer, then an AI-aware designer, and in 2026 I began coding and grew into a design engineer. In 2027 I'm focusing on integrating AI into my workflows and my design practice. This is where my story is heading."
         ]
       },
       {
-        t: "Hackathon",
-        role: "Product designer",
-        y: 2024,
-        tilt: 3.1,
-        pal: ["#0c0d10", "#ff7e67", "#ff583b", "#fdfdfd"],
+        label: "04",
+        t: "Field Research",
+        role: "UX researcher",
+        y: "2026",
+        tilt: 2.4,
+        pal: ["#1b1e26", "#ff7e67", "#fdfdfd", "#ff583b"],
+        image: "",
         s: [
-          "Thirty-six hours, a team of four, one flow to design for a rural clinic app.",
-          "Design and code ran in parallel from hour six. Shared tokens saved us.",
-          "Demo at 9 a.m.: three screens, one working path, second place."
+          "I worked on many projects, ran primary and field research, and spoke with real users. I also completed multiple design and AI certifications to keep evolving as a designer."
         ]
       },
       {
-        t: "Community Talk",
-        role: "Speaker",
-        y: 2024,
+        label: "03",
+        t: "Learning the Craft",
+        role: "Designer",
+        y: "2025",
+        tilt: -2.2,
+        pal: ["#2A3B2E", "#F0A04B", "#fdfdfd", "#ff7e67"],
+        image: "",
+        s: [
+          "I learned Figma and Adobe tools, started working with a proper design process, and built my first projects."
+        ]
+      },
+      {
+        label: "02",
+        t: "Discovering UX/UI",
+        role: "Curious beginner",
+        y: "2024",
+        tilt: 2.8,
+        pal: ["#15171c", "#ff7e67", "#ffe3dc", "#ff583b"],
+        image: "",
+        s: [
+          "In 12th, I discovered UX/UI design. In 2024, I joined Chitkara University for a B.Des in UX/UI design and learned design principles and fundamentals."
+        ]
+      },
+      {
+        label: "01",
+        t: "Drawing to Canva",
+        role: "Self-taught designer",
+        y: "10th to 12th",
         tilt: -1.8,
-        pal: ["#3A2540", "#F7C6E0", "#fdfdfd", "#FFB347"],
+        pal: ["#3A2540", "#ff7e67", "#fdfdfd", "#FFB347"],
+        image: "",
         s: [
-          "Forty students in the evening auditorium on turning research notes into decisions.",
-          "Opened with three messy Figma frames instead of clean final slides.",
-          "Q&A stretched into portfolio reviews over chai outside the hall."
+          "I loved drawing and drew constantly. I chose non-medical in 11th despite disliking maths, because I wanted to keep creating. On Canva, I started building templates. This is where my design journey began."
         ]
       }
     ];
 
-    events.forEach(function (ev, idx) {
-      ev.imgs = ev.s.map(function (_, j) {
-        return renderBtsArtSvg((idx + 1) * 10 + j + 1, ev.pal);
-      });
+    events.forEach(function (ev) {
+      var imgSrc = ev.image && ev.image.trim() ? ev.image.trim() : renderBtsArtSvg(ev);
+      ev.imgs = ev.s.map(function () { return imgSrc; });
     });
+
+    var dividerHtml =
+      '<li class="bts-story-divider" aria-hidden="true">' +
+        '<span class="bts-story-divider-label">How I got here</span>' +
+        '<span class="bts-story-divider-line"></span>' +
+      '</li>';
 
     var rowsHtml = events
       .map(function (ev, i) {
-        var num = String(i + 1).padStart(2, "0");
-        return (
-          '<li>' +
-            '<button type="button" class="bts-ev-row" data-ev-idx="' + i + '">' +
-              '<span class="bts-ev-idx">' + num + '</span>' +
-              '<span class="bts-ev-ttl">' + escapeHtml(ev.t) + '</span>' +
+        var rowCls = "bts-ev-row" + (ev.pinned ? " bts-ev-row--pinned" : "");
+        var liCls = ev.pinned ? ' class="bts-ev-item--pinned"' : "";
+        var tagHtml = ev.tag
+          ? '<span class="bts-now-tag"><span class="bts-now-dot" aria-hidden="true"></span>' + escapeHtml(ev.tag) + '</span>'
+          : "";
+        var rowHtml =
+          '<li' + liCls + '>' +
+            '<button type="button" class="' + rowCls + '" data-ev-idx="' + i + '">' +
+              '<span class="bts-ev-idx">' + escapeHtml(ev.label) + '</span>' +
+              '<span class="bts-ev-ttl">' + escapeHtml(ev.t) + tagHtml + '</span>' +
               '<span class="bts-ev-role">' + escapeHtml(ev.role) + '</span>' +
-              '<span class="bts-ev-yr">' + ev.y + '</span>' +
+              '<span class="bts-ev-yr">' + escapeHtml(String(ev.y)) + '</span>' +
             '</button>' +
-          '</li>'
-        );
+          '</li>';
+        return ev.pinned ? rowHtml + dividerHtml : rowHtml;
       })
       .join("");
 
     appRoot.innerHTML =
-      '<section class="bts-events-wrap" aria-label="BTS events and field work">' +
+      '<section class="bts-events-wrap" aria-label="My personal story timeline">' +
         '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
         '<header class="bts-events-head">' +
-          '<h1 class="bts-events-title">Events and <span style="color:var(--color-primary);">field work</span> <span class="bts-events-star" aria-hidden="true">✸</span></h1>' +
-          '<p class="bts-events-sub">Five rooms I have worked in, 2024–2026. Hover to preview, click to read the story.</p>' +
+          '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">✸</span></h1>' +
+          '<p class="bts-events-sub">Where I\'m heading, and the path that got me here. Hover to preview, click to read the story.</p>' +
         '</header>' +
         '<ol class="bts-events-list" id="bts-events-list">' + rowsHtml + '</ol>' +
         '<figure class="bts-pol" id="bts-pol" aria-hidden="true">' +
@@ -1907,7 +1923,7 @@
             '<figcaption><span id="bts-pol-meta"></span><span id="bts-pol-yr"></span></figcaption>' +
           '</div>' +
         '</figure>' +
-        '<div class="bts-story-modal" id="bts-story-modal" role="dialog" aria-modal="true" aria-label="Event story">' +
+        '<div class="bts-story-modal" id="bts-story-modal" role="dialog" aria-modal="true" aria-label="Story chapter">' +
           '<div class="bts-story-panel">' +
             '<div class="bts-story-bars" id="bts-story-bars"></div>' +
             '<div class="bts-story-meta">' +
@@ -1916,8 +1932,8 @@
             '</div>' +
             '<div class="bts-story-shot" id="bts-story-shot">' +
               '<img id="bts-story-img" alt="" />' +
-              '<button type="button" class="bts-story-nav bts-story-nav--prev" id="bts-story-prev" aria-label="Previous photo"></button>' +
-              '<button type="button" class="bts-story-nav bts-story-nav--next" id="bts-story-next" aria-label="Next photo"></button>' +
+              '<button type="button" class="bts-story-nav bts-story-nav--prev" id="bts-story-prev" aria-label="Previous chapter"></button>' +
+              '<button type="button" class="bts-story-nav bts-story-nav--next" id="bts-story-next" aria-label="Next chapter"></button>' +
             '</div>' +
             '<p class="bts-story-cap" id="bts-story-cap" aria-live="polite"></p>' +
           '</div>' +
@@ -2001,31 +2017,32 @@
         b.className = "bts-story-bar";
         if (j < curSlide) b.classList.add("done");
         if (j === curSlide) b.classList.add("cur");
-        if (j === curSlide && reduceMotion.matches) b.classList.add("still");
+        if (j === curSlide && (reduceMotion.matches || ev.s.length === 1)) b.classList.add("still");
         var fill = document.createElement("i");
-        if (j === curSlide && !reduceMotion.matches) {
+        if (j === curSlide && !reduceMotion.matches && ev.s.length > 1) {
           fill.addEventListener("animationend", function () { stepStory(1); });
         }
         b.appendChild(fill);
         barsEl.appendChild(b);
       });
 
-      var num = String(curEvent + 1).padStart(2, "0");
-      mt.textContent = num + " · " + ev.t + " (" + (curSlide + 1) + "/" + ev.s.length + ")";
+      mt.textContent = ev.s.length > 1
+        ? ev.label + " · " + ev.t + " (" + (curSlide + 1) + "/" + ev.s.length + ")"
+        : ev.label + " · " + ev.t;
 
       if (animate && !reduceMotion.matches) {
         mi.classList.add("swap");
         setTimeout(function () {
           mi.src = ev.imgs[curSlide];
-          mi.alt = ev.t + " — frame " + (curSlide + 1);
+          mi.alt = ev.t + " — preview";
           window.requestAnimationFrame(function () { mi.classList.remove("swap"); });
         }, 120);
       } else {
         mi.src = ev.imgs[curSlide];
-        mi.alt = ev.t + " — frame " + (curSlide + 1);
+        mi.alt = ev.t + " — preview";
       }
 
-      mc.innerHTML = "<small>" + escapeHtml(ev.role.toUpperCase()) + " · " + ev.y + "</small>" + escapeHtml(ev.s[curSlide]);
+      mc.innerHTML = "<small>" + escapeHtml(ev.role.toUpperCase()) + " · " + escapeHtml(String(ev.y)) + "</small>" + escapeHtml(ev.s[curSlide]);
     }
 
     function clearHoverState() {
@@ -2047,7 +2064,12 @@
       var ev = events[curEvent];
       var next = curSlide + delta;
       if (next < 0) {
-        renderSlide(0, true);
+        if (curEvent > 0) {
+          curEvent -= 1;
+          renderSlide(events[curEvent].s.length - 1, true);
+        } else {
+          renderSlide(0, true);
+        }
       } else if (next >= ev.s.length) {
         if (curEvent + 1 < events.length) {
           curEvent += 1;
@@ -2073,7 +2095,6 @@
 
     rowBtns.forEach(function (btn, i) {
       var ev = events[i];
-      var num = String(i + 1).padStart(2, "0");
       btn.addEventListener("mouseenter", function () {
         if (!finePointer.matches) return;
         activeRow = i;
@@ -2081,7 +2102,7 @@
         rowBtns.forEach(function (r, idx) { r.classList.toggle("on", idx === i); });
         polImg.src = ev.imgs[0];
         polImg.alt = ev.t;
-        polMeta.textContent = num + " · " + ev.role;
+        polMeta.textContent = ev.label + " · " + ev.role;
         polYr.textContent = String(ev.y);
         pol.classList.add("show");
         startPolaroid();
