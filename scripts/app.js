@@ -418,6 +418,23 @@
       })
       .join("");
 
+    var gallerySlidesHtml = (DATA.starSpotlight.highlights || [])
+      .map(function (h, hi) {
+        var photos = Array.isArray(h.photos) ? h.photos : [];
+        return photos
+          .map(function (p, pi) {
+            var containClass = p.fit === "contain" ? " is-contain" : "";
+            var bgStyle = p.bg ? ' style="background:' + escapeHtml(p.bg) + ';"' : "";
+            return (
+              '<div class="star-gallery-slide" data-hi="' + hi + '" data-pi="' + pi + '"' + bgStyle + '>' +
+                '<img class="star-gallery-img' + containClass + '" src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(p.caption || h.tag || "") + '" loading="eager" decoding="async" />' +
+              '</div>'
+            );
+          })
+          .join("");
+      })
+      .join("");
+
     var sideHustlesHtml = DATA.sideHustles
       .map(function (item, idx) {
         var imgs = (item.images || [])
@@ -612,8 +629,8 @@
             '</button>' +
             '<div class="star-stage-gallery" id="star-stage-gallery" aria-hidden="true">' +
               '<button type="button" class="star-gallery-close" id="star-gallery-close" aria-label="Back to star view">×</button>' +
-              '<div class="star-gallery-media">' +
-                '<img class="star-gallery-img" id="star-gallery-img" src="" alt="" />' +
+              '<div class="star-gallery-media" id="star-gallery-media">' +
+                gallerySlidesHtml +
               '</div>' +
               '<div class="star-gallery-foot">' +
                 '<span class="star-gallery-caption" id="star-gallery-caption"></span>' +
@@ -871,7 +888,7 @@
     var coreBtn = document.getElementById("star-hub-core");
     var list = document.getElementById("star-highlights-list");
     var gallery = document.getElementById("star-stage-gallery");
-    var galleryImg = document.getElementById("star-gallery-img");
+    var galleryMedia = document.getElementById("star-gallery-media");
     var galleryCap = document.getElementById("star-gallery-caption");
     var galleryNext = document.getElementById("star-gallery-next");
     var galleryClose = document.getElementById("star-gallery-close");
@@ -879,12 +896,20 @@
 
     var pills = Array.prototype.slice.call(hub.querySelectorAll(".orbit-pill"));
     var rows = Array.prototype.slice.call(list.querySelectorAll(".star-highlight-row"));
+    var slides = galleryMedia ? Array.prototype.slice.call(galleryMedia.querySelectorAll(".star-gallery-slide")) : [];
     var mobileTabs = Array.prototype.slice.call(document.querySelectorAll("#star-mobile-tabs .star-mobile-tab"));
     var lockedMode = null; // null | { type: "pill", idx: number } | { type: "row", hi: number } | { type: "all" }
     var activeGalleryHi = -1;
     var photoPositions = {};
     var hoverLeaveTimer = null;
     var pointerInGallery = false;
+
+    slides.forEach(function (slide) {
+      var img = slide.querySelector("img");
+      if (img && typeof img.decode === "function") {
+        img.decode().catch(function () {});
+      }
+    });
 
     function syncMobileTabs(activeHi) {
       if (!mobileTabs.length) return;
@@ -900,11 +925,12 @@
     }
 
     function syncStageGallery(targetHi) {
-      if (!gallery || !galleryImg || !galleryCap) return;
+      if (!gallery || !galleryMedia || !galleryCap) return;
       var itemData = typeof targetHi === "number" && targetHi >= 0 ? DATA.starSpotlight.highlights[targetHi] : null;
       var photos = itemData && Array.isArray(itemData.photos) ? itemData.photos : [];
       if (!photos.length) {
         activeGalleryHi = -1;
+        slides.forEach(function (slide) { slide.classList.remove("is-active"); });
         hub.classList.remove("has-gallery");
         gallery.setAttribute("aria-hidden", "true");
         return;
@@ -914,12 +940,10 @@
       pos = ((pos % photos.length) + photos.length) % photos.length;
       photoPositions[targetHi] = pos;
       var p = photos[pos];
-      galleryImg.classList.toggle("is-contain", p.fit === "contain");
-      if (galleryImg.parentElement) {
-        galleryImg.parentElement.style.background = p.bg || "";
-      }
-      galleryImg.src = p.src;
-      galleryImg.alt = p.caption || itemData.tag || "";
+      slides.forEach(function (slide) {
+        var isMatch = Number(slide.getAttribute("data-hi")) === targetHi && Number(slide.getAttribute("data-pi")) === pos;
+        slide.classList.toggle("is-active", isMatch);
+      });
       galleryCap.textContent = p.caption || "";
       if (galleryNext) {
         if (photos.length > 1) {
@@ -1022,8 +1046,8 @@
       });
     }
 
-    if (galleryImg) {
-      galleryImg.addEventListener("click", function (e) {
+    if (galleryMedia) {
+      galleryMedia.addEventListener("click", function (e) {
         e.stopPropagation();
         if (activeGalleryHi < 0) return;
         var itemData = DATA.starSpotlight.highlights[activeGalleryHi];
@@ -1092,13 +1116,15 @@
       applyHighlightState(lockedMode);
     });
 
+    list.addEventListener("mouseenter", cancelReset);
+    list.addEventListener("mouseleave", scheduleReset);
+
     rows.forEach(function (row) {
       var hi = Number(row.getAttribute("data-hi"));
       row.addEventListener("mouseenter", function () {
         cancelReset();
         applyHighlightState({ type: "row", hi: hi });
       });
-      row.addEventListener("mouseleave", scheduleReset);
 
       row.addEventListener("click", function (e) {
         if (e.target.closest("a, button")) return;
