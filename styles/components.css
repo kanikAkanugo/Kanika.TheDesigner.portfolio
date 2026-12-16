@@ -5451,6 +5451,11 @@ html[data-theme="dark"] .sayhi-secondary-btn {
 }
 
 /* Native BTS Story Timeline (#/bts) — One Full Screen Desktop, Scroll-Safe Mobile */
+html.is-bts-page,
+body.is-bts-page {
+  background-image: none;
+}
+
 @media (min-width: 761px) {
   html.is-bts-page,
   body.is-bts-page {
