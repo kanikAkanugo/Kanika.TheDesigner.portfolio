@@ -2100,11 +2100,11 @@
 
   function syncActiveNavLink() {
     var navLinks = document.querySelectorAll(".top-nav__links a");
-    var ctaLink = document.querySelector(".top-nav__cta");
+    var floatingHi = document.getElementById("floating-hi-btn");
     var hash = window.location.hash || "#/";
     var isSayHi = hash.indexOf("#/say-hi") === 0;
     var isBts = hash.indexOf("#/bts") === 0;
-    if (ctaLink) ctaLink.classList.toggle("is-active", isSayHi);
+    if (floatingHi) floatingHi.classList.toggle("is-hidden", isSayHi);
     if (!navLinks.length) return;
 
     var activeKey = "sec-about";
@@ -2113,14 +2113,11 @@
     } else if (isBts) {
       activeKey = "#/bts";
     } else if (hash.indexOf("#/work/") === 0) {
-      activeKey = "sec-projects";
+      activeKey = "sec-side-hustle";
     } else {
-      var projectsEl = document.getElementById("sec-projects");
       var craftEl = document.getElementById("sec-side-hustle");
       var probeY = 180;
-      if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
-        activeKey = "sec-projects";
-      } else if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
+      if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
         activeKey = "sec-side-hustle";
       } else {
         activeKey = "sec-about";
