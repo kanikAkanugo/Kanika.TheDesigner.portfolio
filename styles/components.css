@@ -908,7 +908,7 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 .polaroid-card {
   position: absolute;
   inset: 0;
-  padding: 12px 12px 42px;
+  padding: 16px 12px 54px;
   background: #ffffff;
   border-radius: 5px;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -1032,26 +1032,26 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 }
 
 .polaroid-note--left {
-  left: -14px;
-  bottom: 42px;
+  left: -10px;
+  bottom: 10px;
   background: #f6edb4;
-  transform: rotate(-3.2deg);
+  transform: rotate(-2.8deg);
 }
 
 .polaroid-note--right {
-  right: -28px;
-  top: 28%;
-  max-width: 112px;
+  left: 14px;
+  top: -16px;
+  white-space: nowrap;
   background: #f6d5d1;
-  transform: rotate(2.6deg);
+  transform: rotate(-1.8deg);
 }
 
 .polaroid-deck:hover .polaroid-note--left {
-  transform: rotate(-5deg) translate(-2px, 1px);
+  transform: rotate(-4.5deg) translate(-2px, 1px);
 }
 
 .polaroid-deck:hover .polaroid-note--right {
-  transform: rotate(4.2deg) translate(2px, -2px);
+  transform: rotate(0deg) translate(0, -2px);
 }
 
 .polaroid-pin {
@@ -1069,27 +1069,25 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
 }
 
 .polaroid-note--right .polaroid-pin {
-  right: 26px;
+  right: 12px;
 }
 
 .portrait-caption-pill {
   position: absolute;
-  left: 20px;
-  top: 20px;
+  right: 34px;
+  bottom: 12px;
   z-index: 9;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
+  gap: 6px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  font-size: 11.5px;
+  background: rgba(246, 246, 244, 0.94);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 11px;
   font-weight: 500;
   color: var(--color-ink);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   pointer-events: none;
 }
 
@@ -1476,20 +1474,19 @@ html[data-theme="dark"] .top-nav__theme-btn .theme-icon--dark {
   }
 
   .polaroid-card {
-    padding: 10px 10px 36px;
+    padding: 14px 10px 48px;
   }
 
   .polaroid-note--left {
-    left: -10px;
-    bottom: 34px;
-    font-size: 11px;
-    padding: 8px 11px;
+    left: -8px;
+    bottom: 8px;
+    font-size: 10.5px;
+    padding: 7px 10px;
   }
 
   .polaroid-note--right {
-    right: -18px;
-    top: 28%;
-    max-width: 102px;
+    left: 10px;
+    top: -14px;
     font-size: 10.5px;
     padding: 7px 10px;
   }
@@ -4226,10 +4223,12 @@ html[data-theme="dark"] .li-live-pill {
   }
 
   .portrait-caption-pill {
-    left: 16px;
-    top: 16px;
-    font-size: 11px;
-    padding: 5px 11px;
+    right: 28px;
+    bottom: 10px;
+    left: auto;
+    top: auto;
+    font-size: 10.5px;
+    padding: 4px 9px;
   }
 
   .hero-actions {
