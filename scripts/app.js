@@ -539,8 +539,8 @@
           polaroidCardsHtml +
           paperclipSvg +
           '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'usually asking why</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'work in progress, always</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
         '</button>' +
         '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
       '</div>' +
@@ -1394,8 +1394,8 @@
           polaroidCardsHtml +
           paperclipSvg +
           '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'usually asking why</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'work in progress, always</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
         '</button>' +
         '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
       '</div>' +
@@ -1483,8 +1483,8 @@
           polaroidCardsHtml +
           paperclipSvg +
           '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'usually asking why</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'work in progress, always</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
         '</button>' +
         '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
       '</div>' +
@@ -1812,8 +1812,8 @@
           polaroidCardsHtml +
           paperclipSvg +
           '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'usually asking why</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'work in progress, always</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
         '</button>' +
         '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
       '</div>' +
@@ -1905,8 +1905,8 @@
           polaroidCardsHtml +
           paperclipSvg +
           '<span class="portrait-caption-pill"><span class="live-loc-dot" aria-hidden="true"></span>' + escapeHtml(DATA.owner.location) + '</span>' +
-          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'usually asking why</span>' +
-          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'work in progress, always</span>' +
+          '<span class="polaroid-note polaroid-note--left" aria-hidden="true">' + renderPolaroidPinHtml() + 'learning as I go</span>' +
+          '<span class="polaroid-note polaroid-note--right" aria-hidden="true">' + renderPolaroidPinHtml() + 'tastefully overthinking</span>' +
         '</button>' +
         '<div class="portrait-star-accent" aria-hidden="true">' + renderSingleStarSvg(48, "#FF583B") + '</div>' +
       '</div>' +
