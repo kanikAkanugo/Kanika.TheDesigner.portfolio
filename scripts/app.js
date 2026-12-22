@@ -2213,6 +2213,38 @@
     }
   ];
 
+  // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
+  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/";
+  var CRAFT_PLAYLIST = [
+    { title: "Night Drive", artist: "Track Artist 01", cover: "", youtubeId: "" },
+    { title: "Late Coffee", artist: "Track Artist 02", cover: "", youtubeId: "" },
+    { title: "Quiet Hours", artist: "Track Artist 03", cover: "", youtubeId: "" },
+    { title: "Sunday Sketch", artist: "Track Artist 04", cover: "", youtubeId: "" },
+    { title: "Coral Sunset", artist: "Track Artist 05", cover: "", youtubeId: "" },
+    { title: "Final Draft", artist: "Track Artist 06", cover: "", youtubeId: "" }
+  ];
+
+  function renderVinylCoverPlaceholderSvg(track, idx) {
+    var palettes = [
+      ["#15171c", "#FF583B", "#ffe3dc"],
+      ["#2a1814", "#ff7e67", "#f5ebe0"],
+      ["#1b1e26", "#FF583B", "#d6dce8"],
+      ["#241c18", "#ff9a62", "#fff1ed"],
+      ["#17151c", "#FF583B", "#e8e4ee"],
+      ["#18201e", "#ff7e67", "#edf2f0"]
+    ];
+    var p = palettes[idx % palettes.length];
+    var num = String(idx + 1).padStart(2, "0");
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+        '<rect width="200" height="200" fill="' + p[0] + '"/>' +
+        '<circle cx="145" cy="55" r="72" fill="' + p[1] + '" opacity="0.24"/>' +
+        '<circle cx="58" cy="150" r="50" fill="' + p[2] + '" opacity="0.14"/>' +
+        '<text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="38" font-weight="700" fill="' + p[2] + '">' + num + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
   // Chandigarh coffee spots — replace names, photos, and text with your real spots
   var CRAFT_COFFEE_SPOTS = [
     {
@@ -2444,10 +2476,54 @@
 
             '<!-- Center Column: Showcase, Wordmark, Daily Four Teaser -->' +
             '<div class="craft-mid-col">' +
-              '<a class="craft-tile craft-tile--vibe" href="https://kanika-kango-folio.lovable.app/" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="Vibe Coding on Lovable">' +
-                '<img class="craft-vibe-img" src="assets/side-vibe.png" alt="Vibe Coding craft showcase" decoding="async" />' +
-                '<span class="craft-tile-tag">VIBE CODING ↗</span>' +
-              '</a>' +
+              '<section class="craft-tile craft-tile--vinyl" id="craft-vinyl-tile" tabindex="0" aria-label="On repeat vinyl music player">' +
+                '<div class="craft-vinyl-head">' +
+                  '<span class="craft-vinyl-heading">On repeat <span class="craft-vinyl-star" aria-hidden="true">✸</span></span>' +
+                  '<span class="craft-vinyl-count" id="craft-vinyl-count">01 / ' + String(CRAFT_PLAYLIST.length).padStart(2, "0") + '</span>' +
+                '</div>' +
+                '<div class="craft-vinyl-body">' +
+                  '<div class="craft-vinyl-stage">' +
+                    '<button type="button" class="craft-vinyl-disc-btn" id="craft-vinyl-disc-btn" aria-label="Play or pause current track">' +
+                      '<span class="craft-vinyl-disc" id="craft-vinyl-disc">' +
+                        '<span class="craft-vinyl-sheen" aria-hidden="true"></span>' +
+                        '<span class="craft-vinyl-label">' +
+                          '<img class="craft-vinyl-cover" id="craft-vinyl-cover" src="' + renderVinylCoverPlaceholderSvg(CRAFT_PLAYLIST[0], 0) + '" alt="' + escapeHtml(CRAFT_PLAYLIST[0].title) + '" />' +
+                        '</span>' +
+                        '<span class="craft-vinyl-hole" aria-hidden="true"></span>' +
+                      '</span>' +
+                    '</button>' +
+                    '<span class="craft-vinyl-arm" id="craft-vinyl-arm" aria-hidden="true">' +
+                      '<span class="craft-vinyl-arm-pivot"></span>' +
+                      '<span class="craft-vinyl-arm-rod"></span>' +
+                      '<span class="craft-vinyl-arm-head"></span>' +
+                    '</span>' +
+                  '</div>' +
+                  '<div class="craft-vinyl-panel">' +
+                    '<div class="craft-vinyl-meta">' +
+                      '<strong class="craft-vinyl-title" id="craft-vinyl-title">' + escapeHtml(CRAFT_PLAYLIST[0].title) + '</strong>' +
+                      '<span class="craft-vinyl-artist" id="craft-vinyl-artist">' + escapeHtml(CRAFT_PLAYLIST[0].artist) + '</span>' +
+                    '</div>' +
+                    '<input type="range" class="craft-vinyl-progress" id="craft-vinyl-progress" min="0" max="100" value="0" step="0.5" aria-label="Track progress" />' +
+                    '<div class="craft-vinyl-controls">' +
+                      '<button type="button" class="craft-vinyl-btn" id="craft-vinyl-prev" aria-label="Previous track">⏮</button>' +
+                      '<button type="button" class="craft-vinyl-btn craft-vinyl-btn--play" id="craft-vinyl-play" aria-label="Play">▶</button>' +
+                      '<button type="button" class="craft-vinyl-btn" id="craft-vinyl-next" aria-label="Next track">⏭</button>' +
+                    '</div>' +
+                    '<div class="craft-vinyl-thumbs" id="craft-vinyl-thumbs" role="group" aria-label="Track list">' +
+                      CRAFT_PLAYLIST.map(function (tr, i) {
+                        var cSrc = tr.cover && tr.cover.trim() ? tr.cover.trim() : renderVinylCoverPlaceholderSvg(tr, i);
+                        return (
+                          '<button type="button" class="craft-vinyl-thumb' + (i === 0 ? " is-active" : "") + '" data-track-idx="' + i + '" title="' + escapeHtml(tr.title) + '" aria-label="Play ' + escapeHtml(tr.title) + '">' +
+                            '<img src="' + cSrc + '" alt="" />' +
+                          '</button>'
+                        );
+                      }).join("") +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<a class="craft-vinyl-apple" href="' + escapeHtml(APPLE_MUSIC_PLAYLIST_URL) + '" target="_blank" rel="noopener">Open full playlist on Apple Music ↗</a>' +
+                '<div class="craft-yt-hidden" id="craft-yt-player" aria-hidden="true"></div>' +
+              '</section>' +
               '<section class="craft-tile craft-tile--chd mood-afternoon" id="craft-chd-tile" aria-label="Chandigarh corner">' +
                 '<div class="craft-chd-inner" id="craft-chd-inner">' +
                   '<div class="craft-chd-face craft-chd-front">' +
@@ -3118,6 +3194,194 @@
       chdWeatherTimer = window.setInterval(fetchChdWeather, 900000);
     }
 
+    var vinylTile = document.getElementById("craft-vinyl-tile");
+    var vinylDiscBtn = document.getElementById("craft-vinyl-disc-btn");
+    var vinylCountEl = document.getElementById("craft-vinyl-count");
+    var vinylCoverEl = document.getElementById("craft-vinyl-cover");
+    var vinylTitleEl = document.getElementById("craft-vinyl-title");
+    var vinylArtistEl = document.getElementById("craft-vinyl-artist");
+    var vinylProgressEl = document.getElementById("craft-vinyl-progress");
+    var vinylPrevBtn = document.getElementById("craft-vinyl-prev");
+    var vinylPlayBtn = document.getElementById("craft-vinyl-play");
+    var vinylNextBtn = document.getElementById("craft-vinyl-next");
+    var vinylThumbsEl = document.getElementById("craft-vinyl-thumbs");
+    var vinylProgTimer = null;
+
+    if (vinylTile && vinylPlayBtn && vinylCoverEl && vinylTitleEl && vinylArtistEl) {
+      var vIdx = 0;
+      var vPlaying = false;
+      var ytPlayer = null;
+      var ytLoading = false;
+      var ytReady = false;
+      var vErrorStreak = 0;
+
+      function getTrackCover(track, i) {
+        return track.cover && track.cover.trim() ? track.cover.trim() : renderVinylCoverPlaceholderSvg(track, i);
+      }
+
+      function syncVinylUI() {
+        var tr = CRAFT_PLAYLIST[vIdx];
+        if (vinylCountEl) {
+          vinylCountEl.textContent = String(vIdx + 1).padStart(2, "0") + " / " + String(CRAFT_PLAYLIST.length).padStart(2, "0");
+        }
+        vinylCoverEl.classList.add("is-fading");
+        window.setTimeout(function () {
+          vinylCoverEl.src = getTrackCover(tr, vIdx);
+          vinylCoverEl.alt = tr.title;
+          vinylCoverEl.classList.remove("is-fading");
+        }, 90);
+        vinylTitleEl.textContent = tr.title;
+        vinylArtistEl.textContent = tr.artist;
+        vinylTile.classList.toggle("is-playing", vPlaying);
+        vinylPlayBtn.textContent = vPlaying ? "⏸" : "▶";
+        vinylPlayBtn.setAttribute("aria-label", vPlaying ? "Pause" : "Play");
+        if (vinylThumbsEl) {
+          Array.prototype.slice.call(vinylThumbsEl.querySelectorAll(".craft-vinyl-thumb")).forEach(function (b, i) {
+            b.classList.toggle("is-active", i === vIdx);
+          });
+        }
+      }
+
+      function updateProgressVisual(pct) {
+        if (!vinylProgressEl) return;
+        var clamped = Math.max(0, Math.min(100, pct));
+        vinylProgressEl.value = String(clamped);
+        vinylProgressEl.style.setProperty("--prog", clamped + "%");
+      }
+
+      function loadYouTubeApi(onReady) {
+        if (window.YT && window.YT.Player) {
+          onReady();
+          return;
+        }
+        if (ytLoading) return;
+        ytLoading = true;
+        var prevCallback = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevCallback === "function") prevCallback();
+          onReady();
+        };
+        var tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        tag.async = true;
+        document.head.appendChild(tag);
+      }
+
+      function playCurrentYouTube() {
+        var tr = CRAFT_PLAYLIST[vIdx];
+        if (!tr || !tr.youtubeId) {
+          return;
+        }
+        if (!ytReady) {
+          loadYouTubeApi(function () {
+            if (ytPlayer) return;
+            var host = document.getElementById("craft-yt-player");
+            if (!host) return;
+            ytPlayer = new window.YT.Player(host, {
+              height: "1",
+              width: "1",
+              videoId: tr.youtubeId,
+              playerVars: { autoplay: 1, controls: 0, modestbranding: 1, rel: 0 },
+              events: {
+                onReady: function () {
+                  ytReady = true;
+                  if (vPlaying && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+                },
+                onStateChange: function (e) {
+                  if (e.data === 0) {
+                    vErrorStreak = 0;
+                    stepTrack(1, true);
+                  } else if (e.data === 1) {
+                    vErrorStreak = 0;
+                  }
+                },
+                onError: function () {
+                  vErrorStreak += 1;
+                  if (vErrorStreak < CRAFT_PLAYLIST.length) {
+                    stepTrack(1, vPlaying);
+                  }
+                }
+              }
+            });
+          });
+          return;
+        }
+        if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById(tr.youtubeId);
+          if (vPlaying && typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+        }
+      }
+
+      function togglePlay() {
+        vPlaying = !vPlaying;
+        syncVinylUI();
+        if (vPlaying) {
+          if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+            ytPlayer.playVideo();
+          } else {
+            playCurrentYouTube();
+          }
+        } else if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          ytPlayer.pauseVideo();
+        }
+      }
+
+      function stepTrack(delta, forcePlay) {
+        vIdx = (vIdx + delta + CRAFT_PLAYLIST.length) % CRAFT_PLAYLIST.length;
+        updateProgressVisual(0);
+        if (typeof forcePlay === "boolean") vPlaying = forcePlay;
+        syncVinylUI();
+        if (vPlaying) {
+          playCurrentYouTube();
+        }
+      }
+
+      vinylPlayBtn.addEventListener("click", togglePlay);
+      if (vinylDiscBtn) vinylDiscBtn.addEventListener("click", togglePlay);
+      if (vinylPrevBtn) vinylPrevBtn.addEventListener("click", function () { stepTrack(-1); });
+      if (vinylNextBtn) vinylNextBtn.addEventListener("click", function () { stepTrack(1); });
+
+      if (vinylThumbsEl) {
+        Array.prototype.slice.call(vinylThumbsEl.querySelectorAll(".craft-vinyl-thumb")).forEach(function (thumb) {
+          thumb.addEventListener("click", function () {
+            vIdx = Number(thumb.getAttribute("data-track-idx"));
+            updateProgressVisual(0);
+            vPlaying = true;
+            syncVinylUI();
+            playCurrentYouTube();
+          });
+        });
+      }
+
+      if (vinylProgressEl) {
+        vinylProgressEl.addEventListener("input", function () {
+          var pct = parseFloat(vinylProgressEl.value) || 0;
+          updateProgressVisual(pct);
+          if (ytReady && ytPlayer && typeof ytPlayer.getDuration === "function") {
+            var dur = ytPlayer.getDuration();
+            if (dur > 0) ytPlayer.seekTo((pct / 100) * dur, true);
+          }
+        });
+      }
+
+      vinylTile.addEventListener("keydown", function (e) {
+        if (e.code === "Space" && e.target === vinylTile) {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+
+      vinylProgTimer = window.setInterval(function () {
+        if (!vPlaying || !ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+        var dur = ytPlayer.getDuration();
+        if (dur > 0) {
+          updateProgressVisual((ytPlayer.getCurrentTime() / dur) * 100);
+        }
+      }, 500);
+
+      syncVinylUI();
+    }
+
     activeCraftCleanup = function () {
       window.clearInterval(clockTimer);
       if (favTimer) window.clearInterval(favTimer);
@@ -3127,6 +3391,7 @@
       if (chdClockTimer) window.clearInterval(chdClockTimer);
       if (chdWeatherTimer) window.clearInterval(chdWeatherTimer);
       if (chdSwipeTimer) window.clearTimeout(chdSwipeTimer);
+      if (vinylProgTimer) window.clearInterval(vinylProgTimer);
     };
   }
 
