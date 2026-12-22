@@ -2156,7 +2156,10 @@
         activeRow = i;
         listEl.classList.add("hov");
         rowBtns.forEach(function (r, idx) { r.classList.toggle("on", idx === i); });
-        polImg.src = ev.imgs[0];
+        var thumbIdx = ev.imgs.findIndex(function (u) { return !/\.(mp4|webm|ogg)$/i.test(u); });
+        var thumbSrc = ev.thumb || (thumbIdx >= 0 ? ev.imgs[thumbIdx] : renderBtsArtSvg(ev));
+        polImg.src = thumbSrc;
+        polImg.style.objectPosition = (ev.imgPos && thumbIdx >= 0 && ev.imgPos[thumbIdx]) || "50% 50%";
         polImg.alt = ev.t;
         polMeta.textContent = ev.label + " · " + ev.role;
         polYr.textContent = String(ev.y);
