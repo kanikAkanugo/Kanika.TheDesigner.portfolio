@@ -763,6 +763,7 @@
     rig.style.width = "100%";
     rig.style.transform = "translate3d(0, -100%, 0)";
     rig.style.willChange = "transform";
+    window.__printIdIntroActive = true;
     chuteEl.insertBefore(rig, scanEl);
 
     var progress = 0; // 0..1
@@ -825,6 +826,7 @@
       else origParent.appendChild(rig);
       if (ropeSvg) ropeSvg.style.opacity = "1";
 
+      window.__printIdIntroActive = false;
       document.documentElement.classList.remove("is-print-intro-locked");
       document.body.classList.remove("is-print-intro-locked");
 
@@ -1565,6 +1567,10 @@
       function step(t) {
         rafId = null;
         if (!isVisible && !drag) return;
+        if (window.__printIdIntroActive) {
+          rafId = window.requestAnimationFrame(step);
+          return;
+        }
         var d = Math.max(0.001, Math.min((t - lastT) / 1000, 0.02));
         lastT = t;
         if (!drag) {
