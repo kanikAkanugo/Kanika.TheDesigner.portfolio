@@ -10056,33 +10056,35 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
 
 .hero-id-rope path#hero-id-rope {
   fill: none;
-  stroke: #d9dade;
-  stroke-linecap: butt;
+  stroke: #d8d8dc;
+  stroke-linecap: round;
 }
 
 .hero-id-rope path#hero-id-core {
   fill: none;
-  stroke: #f2f2f4;
-  stroke-linecap: butt;
-  stroke-dasharray: none;
+  stroke: #ececee;
+  stroke-linecap: round;
 }
 
 html[data-theme="dark"] .hero-id-rope path#hero-id-rope {
-  stroke: #24252b;
+  stroke: #3a3b42;
 }
 
 html[data-theme="dark"] .hero-id-rope path#hero-id-core {
-  stroke: #34363e;
+  stroke: #24252a;
 }
 
 .hero-id-rig {
-  position: relative;
-  width: clamp(190px, 19vw, 240px);
-  transform-origin: top center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(34vh, 90%);
+  transform-origin: 50% 0;
   cursor: grab;
   touch-action: none;
-  perspective: 1100px;
+  perspective: 1200px;
   z-index: 3;
+  user-select: none;
   outline: none;
 }
 
@@ -10097,106 +10099,106 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
   border-radius: 16px;
 }
 
-.hero-id-hook {
-  position: relative;
-  width: 100%;
-  height: auto;
+.hero-id-rig img {
   display: block;
+  width: 100%;
   pointer-events: none;
-  clip-path: inset(0 0 70% 0);
-  margin-bottom: -145%;
-  z-index: 2;
+  filter: drop-shadow(0 28px 40px #00000012);
+}
+
+.hero-id-hook {
+  clip-path: inset(10.1% 0 68% 0);
+  filter: none !important;
 }
 
 .hero-id-flip {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1.48;
+  position: absolute;
+  inset: 0;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 1;
+  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 
-.hero-id-rig.is-flipped .hero-id-flip {
+.hero-id-rig.is-flipped .hero-id-flip,
+.hero-id-rig.on .hero-id-flip {
   transform: rotateY(180deg);
 }
 
-.hero-id-front,
-.hero-id-back {
+.hero-id-flip > * {
   position: absolute;
-  inset: 0;
-  border-radius: 18px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  overflow: hidden;
 }
 
 .hero-id-front {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.07));
+  inset: 0;
 }
 
 .hero-id-front img {
-  width: 100%;
-  height: auto;
-  display: block;
-  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(31.8% 0 0 0);
 }
 
 .hero-id-back {
+  top: 32%;
+  bottom: 0.6%;
+  left: 1%;
+  right: 1%;
+  transform: rotateY(180deg);
+  border-radius: 18px;
   background: #de3d1f;
   color: #ffffff;
-  transform: rotateY(180deg);
+  padding: 12%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 28px 22px;
-  gap: 12px;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
   box-shadow: 0 28px 40px rgba(0, 0, 0, 0.14);
 }
 
 .hero-id-back b {
   font-family: var(--font-sans);
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .hero-id-back span {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .hero-id-hint {
-  margin-top: 14px;
+  position: absolute;
+  bottom: 24px;
+  width: 100%;
   text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--color-ink-muted);
   z-index: 3;
 }
 
 .hero-id-snd-btn {
+  display: block;
   appearance: none;
-  margin-top: 8px;
-  padding: 5px 14px;
+  margin: 8px auto 0;
+  padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--color-border-strong);
-  background: transparent;
+  background: var(--color-surface, #ffffff);
   color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .hero-id-snd-btn:hover,
