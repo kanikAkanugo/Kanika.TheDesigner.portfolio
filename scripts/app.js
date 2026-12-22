@@ -698,6 +698,225 @@
 
     initHeroInteraction();
     initPortraitPolaroidDeck();
+    initPrintIdIntro();
+  function initPrintIdIntro() {
+    try {
+      var HASH = window.location.hash || "#/";
+      if (HASH !== "#/" && HASH !== "" && HASH !== "#") return;
+      if (sessionStorage.getItem("kanika_id_printed") === "1") return;
+    } catch (e) {
+      return;
+    }
+
+    var rig = document.getElementById("hero-id-rig");
+    var stage = document.getElementById("hero-id-stage");
+    var ropeSvg = stage ? stage.querySelector(".hero-id-rope") : null;
+    if (!rig || !stage) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var overlay = document.createElement("div");
+    overlay.className = "print-id-intro";
+    overlay.id = "print-id-intro";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Print Kanika\u2019s ID card intro");
+    overlay.innerHTML =
+      '<div class="print-id-machine">' +
+        '<div class="print-id-slot" id="print-id-slot" aria-hidden="true"></div>' +
+        '<div class="print-id-chute" id="print-id-chute">' +
+          '<div class="print-id-scanline" id="print-id-scanline" aria-hidden="true"></div>' +
+        '</div>' +
+        '<div class="print-id-controls" id="print-id-controls">' +
+          '<div class="print-id-label" id="print-id-label" aria-live="polite">Hold to print my ID</div>' +
+          '<div class="print-id-bar" aria-hidden="true"><i id="print-id-bar-fill"></i></div>' +
+          '<button type="button" class="print-id-hold-btn" id="print-id-hold-btn">Hold</button>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="print-id-skip" id="print-id-skip">Skip</button>';
+
+    document.documentElement.classList.add("is-print-intro-locked");
+    document.body.classList.add("is-print-intro-locked");
+    document.body.appendChild(overlay);
+
+    var slotEl = document.getElementById("print-id-slot");
+    var chuteEl = document.getElementById("print-id-chute");
+    var scanEl = document.getElementById("print-id-scanline");
+    var controlsEl = document.getElementById("print-id-controls");
+    var labelEl = document.getElementById("print-id-label");
+    var fillEl = document.getElementById("print-id-bar-fill");
+    var holdBtn = document.getElementById("print-id-hold-btn");
+    var skipBtn = document.getElementById("print-id-skip");
+
+    // Reuse the REAL hero ID card (never duplicate it!)
+    var origParent = rig.parentNode;
+    var origNext = rig.nextSibling;
+    var origStyleTransform = rig.style.transform;
+    var origStylePosition = rig.style.position;
+    var origStyleTop = rig.style.top;
+    var origStyleLeft = rig.style.left;
+    var origStyleWidth = rig.style.width;
+    if (ropeSvg) ropeSvg.style.opacity = "0";
+
+    rig.style.position = "absolute";
+    rig.style.top = "0";
+    rig.style.left = "0";
+    rig.style.width = "100%";
+    rig.style.transform = "translate3d(0, -100%, 0)";
+    rig.style.willChange = "transform";
+    chuteEl.insertBefore(rig, scanEl);
+
+    var progress = 0; // 0..1
+    var isHolding = false;
+    var isDone = false;
+    var raf = null;
+    var lastTs = performance.now();
+    var HOLD_MS = 1800;
+    var audioCtx = null;
+    var printOsc = null;
+    var printGain = null;
+
+    function startPrintSound() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+        if (printOsc || audioCtx.state !== "running") return;
+        printOsc = audioCtx.createOscillator();
+        printGain = audioCtx.createGain();
+        printOsc.type = "triangle";
+        printOsc.frequency.value = 140;
+        printGain.gain.value = 0.03;
+        printOsc.connect(printGain).connect(audioCtx.destination);
+        printOsc.start();
+      } catch (e) {}
+    }
+
+    function stopPrintSound() {
+      try {
+        if (printOsc) { printOsc.stop(); printOsc.disconnect(); printOsc = null; }
+        if (printGain) { printGain.disconnect(); printGain = null; }
+      } catch (e) {}
+    }
+
+    function applyProgress(p) {
+      var clamped = Math.max(0, Math.min(1, p));
+      fillEl.style.transform = "scaleX(" + clamped.toFixed(4) + ")";
+      var translateY = (-100 + clamped * 100).toFixed(2);
+      rig.style.transform = "translate3d(0, " + translateY + "%, 0)";
+    }
+
+    function finishIntro(skipImmediate) {
+      if (isDone) return;
+      isDone = true;
+      isHolding = false;
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      stopPrintSound();
+      try { sessionStorage.setItem("kanika_id_printed", "1"); } catch (e) {}
+
+      // Restore the REAL card back into #hero-id-stage
+      rig.style.position = origStylePosition;
+      rig.style.top = origStyleTop;
+      rig.style.left = origStyleLeft;
+      rig.style.width = origStyleWidth;
+      rig.style.transform = origStyleTransform;
+      rig.style.willChange = "";
+      if (origNext) origParent.insertBefore(rig, origNext);
+      else origParent.appendChild(rig);
+      if (ropeSvg) ropeSvg.style.opacity = "1";
+
+      document.documentElement.classList.remove("is-print-intro-locked");
+      document.body.classList.remove("is-print-intro-locked");
+
+      if (skipImmediate || reduceMotion) {
+        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      } else {
+        overlay.classList.add("is-leaving");
+        setTimeout(function () {
+          if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        }, 560);
+      }
+    }
+
+    function startCheckingIn() {
+      isDone = true;
+      isHolding = false;
+      stopPrintSound();
+      slotEl.classList.remove("is-vibrating");
+      controlsEl.classList.add("is-faded");
+      labelEl.textContent = "Checking you in\u2026";
+      if (!reduceMotion) scanEl.classList.add("is-scanning");
+      setTimeout(function () {
+        labelEl.textContent = "Welcome in";
+        labelEl.style.color = "var(--color-ink)";
+        controlsEl.classList.remove("is-faded");
+        if (holdBtn) holdBtn.style.display = "none";
+        var bar = overlay.querySelector(".print-id-bar");
+        if (bar) bar.style.display = "none";
+      }, 950);
+      setTimeout(function () {
+        isDone = false;
+        finishIntro(false);
+      }, 1700);
+    }
+
+    function tick(ts) {
+      raf = null;
+      if (isDone) return;
+      var dt = Math.min(48, Math.max(0, ts - lastTs));
+      lastTs = ts;
+      if (isHolding) {
+        progress = Math.min(1, progress + dt / HOLD_MS);
+        applyProgress(progress);
+        if (progress >= 1) {
+          startCheckingIn();
+          return;
+        }
+      } else if (progress > 0) {
+        progress = Math.max(0, progress - (dt / 520));
+        applyProgress(progress);
+        if (progress <= 0) return;
+      } else {
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function beginHold(e) {
+      if (isDone) return;
+      if (reduceMotion) { finishIntro(false); return; }
+      if (e && e.preventDefault) e.preventDefault();
+      isHolding = true;
+      holdBtn.classList.add("is-holding");
+      slotEl.classList.add("is-vibrating");
+      startPrintSound();
+      lastTs = performance.now();
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    function endHold() {
+      if (!isHolding) return;
+      isHolding = false;
+      holdBtn.classList.remove("is-holding");
+      slotEl.classList.remove("is-vibrating");
+      stopPrintSound();
+      lastTs = performance.now();
+      if (!raf && progress > 0 && progress < 1) raf = requestAnimationFrame(tick);
+    }
+
+    holdBtn.addEventListener("pointerdown", beginHold);
+    window.addEventListener("pointerup", endHold);
+    window.addEventListener("pointercancel", endHold);
+    holdBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    holdBtn.addEventListener("keydown", function (e) {
+      if ((e.key === " " || e.key === "Enter") && !e.repeat) beginHold(e);
+    });
+    holdBtn.addEventListener("keyup", function (e) {
+      if (e.key === " " || e.key === "Enter") endHold();
+    });
+    skipBtn.addEventListener("click", function () { finishIntro(true); });
+  }
+
     initDnaCards();
     initCapabilityPills();
     initLinkedInCard();

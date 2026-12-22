@@ -10293,3 +10293,237 @@ html[data-theme="dark"] .hero-id-snd-btn[aria-pressed="false"] {
     transition: opacity 0.25s ease;
   }
 }
+
+/* ===== PRINT MY ID INTRO EXPERIENCE ===== */
+.print-id-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-bg, #fdfdfd);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 1;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html[data-theme="dark"] .print-id-intro {
+  background: var(--color-bg, #0d0d0f);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.print-id-intro.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.print-id-machine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(300px, 84vw);
+}
+
+.print-id-slot {
+  position: relative;
+  width: min(260px, 78vw);
+  height: 22px;
+  border-radius: 12px;
+  background: #17181c;
+  box-shadow:
+    inset 0 6px 10px rgba(0, 0, 0, 0.72),
+    0 8px 24px rgba(0, 0, 0, 0.14);
+  z-index: 4;
+}
+
+.print-id-slot::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  height: 5px;
+  transform: translateY(-50%);
+  border-radius: 99px;
+  background: #050507;
+}
+
+.print-id-slot.is-vibrating {
+  animation: printSlotVibe 0.08s linear infinite;
+}
+
+@keyframes printSlotVibe {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -1px); }
+  50% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+.print-id-chute {
+  position: relative;
+  width: clamp(160px, 24vh, 210px);
+  aspect-ratio: 1 / 1.42;
+  margin-top: -6px;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.print-id-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-primary, #de3d1f), transparent);
+  box-shadow: 0 0 18px 4px rgba(222, 61, 31, 0.55);
+  opacity: 0;
+  transform: translateY(0);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.print-id-scanline.is-scanning {
+  opacity: 1;
+  animation: printScanDown 1.15s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+@keyframes printScanDown {
+  0% { transform: translateY(0); opacity: 0.9; }
+  88% { opacity: 1; }
+  100% { transform: translateY(290px); opacity: 0; }
+}
+
+.print-id-controls {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.3s ease;
+}
+
+.print-id-controls.is-faded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.print-id-label {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+  text-align: center;
+  min-height: 22px;
+}
+
+.print-id-bar {
+  width: min(220px, 70vw);
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(222, 61, 31, 0.14);
+  overflow: hidden;
+}
+
+.print-id-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-primary, #de3d1f);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
+}
+
+.print-id-hold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  appearance: none;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-primary, #de3d1f);
+  background: #FFF1ED;
+  color: var(--color-primary, #de3d1f);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  box-shadow: 0 4px 0 rgba(222, 61, 31, 0.22);
+  transition: transform 0.16s var(--ease-apple), box-shadow 0.16s ease;
+}
+
+html[data-theme="dark"] .print-id-hold-btn {
+  background: rgba(222, 61, 31, 0.16);
+  color: #ff8c77;
+  border-color: rgba(255, 88, 59, 0.65);
+  box-shadow: 0 4px 0 rgba(222, 61, 31, 0.28);
+}
+
+.print-id-hold-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(222, 61, 31, 0.22);
+}
+
+.print-id-hold-btn:active,
+.print-id-hold-btn.is-holding {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(222, 61, 31, 0.22);
+}
+
+.print-id-hold-btn:focus-visible {
+  outline: 2px solid var(--color-primary, #de3d1f);
+  outline-offset: 3px;
+}
+
+.print-id-skip {
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.print-id-skip:hover,
+.print-id-skip:focus-visible {
+  color: var(--color-primary, #de3d1f);
+  outline: none;
+}
+
+/* Lock scroll while intro is active */
+html.is-print-intro-locked,
+body.is-print-intro-locked {
+  overflow: hidden !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-id-slot.is-vibrating,
+  .print-id-scanline.is-scanning {
+    animation: none !important;
+  }
+}
