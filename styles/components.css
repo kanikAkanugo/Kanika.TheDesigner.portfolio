@@ -10097,11 +10097,15 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
   border-radius: 16px;
 }
 
+.hero-ambient-glow {
+  display: none !important;
+}
+
 .hero-id-rig img {
   display: block;
   width: 100%;
   pointer-events: none;
-  filter: drop-shadow(0 28px 40px #00000012);
+  filter: none;
 }
 
 .hero-id-hook {
@@ -10153,7 +10157,7 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
   text-align: left;
   font-size: 14px;
   line-height: 1.5;
-  box-shadow: 0 28px 40px rgba(0, 0, 0, 0.14);
+  box-shadow: none;
 }
 
 .hero-id-back b {
