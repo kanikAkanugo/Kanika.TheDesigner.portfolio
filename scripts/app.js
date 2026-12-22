@@ -1355,11 +1355,15 @@
         var c = S.clientWidth / 2;
         var W = r.offsetWidth || 220;
         r.style.transform = "translate(" + (c + x - W / 2).toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(4) + "rad)";
-        var k = W * 1188 / 580 * 0.109;
+        var cardH = r.offsetHeight || (W * 1188 / 580);
+        var k = cardH * 0.112;
         var ux = -Math.sin(rot), uy = Math.cos(rot);
         var ex = c + x + ux * k, ey = y + uy * k;
-        var startY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
-        var path = "M" + c + " " + startY.toFixed(1) + " C" + c + " " + (startY * 0.4 + y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
+        var startY = -40;
+        var cp1y = startY + (ey - startY) * 0.38;
+        var cp2x = ex - ux * Math.max(24, Math.abs(ey - startY) * 0.32);
+        var cp2y = ey - uy * Math.max(24, Math.abs(ey - startY) * 0.32);
+        var path = "M" + c.toFixed(1) + " " + startY + " C" + c.toFixed(1) + " " + cp1y.toFixed(1) + " " + cp2x.toFixed(1) + " " + cp2y.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
         rope.setAttribute("d", path);
         core.setAttribute("d", path);
         rope.style.strokeWidth = (W * 0.14).toFixed(1);
