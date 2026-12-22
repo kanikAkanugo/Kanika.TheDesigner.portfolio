@@ -597,12 +597,11 @@
             '<div class="hero-id-stage" id="hero-id-stage">' +
               '<svg class="hero-id-rope" aria-hidden="true"><path id="hero-id-rope" /><path id="hero-id-core" /></svg>' +
               '<div class="hero-id-rig" id="hero-id-rig" tabindex="0" role="button" aria-label="Kanika\u2019s ID card. Press Enter to flip it.">' +
-                '<img class="hero-id-hook" src="assets/kanika-id-card.png" alt="" draggable="false" />' +
+                '<img class="hero-id-hook" src="assets/kanika-id-clean.png" alt="" draggable="false" />' +
                 '<div class="hero-id-flip">' +
                   '<div class="hero-id-front">' +
-                    '<img src="assets/kanika-id-card.png" alt="Kanika Chitkara Design School ID Card" draggable="false" />' +
-                    '<span class="hero-id-roll-mask" aria-hidden="true"></span>' +
-                  '</div>' +
+                    '<img src="assets/kanika-id-clean.png" alt="Kanika Chitkara Design School ID Card" draggable="false" />' +
+                                      '</div>' +
                   '<div class="hero-id-back">' +
                     '<b>Great taste builds better products.</b>' +
                     '<span>UX/UI design, and hands-on AI experiments.</span>' +

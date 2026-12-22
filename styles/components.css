@@ -10015,20 +10015,27 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
 /* ===== HERO INTERACTIVE ID CARD (REF: kanika-hero.html) ===== */
 .hero-open-canvas {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+  grid-template-columns: 1.35fr 1fr;
   align-items: center;
-  gap: 24px 40px;
+  padding: 0 8vw;
+  min-height: 100vh;
+  gap: 0 28px;
   position: relative;
 }
 
 .hero-id-copy {
   position: relative;
   z-index: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .hero-id-stage {
   position: relative;
-  min-height: clamp(460px, 68vh, 620px);
+  min-height: 100vh;
+  margin-top: -64px;
   align-self: stretch;
   z-index: 3;
 }
@@ -10067,7 +10074,7 @@ html[data-theme="dark"] #hero-id-core {
   position: absolute;
   top: 0;
   left: 0;
-  width: min(34vh, 250px);
+  width: min(30vh, 320px);
   transform-origin: 50% 0;
   touch-action: none;
   cursor: grab;
@@ -10157,14 +10164,14 @@ html[data-theme="dark"] #hero-id-core {
 
 .hero-id-hint {
   position: absolute;
-  bottom: 8px;
+  bottom: 72px;
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: var(--color-ink-muted);
-  z-index: 1;
+  z-index: 4;
 }
 
 .hero-id-snd-btn {
