@@ -10013,12 +10013,14 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
 }
 
 /* ===== HERO INTERACTIVE ID CARD (LANYARD + FLIP + SOUND) ===== */
+.hero-section,
 .hero-open-canvas {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
   position: relative;
+  overflow: visible;
 }
 
 .hero-id-copy {
@@ -10038,16 +10040,17 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
   padding-bottom: 8px;
   user-select: none;
   z-index: 3;
+  overflow: visible;
 }
 
 .hero-id-rope {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
   overflow: visible;
 }
 
