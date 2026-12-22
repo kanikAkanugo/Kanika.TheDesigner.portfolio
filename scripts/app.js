@@ -2451,8 +2451,7 @@
       else if (e.key === "ArrowLeft") stepStory(-1);
     }
 
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
-    shotEl.addEventListener("pointerdown", function () { setPaused(true); });
+        shotEl.addEventListener("pointerdown", function () { setPaused(true); });
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);
     window.addEventListener("keydown", onKeyDown);
@@ -2463,11 +2462,11 @@
     modal.addEventListener("click", function (e) { if (e.target === modal) closeStory(); });
 
     activeBtsCleanup = function () {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
+      stopAutoPlay();
+      if (scrollRaf) {
+        window.cancelAnimationFrame(scrollRaf);
+        scrollRaf = null;
       }
-      window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
       window.removeEventListener("keydown", onKeyDown);
