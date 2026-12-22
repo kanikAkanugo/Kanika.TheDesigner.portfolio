@@ -1972,7 +1972,7 @@
           '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
           '<header class="bts-events-head">' +
             '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">✸</span></h1>' +
-            '<p class="bts-events-sub">Scroll or drag the handle to travel through time. Click to read the story.</p>' +
+            '<p class="bts-events-sub">Scroll or drag the handle to travel through time.</p>' +
           '</header>' +
         '</div>' +
         '<div class="bts-tm-scroll" id="bts-tm-scroll">' +
