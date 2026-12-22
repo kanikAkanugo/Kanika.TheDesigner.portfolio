@@ -1859,8 +1859,19 @@
         y: "2024",
         tilt: 2.8,
         pal: ["#15171c", "#ff7e67", "#ffe3dc", "#ff583b"],
-        image: "",
+        images: [
+          "assets/bts-discovering-1.jpg",
+          "assets/bts-discovering-2.jpg",
+          "assets/bts-discovering-3.jpg"
+        ],
+        imgPos: [
+          "50% 45%",
+          "50% 8%",
+          "36% 42%"
+        ],
         s: [
+          "In 12th, I discovered UX/UI design. In 2024, I joined Chitkara University for a B.Des in UX/UI design and learned design principles and fundamentals.",
+          "In 12th, I discovered UX/UI design. In 2024, I joined Chitkara University for a B.Des in UX/UI design and learned design principles and fundamentals.",
           "In 12th, I discovered UX/UI design. In 2024, I joined Chitkara University for a B.Des in UX/UI design and learned design principles and fundamentals."
         ]
       },
@@ -1879,8 +1890,12 @@
     ];
 
     events.forEach(function (ev) {
-      var imgSrc = ev.image && ev.image.trim() ? ev.image.trim() : renderBtsArtSvg(ev);
-      ev.imgs = ev.s.map(function () { return imgSrc; });
+      if (Array.isArray(ev.images) && ev.images.length) {
+        ev.imgs = ev.images.slice();
+      } else {
+        var imgSrc = ev.image && ev.image.trim() ? ev.image.trim() : renderBtsArtSvg(ev);
+        ev.imgs = ev.s.map(function () { return imgSrc; });
+      }
     });
 
     var dividerHtml =
@@ -2030,16 +2045,19 @@
         ? ev.label + " · " + ev.t + " (" + (curSlide + 1) + "/" + ev.s.length + ")"
         : ev.label + " · " + ev.t;
 
+      var pos = (ev.imgPos && ev.imgPos[curSlide]) || "center center";
       if (animate && !reduceMotion.matches) {
         mi.classList.add("swap");
         setTimeout(function () {
           mi.src = ev.imgs[curSlide];
-          mi.alt = ev.t + " — preview";
+          mi.style.objectPosition = pos;
+          mi.alt = ev.t + " — frame " + (curSlide + 1);
           window.requestAnimationFrame(function () { mi.classList.remove("swap"); });
         }, 120);
       } else {
         mi.src = ev.imgs[curSlide];
-        mi.alt = ev.t + " — preview";
+        mi.style.objectPosition = pos;
+        mi.alt = ev.t + " — frame " + (curSlide + 1);
       }
 
       mc.innerHTML = "<small>" + escapeHtml(ev.role.toUpperCase()) + " · " + escapeHtml(String(ev.y)) + "</small>" + escapeHtml(ev.s[curSlide]);
