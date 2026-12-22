@@ -10017,10 +10017,11 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
   width: 100% !important;
   max-width: none !important;
   height: 100svh;
-  min-height: 640px;
+  min-height: max(640px, 100svh);
   padding: 0 !important;
   margin: 0 !important;
-  overflow: visible;
+  overflow: clip !important;
+  isolation: isolate;
   position: relative;
 }
 
@@ -10119,8 +10120,8 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
 
 .hero-id-stage {
   position: relative;
-  flex: 0 0 min(33vh, 380px);
-  width: min(33vh, 380px);
+  flex: 0 0 min(28vh, 340px);
+  width: min(28vh, 340px);
   height: 100%;
   margin: 0;
   padding: 0;
@@ -10163,7 +10164,7 @@ html[data-theme="dark"] #hero-id-core {
   position: absolute;
   top: 0;
   left: 0;
-  width: min(33vh, 380px);
+  width: min(28vh, 340px);
   transform-origin: 50% 0;
   touch-action: none;
   cursor: grab;
@@ -10327,7 +10328,6 @@ html[data-theme="dark"] #hero-id-core {
 
 /* Ensure strap is never clipped and stays below nav/theme toggle */
 .portfolio-main,
-.hero-section,
 .hero-open-canvas,
 .hero-id-stage,
 .hero-id-rope {
@@ -10338,155 +10338,4 @@ html[data-theme="dark"] #hero-id-core {
 
 .top-nav-wrap {
   z-index: 100 !important;
-}
-
-/* ===== HERO LEFT ALIGNMENT, ONE-LINE CAPTION & CUTE SOUND PILL ===== */
-:root {
-  --page-side-pad: 24px;
-}
-
-.top-nav-wrap {
-  padding-left: var(--page-side-pad) !important;
-  padding-right: var(--page-side-pad) !important;
-  max-width: none !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.hero-open-canvas {
-  padding-left: var(--page-side-pad) !important;
-  padding-right: var(--page-side-pad) !important;
-  max-width: none !important;
-  width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  box-sizing: border-box !important;
-}
-
-.hero-id-copy,
-.hero-id-copy > *,
-.hero-id-copy .hero-editorial-title,
-.hero-id-copy .hero-role-statement,
-.hero-id-copy .hero-editorial-sub,
-.hero-id-copy .hero-actions {
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-}
-
-.hero-id-stage {
-  padding-bottom: 104px;
-  box-sizing: border-box;
-}
-
-.hero-id-hint {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  margin: 0;
-  z-index: 4;
-}
-
-@media (max-width: 900px) {
-  .hero-id-hint {
-    white-space: normal;
-    width: 100%;
-    left: 0;
-    transform: none;
-  }
-}
-
-.hero-id-snd-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 0;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: #FFF1ED;
-  border: 1.5px solid var(--color-primary);
-  color: var(--color-primary);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  box-shadow: 0 4px 0 rgba(222, 61, 31, 0.25);
-  cursor: pointer;
-  transition: transform 0.16s var(--ease-apple), box-shadow 0.16s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.hero-id-snd-btn .snd-star {
-  display: inline-block;
-  transition: transform 0.24s var(--ease-apple);
-}
-
-.hero-id-snd-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 rgba(222, 61, 31, 0.22);
-}
-
-.hero-id-snd-btn:hover .snd-star {
-  transform: rotate(45deg);
-}
-
-.hero-id-snd-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 rgba(222, 61, 31, 0.25);
-}
-
-.hero-id-snd-btn:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-}
-
-.hero-id-snd-btn.is-muted {
-  background: #f2f2f4;
-  border-color: #9ca3af;
-  color: #6b7280;
-  box-shadow: 0 4px 0 rgba(107, 114, 128, 0.2);
-}
-
-html[data-theme="dark"] .hero-id-snd-btn {
-  background: rgba(255, 88, 59, 0.16);
-  color: #ff8c77;
-  border-color: #ff6b52;
-  box-shadow: 0 4px 0 rgba(255, 88, 59, 0.28);
-}
-
-html[data-theme="dark"] .hero-id-snd-btn.is-muted {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #a1a1aa;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-id-snd-btn,
-  .hero-id-snd-btn .snd-star {
-    transition: none !important;
-  }
-  .hero-id-snd-btn:hover,
-  .hero-id-snd-btn:active {
-    transform: none;
-  }
-}
-
-/* Keep hero ID card unclipped and Meet The Designer background transparent */
-.hero-section {
-  overflow: visible !important;
-  clip-path: none !important;
-}
-
-.meet-grid {
-  position: relative;
-  z-index: 5;
-  background: transparent;
 }

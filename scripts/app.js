@@ -1346,7 +1346,7 @@
           var f = 120 * (l - L + 15);
           vx += (-f * x / l - 1.6 * vx) * d;
           vy += (1800 - f * y / l - 5 * vy) * d;
-          x += vx * d; y += vy * d;
+          x += vx * d; y = Math.min(Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24), y + vy * d);
         }
         var aim = -Math.atan2(x, y + 200), ow = w;
         w += ((aim - rot) * 70 - w * 5) * d;
@@ -1398,7 +1398,8 @@
           return;
         }
         var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
-        var nx = drag.x + dx, ny = Math.max(10, Math.min(window.innerHeight - 60, drag.y + dy));
+        var nx = drag.x + dx, var maxY = Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24);
+        ny = Math.max(10, Math.min(maxY, drag.y + dy));
         vx = (nx - x) * 25; vy = (ny - y) * 25; x = nx; y = ny;
         drag.m = Math.max(drag.m, Math.hypot(dx, dy));
         if (Math.hypot(e.movementX, e.movementY) > 9) jingle(0.7);
