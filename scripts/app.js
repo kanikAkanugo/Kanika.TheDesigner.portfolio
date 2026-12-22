@@ -3302,19 +3302,32 @@
       '<section class="craft-bento-wrap" aria-label="Kanika Studio Bento">' +
         '<a class="case-back-link craft-back-link" href="#/">← Back to Portfolio</a>' +
         '<div class="craft-bento-board craft-bento-redesign">' +
-          '<!-- 1. Left Full-Height Mindmap Card (~60% width) -->' +
-          '<section class="craft-tile craft-tile--mindmap" id="craft-mindmap-tile" aria-label="Kanika creative world and project thumbnails">' +
-            '<svg class="craft-mindmap-svg" id="craft-mindmap-svg" aria-hidden="true"></svg>' +
-            '<div class="craft-mm-thumb" data-mm="0" style="left:4%;top:6%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-drawing-to-canva.jpg" alt="Drawing to Canva" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="1" style="left:24%;top:5%;width:13%;aspect-ratio:4/5;"><img src="assets/bts-discovering-1.jpg" alt="Discovering UX/UI" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="2" style="left:46%;top:6%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-now-next-book.jpg" alt="Design Decisions book" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="3" style="left:70%;top:7%;width:15%;aspect-ratio:4/3;"><img src="assets/bts-now-next-ipad.jpg" alt="AI design exploration" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="4" style="left:11%;top:27%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-learning-1.jpg" alt="Learning the craft" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="5" style="left:32%;top:29%;width:15%;aspect-ratio:4/3;"><img src="assets/bts-field-1.jpg" alt="Field research presentation" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="6" style="left:6%;top:52%;width:15%;aspect-ratio:4/3;"><img src="assets/bts-field-2.jpg" alt="User research session" /></div>' +
-            '<div class="craft-mm-thumb" data-mm="7" style="left:18%;top:74%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-learning-2.jpg" alt="Studio work" /></div>' +
-            '<div class="craft-mindmap-person" id="craft-mindmap-person">' +
-              '<img src="assets/kanika-portrait.jpg" alt="Kanika Kanugo" />' +
+          '<!-- 1. Left Full-Height Interactive Drops Deck (~60% width) -->' +
+          '<section class="craft-tile craft-tile--drops" id="craft-mindmap-tile" aria-label="Interactive creative collection">' +
+            '<div class="craft-drops-head">' +
+              '<span class="craft-drops-eyebrow"><span style="color:var(--color-primary);" aria-hidden="true">✸</span> Studio</span>' +
+              '<h2 class="craft-drops-title">Behind the work.<br/>Moments in progress.</h2>' +
+              '<div class="craft-drops-actions">' +
+                '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
+                '<a class="craft-drops-btn craft-drops-btn--ghost" href="#/bts">My story</a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="craft-drops-stage" id="craft-drops-stage" role="listbox" aria-label="Studio snapshots">' +
+              [
+                { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva" },
+                { src: "assets/bts-learning-1.jpg", label: "Learning the Craft" },
+                { src: "assets/bts-field-2.jpg", label: "User Research" },
+                { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI" },
+                { src: "assets/bts-field-1.jpg", label: "Field Research" },
+                { src: "assets/bts-now-next-book.jpg", label: "Design Decisions" },
+                { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration" }
+              ].map(function (it, idx) {
+                return (
+                  '<button type="button" role="option" class="craft-drop-card" data-drop-idx="' + idx + '" aria-label="' + escapeHtml(it.label) + '">' +
+                    '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
+                  '</button>'
+                );
+              }).join("") +
             '</div>' +
           '</section>' +
 
@@ -3417,6 +3430,37 @@
     window.requestAnimationFrame(drawMindmapLines);
     setTimeout(drawMindmapLines, 180);
     window.addEventListener("resize", drawMindmapLines);
+    (function initDropsDeck() {
+      var stage = document.getElementById("craft-drops-stage");
+      if (!stage) return;
+      var cards = Array.prototype.slice.call(stage.querySelectorAll(".craft-drop-card"));
+      if (!cards.length) return;
+      var active = Math.floor(cards.length / 2);
+      function layoutDrops() {
+        cards.forEach(function (card, i) {
+          var offset = i - active;
+          var abs = Math.abs(offset);
+          var x = offset * 18;
+          var scale = Math.max(0.58, 1 - abs * 0.13);
+          var y = abs * 14;
+          var z = 20 - abs;
+          var opacity = abs > 3 ? 0 : Math.max(0.42, 1 - abs * 0.16);
+          card.style.zIndex = String(z);
+          card.style.opacity = String(opacity);
+          card.style.transform = "translate(-50%, 0) translateX(" + x + "%) translateY(" + y + "px) scale(" + scale.toFixed(3) + ")";
+          card.classList.toggle("is-active", i === active);
+          card.setAttribute("aria-selected", i === active ? "true" : "false");
+        });
+      }
+      cards.forEach(function (card, i) {
+        card.addEventListener("click", function () { active = i; layoutDrops(); });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); active = (active + 1) % cards.length; layoutDrops(); cards[active].focus(); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); active = (active - 1 + cards.length) % cards.length; layoutDrops(); cards[active].focus(); }
+        });
+      });
+      layoutDrops();
+    })();
     var clockEl = document.getElementById("craft-clock-time");
     var dateEl = document.getElementById("craft-clock-date");
     var clockTimer = window.setInterval(function () {
