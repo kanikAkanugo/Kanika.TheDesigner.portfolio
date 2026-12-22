@@ -1393,10 +1393,7 @@
       });
 
       r.addEventListener("pointermove", function (e) {
-        if (!drag) {
-          if (!calm && e.pointerType === "mouse") vx += e.movementX * 4;
-          return;
-        }
+        if (!drag) return;
         var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
         var nx = drag.x + dx; var maxY = Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24);
         var ny = Math.max(10, Math.min(maxY, drag.y + dy));

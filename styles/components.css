@@ -10166,7 +10166,7 @@ html[data-theme="dark"] #hero-id-core {
   left: 0;
   width: min(28vh, 340px);
   transform-origin: 50% 0;
-  touch-action: none;
+  touch-action: pan-y;
   cursor: grab;
   z-index: 3;
   user-select: none;
