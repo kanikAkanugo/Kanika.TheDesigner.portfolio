@@ -2821,12 +2821,10 @@
   // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
   var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ";
   var CRAFT_PLAYLIST = [
-    { title: "Night Drive", artist: "Track Artist 01", cover: "", youtubeId: "" },
-    { title: "Late Coffee", artist: "Track Artist 02", cover: "", youtubeId: "" },
-    { title: "Quiet Hours", artist: "Track Artist 03", cover: "", youtubeId: "" },
-    { title: "Sunday Sketch", artist: "Track Artist 04", cover: "", youtubeId: "" },
-    { title: "Coral Sunset", artist: "Track Artist 05", cover: "", youtubeId: "" },
-    { title: "Final Draft", artist: "Track Artist 06", cover: "", youtubeId: "" }
+    { title: "Moonroof", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/moonroof/1760569302" },
+    { title: "Straight Up", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/straight-up/6814002652" },
+    { title: "Star Girl", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/star-girl/6770745759" },
+    { title: "Itz a Hustle", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/itz-a-hustle/1585816943" }
   ];
 
   function renderVinylCoverPlaceholderSvg(track, idx) {
@@ -3107,8 +3105,32 @@
                 '<a class="craft-vinyl-apple-icon" href="' + escapeHtml(APPLE_MUSIC_PLAYLIST_URL) + '" target="_blank" rel="noopener" aria-label="Open full playlist on Apple Music" title="Apple Music">↗</a>' +
               '</span>' +
             '</div>' +
-            '<div class="craft-vinyl-tall-body" style="padding:0;flex:1;min-height:0;">' +
-              '<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" style="width:100%;height:100%;min-height:240px;border:0;border-radius:12px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ" title="Kanika Apple Music Playlist"></iframe>' +
+            '<div class="craft-vinyl-tall-body">' +
+              '<div class="craft-vinyl-stage">' +
+                '<button type="button" class="craft-vinyl-disc-btn" id="craft-vinyl-disc-btn" aria-label="Play or pause current track">' +
+                  '<span class="craft-vinyl-disc" id="craft-vinyl-disc">' +
+                    '<span class="craft-vinyl-sheen" aria-hidden="true"></span>' +
+                    '<span class="craft-vinyl-label">' +
+                      '<img class="craft-vinyl-cover" id="craft-vinyl-cover" src="' + renderVinylCoverPlaceholderSvg(CRAFT_PLAYLIST[0], 0) + '" alt="' + escapeHtml(CRAFT_PLAYLIST[0].title) + '" />' +
+                    '</span>' +
+                    '<span class="craft-vinyl-hole" aria-hidden="true"></span>' +
+                  '</span>' +
+                '</button>' +
+                '<span class="craft-vinyl-arm" id="craft-vinyl-arm" aria-hidden="true">' +
+                  '<span class="craft-vinyl-arm-pivot"></span>' +
+                  '<span class="craft-vinyl-arm-rod"></span>' +
+                  '<span class="craft-vinyl-arm-head"></span>' +
+                '</span>' +
+              '</div>' +
+              '<div class="craft-vinyl-meta">' +
+                '<strong class="craft-vinyl-title" id="craft-vinyl-title">' + escapeHtml(CRAFT_PLAYLIST[0].title) + '</strong>' +
+                '<span class="craft-vinyl-artist" id="craft-vinyl-artist">' + escapeHtml(CRAFT_PLAYLIST[0].artist) + '</span>' +
+              '</div>' +
+              '<input type="range" class="craft-vinyl-progress" id="craft-vinyl-progress" min="0" max="100" value="0" step="0.5" aria-label="Track progress" />' +
+              '<div class="craft-vinyl-controls">' +
+                '<button type="button" class="craft-vinyl-btn craft-vinyl-btn--play" id="craft-vinyl-play" aria-label="Play">▶</button>' +
+                '<button type="button" class="craft-vinyl-btn" id="craft-vinyl-next" aria-label="Next track">Next →</button>' +
+              '</div>' +
             '</div>' +
             '<div class="craft-yt-hidden" id="craft-yt-player" aria-hidden="true"></div>' +
           '</section>' +
