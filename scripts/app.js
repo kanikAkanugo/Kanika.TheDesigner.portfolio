@@ -2819,7 +2819,7 @@
   ];
 
   // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
-  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/";
+  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ";
   var CRAFT_PLAYLIST = [
     { title: "Night Drive", artist: "Track Artist 01", cover: "", youtubeId: "" },
     { title: "Late Coffee", artist: "Track Artist 02", cover: "", youtubeId: "" },
