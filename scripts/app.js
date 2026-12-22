@@ -1358,7 +1358,8 @@
         var k = W * 1188 / 580 * 0.109;
         var ux = -Math.sin(rot), uy = Math.cos(rot);
         var ex = c + x + ux * k, ey = y + uy * k;
-        var path = "M" + c + " -20 C" + c + " " + (y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
+        var startY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+        var path = "M" + c + " " + startY.toFixed(1) + " C" + c + " " + (startY * 0.4 + y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
         rope.setAttribute("d", path);
         core.setAttribute("d", path);
         rope.style.strokeWidth = (W * 0.14).toFixed(1);
