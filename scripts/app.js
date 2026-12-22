@@ -1835,8 +1835,22 @@
         y: "2026",
         tilt: 2.4,
         pal: ["#1b1e26", "#ff7e67", "#fdfdfd", "#ff583b"],
-        image: "",
+        images: [
+          "assets/bts-field-1.jpg",
+          "assets/bts-field-2.jpg",
+          "assets/bts-field-3.jpg",
+          "assets/bts-field-video.mp4"
+        ],
+        imgPos: [
+          "68% 45%",
+          "42% 45%",
+          "45% 65%",
+          "50% 50%"
+        ],
         s: [
+          "I worked on many projects, ran primary and field research, and spoke with real users. I also completed multiple design and AI certifications to keep evolving as a designer.",
+          "I worked on many projects, ran primary and field research, and spoke with real users. I also completed multiple design and AI certifications to keep evolving as a designer.",
+          "I worked on many projects, ran primary and field research, and spoke with real users. I also completed multiple design and AI certifications to keep evolving as a designer.",
           "I worked on many projects, ran primary and field research, and spoke with real users. I also completed multiple design and AI certifications to keep evolving as a designer."
         ]
       },
