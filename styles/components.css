@@ -10437,15 +10437,15 @@ html[data-theme="dark"] #hero-id-core {
 }
 
 .hero-id-rig {
-  width: min(29vh, 290px) !important;
+  width: min(25vh, 240px) !important;
 }
 
 .hero-id-hint {
   position: absolute !important;
-  bottom: 24px !important;
+  bottom: 12px !important;
   left: 0 !important;
   right: 0 !important;
-  padding-bottom: 44px;
+  padding-bottom: 0 !important;
   text-align: center;
 }
 
