@@ -10478,3 +10478,15 @@ html[data-theme="dark"] .hero-id-snd-btn.is-muted {
     transform: none;
   }
 }
+
+/* Prevent hero ID card from spilling into Meet The Designer while keeping strap above nav */
+.hero-section {
+  overflow: visible !important;
+  clip-path: inset(-200px -100vw 0px -100vw) !important;
+}
+
+.meet-grid {
+  position: relative;
+  z-index: 5;
+  background: var(--color-bg);
+}
