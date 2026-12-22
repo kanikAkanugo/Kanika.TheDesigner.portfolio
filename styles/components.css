@@ -5469,7 +5469,7 @@ body.is-bts-page {
   max-width: var(--container-max);
   min-height: calc(100dvh - 64px);
   margin: 0 auto;
-  padding: clamp(16px, 2.6vh, 32px) 24px clamp(64px, 8vh, 96px);
+  padding: clamp(8px, 1.4vh, 18px) 24px clamp(16px, 2.4vh, 28px);
   display: flex;
   flex-direction: column;
   overflow-x: clip;
@@ -5477,14 +5477,14 @@ body.is-bts-page {
 
 .bts-events-wrap .case-back-link {
   align-self: flex-start;
-  margin-bottom: clamp(10px, 1.8vh, 20px);
+  margin-bottom: clamp(4px, 0.8vh, 10px);
 }
 
 .bts-events-head {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 16px 20px;
-  margin-bottom: clamp(24px, 4vh, 42px);
+  gap: 12px 20px;
+  margin-bottom: clamp(10px, 1.8vh, 20px);
   animation: sayhiFadeUp 0.35s var(--ease-apple) both;
 }
 
@@ -5519,7 +5519,7 @@ body.is-bts-page {
 .bts-events-list {
   list-style: none;
   margin: 0;
-  padding: 20px 0 0;
+  padding: 10px 0 0;
   width: 100%;
   max-width: 760px;
   display: flex;
@@ -5647,7 +5647,7 @@ body.is-bts-page {
 }
 
 .bts-events-list li.bts-story-divider {
-  padding: 6px 0 18px;
+  padding: 2px 0 8px;
 }
 
 .bts-story-divider-label {
@@ -5658,7 +5658,7 @@ body.is-bts-page {
   letter-spacing: 0.04em;
   color: var(--color-ink-muted);
   white-space: nowrap;
-  padding: 2px 0;
+  padding: 0;
 }
 
 .bts-ev-row {
@@ -5666,7 +5666,7 @@ body.is-bts-page {
   appearance: none;
   background: transparent;
   border: 0;
-  margin: 0 0 28px;
+  margin: 0 0 12px;
   font: inherit;
   color: inherit;
   text-align: left;
@@ -5675,7 +5675,7 @@ body.is-bts-page {
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding: 0 0 4px;
+  padding: 0 0 2px;
   cursor: pointer;
   transition: opacity 0.24s var(--ease-apple), border-color 0.24s ease, background-color 0.24s ease;
 }
@@ -5685,8 +5685,8 @@ body.is-bts-page {
 }
 
 .bts-ev-row--pinned {
-  margin-bottom: 10px;
-  padding: 18px 20px;
+  margin-bottom: 6px;
+  padding: 12px 16px;
   border-radius: 16px;
   background: rgba(255, 88, 59, 0.06);
   border: 1.5px solid var(--color-primary);
@@ -5762,15 +5762,15 @@ html[data-theme="dark"] .bts-ev-row--pinned {
 }
 
 .bts-ev-role {
-  margin-top: 8px;
+  margin-top: 5px;
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: var(--radius-pill);
   background: rgba(17, 17, 17, 0.06);
   border: 1px solid var(--color-border-subtle);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--color-ink-muted);
 }
@@ -5781,16 +5781,16 @@ html[data-theme="dark"] .bts-ev-role {
 }
 
 .bts-ev-thumbs {
-  margin-top: 14px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .bts-ev-thumb {
-  width: 54px;
-  height: 54px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   background: #ffffff;
   border: 1px solid var(--color-border-strong);
