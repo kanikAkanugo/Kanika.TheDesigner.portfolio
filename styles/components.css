@@ -9098,13 +9098,18 @@ html[data-theme="dark"] .bts-tm-role {
   position: absolute;
   margin: 0;
   width: clamp(148px, 16vw, 200px);
-  background: #ffffff;
+  background: var(--color-surface, #ffffff);
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 6px;
-  padding: 8px 8px 28px;
+  padding: 8px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
   transition: transform 0.35s var(--ease-apple), opacity 0.35s ease;
   animation: btsTmJiggle 3.8s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .bts-tm-pol {
+  background: var(--color-surface, #17171a);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .bts-tm-pol-img {
@@ -9421,7 +9426,7 @@ html[data-theme="dark"] .bts-tm-role {
     left: auto !important;
     right: auto !important;
     width: 96px !important;
-    padding: 4px 4px 18px;
+    padding: 4px;
   }
   .bts-tm-pol figcaption { font-size: 8px; bottom: 4px; }
   .bts-tm-stop-word { display: none; }

@@ -1988,7 +1988,6 @@
                   '</button>' +
                   '<div class="bts-tm-role-row" id="bts-tm-role-row"></div>' +
                   '<p class="bts-tm-story" id="bts-tm-story"></p>' +
-                  '<button type="button" class="bts-tm-read" id="bts-tm-read">Read story →</button>' +
                 '</div>' +
                 '<div class="bts-tm-right" id="bts-tm-polaroids" role="button" tabindex="0" aria-label="Open chapter photos and story"></div>' +
               '</div>' +
@@ -2039,7 +2038,6 @@
     var titleEl = document.getElementById("bts-tm-title");
     var roleRowEl = document.getElementById("bts-tm-role-row");
     var storyEl = document.getElementById("bts-tm-story");
-    var readBtn = document.getElementById("bts-tm-read");
     var polaroidsEl = document.getElementById("bts-tm-polaroids");
     var trackEl = document.getElementById("bts-tm-track");
     var trackSolid = document.getElementById("bts-tm-track-solid");
@@ -2123,7 +2121,6 @@
         return (
           '<figure class="bts-tm-pol bts-tm-pol--' + i + '">' +
             '<div class="bts-tm-pol-img"><img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(p.pos) + ';" /></div>' +
-            '<figcaption>' + escapeHtml(p.cap) + '</figcaption>' +
           '</figure>'
         );
       }).join("");
@@ -2270,7 +2267,6 @@
     }
 
     titleBtn.addEventListener("click", function () { openCurrent(titleBtn); });
-    readBtn.addEventListener("click", function () { openCurrent(readBtn); });
     polaroidsEl.addEventListener("click", function () { openCurrent(polaroidsEl); });
     polaroidsEl.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
