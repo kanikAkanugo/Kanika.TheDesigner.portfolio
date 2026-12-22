@@ -10375,8 +10375,8 @@ html[data-theme="dark"] .print-id-intro {
 
 .print-id-chute {
   position: relative;
-  width: clamp(160px, 24vh, 210px);
-  aspect-ratio: 1 / 1.42;
+  width: clamp(170px, 24vh, 215px);
+  aspect-ratio: 580 / 1188;
   margin-top: -6px;
   overflow: hidden;
   z-index: 3;
@@ -10404,7 +10404,7 @@ html[data-theme="dark"] .print-id-intro {
 @keyframes printScanDown {
   0% { transform: translateY(0); opacity: 0.9; }
   88% { opacity: 1; }
-  100% { transform: translateY(290px); opacity: 0; }
+  100% { transform: translateY(420px); opacity: 0; }
 }
 
 .print-id-controls {
