@@ -2255,6 +2255,23 @@
       if (!scrollRaf) scrollRaf = window.requestAnimationFrame(onScrollTick);
     }, { passive: true });
 
+    var wheelLock = false;
+    stageEl.addEventListener("wheel", function (e) {
+      if (modal && modal.classList.contains("open")) return;
+      var dy = e.deltaY;
+      if (Math.abs(dy) < 12) return;
+      var step = dy > 0 ? (SCROLL_TRAVELS_BACK ? -1 : 1) : (SCROLL_TRAVELS_BACK ? 1 : -1);
+      var targetIdx = curStopIdx + step;
+      if (targetIdx < 0 || targetIdx >= stopCount) return; // let page scroll normally past ends
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      stopAutoPlay();
+      renderChapter(targetIdx, false);
+      scrollToStop(targetIdx, false);
+      setTimeout(function () { wheelLock = false; }, 380);
+    }, { passive: false });
+
     if (rewindBtn) {
       rewindBtn.addEventListener("click", function () {
         stopAutoPlay();
