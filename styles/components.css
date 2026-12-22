@@ -10186,12 +10186,14 @@ html[data-theme="dark"] #hero-id-core {
   display: block;
   width: 100%;
   pointer-events: none;
-  filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.07));
+  filter: none;
+  box-shadow: none;
 }
 
 .hero-id-hook {
   clip-path: inset(10.1% 0 68% 0);
   filter: none !important;
+  box-shadow: none !important;
 }
 
 .hero-id-flip {
@@ -10231,7 +10233,7 @@ html[data-theme="dark"] #hero-id-core {
   justify-content: space-between;
   font-size: 13px;
   line-height: 1.45;
-  box-shadow: 0 28px 40px rgba(0, 0, 0, 0.07);
+  box-shadow: none;
 }
 
 .hero-id-back b {
