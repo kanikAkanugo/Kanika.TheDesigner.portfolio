@@ -10548,9 +10548,12 @@ body.is-print-intro-locked {
 
 /* ===== MOBILE UX & SAFE-AREA POLISH (320px–1024px, desktop unchanged) ===== */
 html,
-body,
-.portfolio-main {
+body {
   overflow-x: clip;
+}
+
+.portfolio-main {
+  overflow: visible !important;
 }
 
 @supports (padding: max(0px)) {
