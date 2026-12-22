@@ -1927,82 +1927,101 @@
     var SCROLL_TRAVELS_BACK = true;
     var stops = events.slice().reverse(); // oldest first: 01, 02, 03, 04, Now → Next
     var stopCount = stops.length;
+    var AUTO_PLAY_MS = 5000;
 
-    function getShortStopWord(title) {
-      if (!title) return "";
-      if (title.indexOf("Design Engineer") >= 0) return "AI Eng.";
-      if (title.indexOf("Field Research") >= 0) return "Research";
-      if (title.indexOf("Learning") >= 0) return "Craft";
-      if (title.indexOf("Discovering") >= 0) return "UX/UI";
-      if (title.indexOf("Drawing") >= 0) return "Canva";
-      return title.split(" ")[0];
-    }
-
-    function getStopYearLabel(ev) {
-      if (ev.pinned) return "Now → Next";
+    function formatDisplayYear(ev) {
+      if (ev.pinned) return "2026\u20132027";
       return String(ev.y);
     }
 
-    function getPolaroidsForEvent(ev) {
-      var nonVideo = ev.imgs.filter(function (u) { return !/\.(mp4|webm|ogg)$/i.test(u); });
-      var fallback = nonVideo.length ? nonVideo[0] : renderBtsArtSvg(ev);
-      return [0, 1, 2].map(function (idx) {
-        var src = nonVideo[idx] || fallback;
-        var origIdx = ev.imgs.indexOf(src);
-        var pos = (ev.imgPos && origIdx >= 0 && ev.imgPos[origIdx]) || "50% 50%";
-        return { src: src, pos: pos, cap: ev.role + " · " + ev.y };
+    function formatNavYear(ev) {
+      if (ev.pinned) return "2026\u201327";
+      return String(ev.y);
+    }
+
+    function formatNavShortTitle(ev) {
+      if (ev.pinned) return "Design Engineer";
+      return ev.t;
+    }
+
+    function getMediaItems(ev) {
+      var list = ev.imgs.map(function (src, idx) {
+        var pos = (ev.imgPos && ev.imgPos[idx]) || "50% 50%";
+        var isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+        return { src: src, pos: pos, isVideo: isVideo, cap: ev.t };
+      });
+      var nonVideo = list.filter(function (m) { return !m.isVideo; });
+      var thumbFallback = nonVideo.length ? nonVideo[0].src : renderBtsArtSvg(ev);
+      var result = list.slice(0, 3);
+      while (result.length < 3) {
+        var src = nonVideo.length ? nonVideo[result.length % nonVideo.length].src : thumbFallback;
+        var pos = nonVideo.length ? nonVideo[result.length % nonVideo.length].pos : "50% 50%";
+        result.push({ src: src, pos: pos, isVideo: false, cap: ev.t });
+      }
+      return result.map(function (item) {
+        return {
+          src: item.src,
+          pos: item.pos,
+          isVideo: item.isVideo,
+          thumbSrc: item.isVideo ? thumbFallback : item.src,
+          cap: item.cap
+        };
       });
     }
 
-    var stopsHtml = stops.map(function (ev, sIdx) {
-      var isLast = sIdx === stopCount - 1;
-      var yrText = getStopYearLabel(ev);
-      var shortWord = ev.pinned ? "2027" : getShortStopWord(ev.t);
+    var segmentsHtml = stops.map(function (ev, sIdx) {
+      var starHtml = ev.pinned ? '<span class="bts-st-nav-star" aria-hidden="true">&#10035;</span>' : "";
       return (
-        '<button type="button" class="bts-tm-stop' + (isLast ? ' bts-tm-stop--future' : '') + '" data-stop-idx="' + sIdx + '" aria-label="Jump to ' + escapeHtml(ev.t) + '">' +
-          '<span class="bts-tm-stop-dot" aria-hidden="true"></span>' +
-          '<span class="bts-tm-stop-lbl"><span class="bts-tm-stop-yr">' + escapeHtml(yrText) + '</span> <span class="bts-tm-stop-word">' + escapeHtml(shortWord) + '</span></span>' +
+        '<button type="button" role="tab" class="bts-st-seg" id="bts-st-tab-' + sIdx + '" data-stop-idx="' + sIdx + '" aria-selected="false" aria-controls="bts-st-stage">' +
+          '<span class="bts-st-seg-yr">' + starHtml + escapeHtml(formatNavYear(ev)) + '</span>' +
+          '<span class="bts-st-seg-ttl">' + escapeHtml(formatNavShortTitle(ev)) + '</span>' +
+          '<span class="bts-st-seg-bar" aria-hidden="true"><i></i></span>' +
         '</button>'
       );
     }).join("");
 
     appRoot.innerHTML =
-      '<section class="bts-tm-page" aria-label="My personal story time machine">' +
-        '<div class="bts-tm-head-wrap">' +
-          '<a class="case-back-link" href="#/">← Back to Portfolio</a>' +
+      '<section class="bts-st-page" aria-label="My personal story time machine">' +
+        '<div class="bts-st-head-wrap">' +
+          '<a class="case-back-link" href="#/">&#8592; Back to Portfolio</a>' +
           '<header class="bts-events-head">' +
-            '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">✸</span></h1>' +
+            '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">&#10035;</span></h1>' +
             '<p class="bts-events-sub">Scroll or drag the handle to travel through time.</p>' +
           '</header>' +
         '</div>' +
-        '<div class="bts-tm-scroll" id="bts-tm-scroll">' +
-          '<div class="bts-tm-sticky">' +
-            '<div class="bts-tm-stage" id="bts-tm-stage">' +
-              '<div class="bts-tm-progress" aria-hidden="true"><i id="bts-tm-progress-fill"></i></div>' +
-              '<div class="bts-tm-body" id="bts-tm-body">' +
-                '<div class="bts-tm-left">' +
-                  '<div class="bts-tm-year" id="bts-tm-year" aria-hidden="true"></div>' +
-                  '<div class="bts-tm-kicker" id="bts-tm-kicker"></div>' +
-                  '<button type="button" class="bts-tm-title-btn" id="bts-tm-title-btn">' +
-                    '<span class="bts-tm-title" id="bts-tm-title"></span>' +
-                  '</button>' +
-                  '<div class="bts-tm-role-row" id="bts-tm-role-row"></div>' +
-                  '<p class="bts-tm-story" id="bts-tm-story"></p>' +
-                '</div>' +
-                '<div class="bts-tm-right" id="bts-tm-polaroids" role="button" tabindex="0" aria-label="Open chapter photos and story"></div>' +
-              '</div>' +
-              '<div class="bts-tm-bottom">' +
-                '<div class="bts-tm-scrubber" id="bts-tm-scrubber">' +
-                  '<div class="bts-tm-track" id="bts-tm-track">' +
-                    '<div class="bts-tm-track-solid" id="bts-tm-track-solid"></div>' +
-                    '<div class="bts-tm-track-dashed" id="bts-tm-track-dashed"></div>' +
-                    '<div class="bts-tm-stops">' + stopsHtml + '</div>' +
-                    '<div class="bts-tm-handle" id="bts-tm-handle" role="slider" tabindex="0" aria-label="Story timeline" aria-valuemin="0" aria-valuemax="' + (stopCount - 1) + '" aria-valuenow="' + (SCROLL_TRAVELS_BACK ? stopCount - 1 : 0) + '">' +
-                      '<span class="bts-tm-handle-halo" aria-hidden="true"></span>' +
-                      '<span class="bts-tm-handle-icon" aria-hidden="true">↔</span>' +
-                    '</div>' +
+        '<div class="bts-st-scroll" id="bts-st-scroll">' +
+          '<div class="bts-st-sticky">' +
+            '<div class="bts-st-frame" id="bts-st-stage" role="tabpanel" aria-live="polite">' +
+              '<div class="bts-st-top">' +
+                '<div class="bts-st-text-tile">' +
+                  '<div class="bts-st-year-wrap">' +
+                    '<div class="bts-st-year" id="bts-st-year"></div>' +
+                  '</div>' +
+                  '<div class="bts-st-text-bottom">' +
+                    '<h2 class="bts-st-title" id="bts-st-title"></h2>' +
+                    '<div class="bts-st-role" id="bts-st-role"></div>' +
+                    '<p class="bts-st-story" id="bts-st-story"></p>' +
+                    '<button type="button" class="bts-st-read-btn" id="bts-st-read-btn">Read the full story</button>' +
                   '</div>' +
                 '</div>' +
+                '<div class="bts-st-photo-tile" id="bts-st-photo-tile">' +
+                  '<img class="bts-st-photo-main" id="bts-st-photo-main" alt="" />' +
+                  '<video class="bts-st-video-main" id="bts-st-video-main" controls muted loop playsinline preload="metadata" style="display:none;"></video>' +
+                  '<span class="bts-st-cap-pill" id="bts-st-cap-pill"></span>' +
+                  '<div class="bts-st-rail" id="bts-st-rail" role="listbox" aria-label="Chapter photos"></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="bts-st-nav-tile">' +
+                '<div class="bts-st-controls">' +
+                  '<button type="button" class="bts-st-ctl bts-st-ctl--rewind" id="bts-st-rewind" aria-label="Rewind to earliest chapter">' +
+                    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg>' +
+                  '</button>' +
+                  '<button type="button" class="bts-st-ctl bts-st-ctl--play" id="bts-st-play" aria-label="Play story">' +
+                    '<svg class="bts-st-ico-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"/></svg>' +
+                    '<svg class="bts-st-ico-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="display:none;"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="bts-st-segs" id="bts-st-segs" role="tablist" aria-label="Story chapters">' + segmentsHtml + '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -2025,22 +2044,23 @@
         '</div>' +
       '</section>';
 
-    var scrollArea = document.getElementById("bts-tm-scroll");
-    var stageEl = document.getElementById("bts-tm-stage");
-    var progressFill = document.getElementById("bts-tm-progress-fill");
-    var yearEl = document.getElementById("bts-tm-year");
-    var kickerEl = document.getElementById("bts-tm-kicker");
-    var titleBtn = document.getElementById("bts-tm-title-btn");
-    var titleEl = document.getElementById("bts-tm-title");
-    var roleRowEl = document.getElementById("bts-tm-role-row");
-    var storyEl = document.getElementById("bts-tm-story");
-    var polaroidsEl = document.getElementById("bts-tm-polaroids");
-    var trackEl = document.getElementById("bts-tm-track");
-    var trackSolid = document.getElementById("bts-tm-track-solid");
-    var trackDashed = document.getElementById("bts-tm-track-dashed");
-    var handleEl = document.getElementById("bts-tm-handle");
-    var hintEl = document.getElementById("bts-tm-hint");
-    var stopBtns = Array.prototype.slice.call(document.querySelectorAll(".bts-tm-stop"));
+    var scrollArea = document.getElementById("bts-st-scroll");
+    var stageEl = document.getElementById("bts-st-stage");
+    var yearEl = document.getElementById("bts-st-year");
+    var titleEl = document.getElementById("bts-st-title");
+    var roleEl = document.getElementById("bts-st-role");
+    var storyEl = document.getElementById("bts-st-story");
+    var readBtn = document.getElementById("bts-st-read-btn");
+    var photoMain = document.getElementById("bts-st-photo-main");
+    var videoMain = document.getElementById("bts-st-video-main");
+    var capPill = document.getElementById("bts-st-cap-pill");
+    var railEl = document.getElementById("bts-st-rail");
+    var rewindBtn = document.getElementById("bts-st-rewind");
+    var playBtn = document.getElementById("bts-st-play");
+    var icoPlay = playBtn ? playBtn.querySelector(".bts-st-ico-play") : null;
+    var icoPause = playBtn ? playBtn.querySelector(".bts-st-ico-pause") : null;
+    var segsEl = document.getElementById("bts-st-segs");
+    var segBtns = Array.prototype.slice.call(document.querySelectorAll(".bts-st-seg"));
     var modal = document.getElementById("bts-story-modal");
     var barsEl = document.getElementById("bts-story-bars");
     var mt = document.getElementById("bts-story-title");
@@ -2051,16 +2071,15 @@
     var prevBtn = document.getElementById("bts-story-prev");
     var nextBtn = document.getElementById("bts-story-next");
     var shotEl = document.getElementById("bts-story-shot");
-    if (!scrollArea || !stageEl || !handleEl || !modal) return;
+    if (!scrollArea || !stageEl || !modal) return;
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     var curStopIdx = SCROLL_TRAVELS_BACK ? stopCount - 1 : 0;
-    var curPos = curStopIdx; // continuous 0..stopCount-1
-    var isDragging = false;
+    var curMediaIdx = 0;
+    var curMediaList = [];
+    var isPlaying = false;
+    var playTimer = null;
     var scrollRaf = null;
-    var settleTimer = null;
-    var hintIdleTimer = null;
-    var hasScrolledOnce = false;
     var curEvent = -1;
     var curSlide = 0;
     var openerBtn = null;
@@ -2069,71 +2088,104 @@
       return events.indexOf(stops[sIdx]);
     }
 
-    function updateScrubberUI(pos) {
-      var pct = stopCount > 1 ? (pos / (stopCount - 1)) * 100 : 0;
-      handleEl.style.left = pct + "%";
-      trackSolid.style.width = pct + "%";
-      trackDashed.style.left = pct + "%";
-      trackDashed.style.width = (100 - pct) + "%";
-      var nearest = Math.max(0, Math.min(stopCount - 1, Math.round(pos)));
-      stopBtns.forEach(function (btn, idx) {
-        btn.classList.toggle("is-past", idx < nearest);
-        btn.classList.toggle("is-active", idx === nearest);
+    function setMediaView(mIdx, animate) {
+      var item = curMediaList[mIdx];
+      if (!item) return;
+      curMediaIdx = mIdx;
+      var thumbs = railEl.querySelectorAll(".bts-st-thumb");
+      thumbs.forEach(function (t, i) {
+        t.classList.toggle("is-active", i === mIdx);
+        t.setAttribute("aria-selected", i === mIdx ? "true" : "false");
       });
-      var ev = stops[nearest];
-      handleEl.setAttribute("aria-valuenow", String(nearest));
-      handleEl.setAttribute("aria-valuetext", ev ? ev.t : "");
+      capPill.textContent = item.cap;
+
+      if (item.isVideo) {
+        photoMain.style.display = "none";
+        videoMain.style.display = "block";
+        videoMain.style.objectPosition = item.pos;
+        if (videoMain.getAttribute("src") !== item.src) {
+          videoMain.setAttribute("src", item.src);
+        }
+      } else {
+        videoMain.pause();
+        videoMain.style.display = "none";
+        photoMain.style.display = "block";
+        if (animate && !reduceMotion.matches) {
+          photoMain.classList.add("is-fading");
+          setTimeout(function () {
+            photoMain.src = item.src;
+            photoMain.style.objectPosition = item.pos;
+            photoMain.alt = item.cap;
+            photoMain.classList.remove("is-fading");
+          }, 120);
+        } else {
+          photoMain.src = item.src;
+          photoMain.style.objectPosition = item.pos;
+          photoMain.alt = item.cap;
+        }
+      }
     }
 
-    function renderChapter(sIdx, direction) {
+    function renderChapter(sIdx, isInitial) {
       var ev = stops[sIdx];
       if (!ev) return;
       curStopIdx = sIdx;
-      stageEl.classList.toggle("is-pinned", !!ev.pinned);
+      var displayYr = formatDisplayYear(ev);
+      var isLong = displayYr.length > 5;
+      yearEl.classList.toggle("is-long", isLong);
 
-      if (direction && !reduceMotion.matches) {
-        stageEl.classList.remove("is-dir-back", "is-dir-fwd", "is-switching");
-        void stageEl.offsetWidth;
-        stageEl.classList.add(direction === "back" ? "is-dir-back" : "is-dir-fwd", "is-switching");
-        setTimeout(function () {
-          stageEl.classList.remove("is-switching");
-        }, 360);
+      if (!reduceMotion.matches) {
+        yearEl.classList.remove("is-rolling");
+        void yearEl.offsetWidth;
+        yearEl.classList.add("is-rolling");
       }
+      yearEl.textContent = displayYr;
 
-      var yrStr = String(ev.y);
-      yearEl.textContent = yrStr;
-      yearEl.classList.toggle("is-long", yrStr.length > 6);
-      kickerEl.textContent = ev.pinned ? "NOW → NEXT" : "CHAPTER " + ev.label + " / 04";
-      titleEl.textContent = ev.t;
-
-      var tagHtml = ev.tag
-        ? '<span class="bts-now-tag"><span class="bts-now-dot" aria-hidden="true"></span>' + escapeHtml(ev.tag) + '</span>'
-        : "";
-      roleRowEl.innerHTML = '<span class="bts-tm-role">' + escapeHtml(ev.role) + '</span>' + tagHtml;
+      titleEl.innerHTML = (ev.pinned ? '<span class="bts-st-title-star" aria-hidden="true">&#10035;</span>' : "") + escapeHtml(ev.t);
+      roleEl.textContent = ev.role;
       storyEl.textContent = ev.s[0] || "";
 
-      var pols = getPolaroidsForEvent(ev);
-      polaroidsEl.innerHTML = pols.map(function (p, i) {
+      curMediaList = getMediaItems(ev);
+      railEl.innerHTML = curMediaList.map(function (m, idx) {
         return (
-          '<figure class="bts-tm-pol bts-tm-pol--' + i + '">' +
-            '<div class="bts-tm-pol-img"><img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(p.pos) + ';" /></div>' +
-          '</figure>'
+          '<button type="button" role="option" class="bts-st-thumb' + (idx === 0 ? " is-active" : "") + '" data-media-idx="' + idx + '" aria-selected="' + (idx === 0 ? "true" : "false") + '" aria-label="View photo ' + (idx + 1) + '">' +
+            '<img src="' + escapeHtml(m.thumbSrc) + '" alt="" style="object-position:' + escapeHtml(m.pos) + ';" />' +
+            (m.isVideo ? '<span class="bts-st-thumb-play" aria-hidden="true">&#9654;</span>' : '') +
+          '</button>'
         );
       }).join("");
-      updateScrubberUI(curPos);
-    }
 
-    function applyParallax(frac) {
-      if (reduceMotion.matches) {
-        polaroidsEl.style.setProperty("--px0", "0px");
-        polaroidsEl.style.setProperty("--px1", "0px");
-        polaroidsEl.style.setProperty("--px2", "0px");
-        return;
-      }
-      var centered = (frac - 0.5) * 2;
-      polaroidsEl.style.setProperty("--px0", (centered * 8).toFixed(1) + "px");
-      polaroidsEl.style.setProperty("--px1", (centered * -12).toFixed(1) + "px");
-      polaroidsEl.style.setProperty("--px2", (centered * 10).toFixed(1) + "px");
+      Array.prototype.slice.call(railEl.querySelectorAll(".bts-st-thumb")).forEach(function (btn, idx) {
+        btn.addEventListener("click", function () {
+          setMediaView(idx, true);
+        });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+            e.preventDefault();
+            var next = (idx + 1) % curMediaList.length;
+            setMediaView(next, true);
+            railEl.querySelectorAll(".bts-st-thumb")[next].focus();
+          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            var prev = (idx - 1 + curMediaList.length) % curMediaList.length;
+            setMediaView(prev, true);
+            railEl.querySelectorAll(".bts-st-thumb")[prev].focus();
+          }
+        });
+      });
+
+      setMediaView(0, !isInitial);
+
+      segBtns.forEach(function (btn, idx) {
+        var active = idx === sIdx;
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("is-playing", active && isPlaying);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && window.innerWidth <= 640 && typeof btn.scrollIntoView === "function") {
+          btn.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", inline: "center", block: "nearest" });
+        }
+      });
     }
 
     function getScrollProgress() {
@@ -2154,135 +2206,111 @@
       });
     }
 
+    function stopAutoPlay() {
+      isPlaying = false;
+      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
+      if (icoPlay) icoPlay.style.display = "block";
+      if (icoPause) icoPause.style.display = "none";
+      if (playBtn) playBtn.setAttribute("aria-label", "Play story");
+      segBtns.forEach(function (btn) { btn.classList.remove("is-playing"); });
+    }
+
+    function scheduleNextPlay() {
+      if (!isPlaying) return;
+      if (playTimer) clearTimeout(playTimer);
+      playTimer = setTimeout(function () {
+        if (!isPlaying) return;
+        var nextIdx = (curStopIdx + 1) % stopCount;
+        scrollToStop(nextIdx, false);
+        renderChapter(nextIdx, false);
+        scheduleNextPlay();
+      }, AUTO_PLAY_MS);
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopAutoPlay();
+      } else {
+        isPlaying = true;
+        if (icoPlay) icoPlay.style.display = "none";
+        if (icoPause) icoPause.style.display = "block";
+        if (playBtn) playBtn.setAttribute("aria-label", "Pause story");
+        if (segBtns[curStopIdx]) segBtns[curStopIdx].classList.add("is-playing");
+        scheduleNextPlay();
+      }
+    }
+
     function onScrollTick() {
       scrollRaf = null;
-      if (isDragging) return;
       var p = getScrollProgress();
-      progressFill.style.width = (p * 100).toFixed(2) + "%";
       var timelineFrac = SCROLL_TRAVELS_BACK ? 1 - p : p;
-      curPos = timelineFrac * (stopCount - 1);
-      updateScrubberUI(curPos);
-
-      var fracWithin = curPos - Math.floor(curPos);
-      applyParallax(fracWithin);
-
-      var nextStop = Math.max(0, Math.min(stopCount - 1, Math.round(curPos)));
+      var nextStop = Math.max(0, Math.min(stopCount - 1, Math.round(timelineFrac * (stopCount - 1))));
       if (nextStop !== curStopIdx) {
-        var dir = nextStop < curStopIdx ? "back" : "fwd";
-        renderChapter(nextStop, dir);
+        renderChapter(nextStop, false);
       }
-
-      if (p > 0.02) {
-        hasScrolledOnce = true;
-        if (hintEl) hintEl.classList.add("is-hidden");
-        if (hintIdleTimer) { clearTimeout(hintIdleTimer); hintIdleTimer = null; }
-      } else if (hasScrolledOnce && hintEl && !hintIdleTimer) {
-        hintIdleTimer = setTimeout(function () {
-          if (getScrollProgress() <= 0.02 && hintEl) hintEl.classList.remove("is-hidden");
-          hintIdleTimer = null;
-        }, 5000);
-      }
-
-      if (settleTimer) clearTimeout(settleTimer);
-      settleTimer = setTimeout(function () {
-        if (!isDragging) {
-          curPos = curStopIdx;
-          updateScrubberUI(curPos);
-        }
-      }, 150);
     }
 
     window.addEventListener("scroll", function () {
       if (!scrollRaf) scrollRaf = window.requestAnimationFrame(onScrollTick);
     }, { passive: true });
 
-    function getPointerPos(clientX) {
-      var rect = trackEl.getBoundingClientRect();
-      if (rect.width <= 0) return 0;
-      var frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      return frac * (stopCount - 1);
-    }
-
-    handleEl.addEventListener("pointerdown", function (e) {
-      isDragging = true;
-      handleEl.classList.add("is-dragging");
-      handleEl.setPointerCapture(e.pointerId);
-      e.preventDefault();
-    });
-
-    handleEl.addEventListener("pointermove", function (e) {
-      if (!isDragging) return;
-      curPos = getPointerPos(e.clientX);
-      updateScrubberUI(curPos);
-      var nearest = Math.max(0, Math.min(stopCount - 1, Math.round(curPos)));
-      if (nearest !== curStopIdx) {
-        renderChapter(nearest, nearest < curStopIdx ? "back" : "fwd");
-      }
-    });
-
-    function endDrag(e) {
-      if (!isDragging) return;
-      isDragging = false;
-      handleEl.classList.remove("is-dragging");
-      var nearest = Math.max(0, Math.min(stopCount - 1, Math.round(curPos)));
-      curPos = nearest;
-      updateScrubberUI(curPos);
-      scrollToStop(nearest, false);
-    }
-
-    handleEl.addEventListener("pointerup", endDrag);
-    handleEl.addEventListener("pointercancel", endDrag);
-
-    handleEl.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        scrollToStop(Math.max(0, curStopIdx - 1), false);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        scrollToStop(Math.min(stopCount - 1, curStopIdx + 1), false);
-      } else if (e.key === "Home") {
-        e.preventDefault();
+    if (rewindBtn) {
+      rewindBtn.addEventListener("click", function () {
+        stopAutoPlay();
         scrollToStop(0, false);
-      } else if (e.key === "End") {
-        e.preventDefault();
-        scrollToStop(stopCount - 1, false);
-      } else if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openStory(stopIdxToEventIdx(curStopIdx), handleEl);
-      }
-    });
+        renderChapter(0, false);
+      });
+    }
 
-    stopBtns.forEach(function (btn, idx) {
+    if (playBtn) {
+      playBtn.addEventListener("click", togglePlay);
+    }
+
+    segBtns.forEach(function (btn, idx) {
       btn.addEventListener("click", function () {
+        stopAutoPlay();
         scrollToStop(idx, false);
+        renderChapter(idx, false);
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          var next = Math.min(stopCount - 1, idx + 1);
+          stopAutoPlay();
+          scrollToStop(next, false);
+          renderChapter(next, false);
+          segBtns[next].focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          var prev = Math.max(0, idx - 1);
+          stopAutoPlay();
+          scrollToStop(prev, false);
+          renderChapter(prev, false);
+          segBtns[prev].focus();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          stopAutoPlay();
+          scrollToStop(0, false);
+          renderChapter(0, false);
+          segBtns[0].focus();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          stopAutoPlay();
+          scrollToStop(stopCount - 1, false);
+          renderChapter(stopCount - 1, false);
+          segBtns[stopCount - 1].focus();
+        }
       });
     });
 
-    if (hintEl) {
-      hintEl.addEventListener("click", function () {
-        var nextIdx = SCROLL_TRAVELS_BACK
-          ? Math.max(0, curStopIdx - 1)
-          : Math.min(stopCount - 1, curStopIdx + 1);
-        scrollToStop(nextIdx, false);
+    if (readBtn) {
+      readBtn.addEventListener("click", function () {
+        stopAutoPlay();
+        openStory(stopIdxToEventIdx(curStopIdx), readBtn);
       });
     }
 
-    function openCurrent(trigger) {
-      openStory(stopIdxToEventIdx(curStopIdx), trigger);
-    }
-
-    titleBtn.addEventListener("click", function () { openCurrent(titleBtn); });
-    polaroidsEl.addEventListener("click", function () { openCurrent(polaroidsEl); });
-    polaroidsEl.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openCurrent(polaroidsEl);
-      }
-    });
-
-    // Initial render at starting stop
-    renderChapter(curStopIdx, null);
-    progressFill.style.width = "0%";
+    renderChapter(curStopIdx, true);
 
     function renderSlide(idx, animate) {
       var ev = events[curEvent];
