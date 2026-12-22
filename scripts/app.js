@@ -604,7 +604,7 @@
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="hero-id-hint"><span class="hero-id-hint-line">Click anywhere for sound. Tap the card to flip, pull for lights.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">✶</span> Sound on ♪</button></div>' +
+              '<div class="hero-id-hint"><span class="hero-id-hint-line" id="hero-id-hint-line">Click anywhere for sound. Tap the card to flip, pull for lights.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">✶</span> Sound on ♪</button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1497,6 +1497,10 @@
     var rope = document.getElementById("hero-id-rope");
     var core = document.getElementById("hero-id-core");
     var sndBtn = document.getElementById("hero-id-snd");
+    var hintLine = document.getElementById("hero-id-hint-line");
+    if (hintLine && window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+      hintLine.textContent = "Tap the card to flip. Pull it for lights.";
+    }
     var meetBtn = document.getElementById("hero-meet-btn");
     if (S && r && rope && core) {
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -10527,3 +10527,132 @@ body.is-print-intro-locked {
     animation: none !important;
   }
 }
+
+/* ===== MOBILE UX & SAFE-AREA POLISH (320px–1024px, desktop unchanged) ===== */
+html,
+body,
+.portfolio-main {
+  overflow-x: clip;
+}
+
+@supports (padding: max(0px)) {
+  .top-nav-wrap {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .floating-hi-btn {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+html.is-menu-open,
+body.is-menu-open {
+  overflow: hidden !important;
+}
+
+@media (max-width: 1024px) {
+  .hero-open-canvas {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 100svh;
+    padding-top: max(76px, calc(64px + env(safe-area-inset-top)));
+    padding-bottom: max(84px, calc(72px + env(safe-area-inset-bottom)));
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .hero-open-canvas {
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .hero-id-stage {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: clamp(390px, 56svh, 460px);
+    padding-bottom: 12px;
+    justify-content: flex-end;
+  }
+
+  .hero-id-rig {
+    width: min(172px, 48vw);
+  }
+
+  .hero-id-hint {
+    margin-top: 16px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  .hero-id-hint-line {
+    white-space: normal;
+  }
+
+  .hero-id-snd-btn {
+    min-height: 44px;
+    min-width: 132px;
+    padding: 10px 22px;
+  }
+
+  .hero-id-copy {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .hero-editorial-name,
+  .hero-editorial-title {
+    font-size: clamp(2.6rem, 13.5vw, 4.4rem) !important;
+    line-height: 1.02;
+    word-break: keep-all;
+  }
+
+  .hero-editorial-sub {
+    font-size: 16px !important;
+    line-height: 1.55;
+  }
+
+  .mobile-nav-drawer a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .print-id-skip {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-id-stage {
+    min-height: 360px;
+  }
+  .hero-id-rig {
+    width: min(158px, 46vw);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .print-id-chute {
+    width: 120px;
+  }
+  .hero-id-stage {
+    min-height: 310px;
+  }
+  .hero-id-rig {
+    width: 130px;
+  }
+}
