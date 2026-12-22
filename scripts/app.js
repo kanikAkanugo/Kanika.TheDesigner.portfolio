@@ -1398,8 +1398,8 @@
           return;
         }
         var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
-        var nx = drag.x + dx, var maxY = Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24);
-        ny = Math.max(10, Math.min(maxY, drag.y + dy));
+        var nx = drag.x + dx; var maxY = Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24);
+        var ny = Math.max(10, Math.min(maxY, drag.y + dy));
         vx = (nx - x) * 25; vy = (ny - y) * 25; x = nx; y = ny;
         drag.m = Math.max(drag.m, Math.hypot(dx, dy));
         if (Math.hypot(e.movementX, e.movementY) > 9) jingle(0.7);
