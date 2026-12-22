@@ -1280,14 +1280,17 @@
     if (S && r && rope && core) {
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var L = Math.max(24, Math.min(54, window.innerHeight * 0.045));
-      var cachedStartY = -40;
       var x = calm ? 0 : 90, y = calm ? L : 28, vx = 0, vy = 0, rot = 0, w = 0;
       var drag = null, lastT = performance.now(), ac = null, mute = false, rang = 0;
       var isVisible = true, rafId = null;
 
+      var cachedStartY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+      function updateStartY() {
+        cachedStartY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+      }
       function size() {
         L = Math.max(24, Math.min(54, window.innerHeight * 0.045));
-        cachedStartY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+        updateStartY();
       }
       size();
       window.addEventListener("resize", size);
@@ -1342,22 +1345,23 @@
 
       function step(t) {
         rafId = null;
-        var d = Math.max(0.001, Math.min((t - lastT) / 1000, 0.032));
+        if (!isVisible && !drag) return;
+        var d = Math.max(0.001, Math.min((t - lastT) / 1000, 0.02));
         lastT = t;
         if (!drag) {
           var l = Math.hypot(x, y) || 1;
-          var f = 120 * (l - L + 15);
-          vx += (-f * x / l - 1.6 * vx) * d;
-          vy += (1800 - f * y / l - 5 * vy) * d;
+          var f = 110 * (l - L + 15);
+          vx += (-f * x / l - 1.35 * vx) * d;
+          vy += (1750 - f * y / l - 4.2 * vy) * d;
           x += vx * d; y += vy * d;
         }
         var aim = -Math.atan2(x, y + 200), ow = w;
-        w += ((aim - rot) * 70 - w * 5) * d;
+        w += ((aim - rot) * 68 - w * 4.5) * d;
         rot += w * d;
         if (ow * w < 0 && Math.abs(rot - aim) > 0.035) jingle(Math.abs(rot - aim) * 5);
         var c = S.clientWidth / 2;
         var W = r.offsetWidth || 220;
-        r.style.transform = "translate3d(" + (c + x - W / 2).toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(4) + "rad)";
+        r.style.transform = "translate3d(" + (c + x - W / 2).toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + rot.toFixed(4) + "rad)";
         var k = W * 1616 / 700 * 0.109;
         var ux = -Math.sin(rot), uy = Math.cos(rot);
         var ex = c + x + ux * k, ey = y + uy * k;
