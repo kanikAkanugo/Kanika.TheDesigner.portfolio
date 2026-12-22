@@ -2213,6 +2213,68 @@
     }
   ];
 
+  // Chandigarh coffee spots — replace names, photos, and text with your real spots
+  var CRAFT_COFFEE_SPOTS = [
+    {
+      name: "My coffee spot",
+      area: "Chandigarh",
+      caption: "Black coffee, no sugar.",
+      why: "Quiet corner where I think best.",
+      order: "Black coffee",
+      image: "",
+      mapsQuery: "coffee shop Chandigarh"
+    },
+    {
+      name: "Sector 10 Café",
+      area: "Sector 10, Chandigarh",
+      caption: "Warm light and calm playlists.",
+      why: "Great spot to sketch ideas offline.",
+      order: "Iced Americano",
+      image: "",
+      mapsQuery: "cafe Sector 10 Chandigarh"
+    },
+    {
+      name: "Weekend Roast",
+      area: "Sector 17, Chandigarh",
+      caption: "Slow mornings after a long week.",
+      why: "Easy pace and strong pour-over.",
+      order: "Pour-over, black",
+      image: "",
+      mapsQuery: "coffee Sector 17 Chandigarh"
+    }
+  ];
+
+  function renderChdSpotPlaceholderSvg(spot, idx) {
+    var palettes = [
+      ["#1c1714", "#ff583b", "#f5ebe0"],
+      ["#1b1d24", "#ff7e67", "#eceef2"],
+      ["#241915", "#ff583b", "#ffe3dc"]
+    ];
+    var pal = palettes[idx % palettes.length];
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">' +
+        '<rect width="320" height="240" fill="' + pal[0] + '"/>' +
+        '<circle cx="245" cy="55" r="70" fill="' + pal[1] + '" opacity="0.16"/>' +
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M112 96h78v48a30 30 0 0 1-30 30h-18a30 30 0 0 1-30-30V96Z" fill="' + pal[1] + '" fill-opacity="0.18"/>' +
+          '<path d="M190 108h16a14 14 0 0 1 0 28h-16"/>' +
+          '<path d="M135 66c0-10 8-12 8-22M160 66c0-10 8-12 8-22" stroke="' + pal[1] + '"/>' +
+        '</g>' +
+        '<text x="160" y="210" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2" fill="' + pal[1] + '">' + escapeHtml(spot.name.toUpperCase()) + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  function mapWmoWeather(code) {
+    if (code === 0) return { label: "Clear", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FF583B"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="#FF583B" stroke-width="2" stroke-linecap="round"/></svg>' };
+    if (code >= 1 && code <= 3) return { label: "Cloudy", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 9 3.8 3.8 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' };
+    if (code === 45 || code === 48) return { label: "Fog", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M3 13h18M6 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' };
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { label: "Rain", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10a3.5 3.5 0 0 0 .7-6.9A5 5 0 0 0 7.9 6 3.5 3.5 0 0 0 7 14Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 17l-1 3M13 17l-1 3M17 17l-1 3" stroke="#FF583B" stroke-width="2" stroke-linecap="round"/></svg>' };
+    if (code >= 71 && code <= 77) return { label: "Snow", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' };
+    if (code >= 95) return { label: "Storm", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 8-11h-5l0-7Z" fill="#FF583B"/></svg>' };
+    return { label: "Clear", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FF583B"/></svg>' };
+  }
+
   // Replace image: "" with your own 4:5 photo path (e.g. "assets/fav-coffee.jpg")
   var CRAFT_FAVOURITES = [
     {
@@ -2386,13 +2448,59 @@
                 '<img class="craft-vibe-img" src="assets/side-vibe.png" alt="Vibe Coding craft showcase" decoding="async" />' +
                 '<span class="craft-tile-tag">VIBE CODING ↗</span>' +
               '</a>' +
-              '<a class="craft-tile craft-tile--type" href="https://www.behance.net/gallery/253219535/StyleHub-HTML-CSS-JavaScript" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="StyleHub Front-end Development">' +
-                '<div class="craft-type-lockup">' +
-                  '<span>STYLEHUB</span>' +
-                  '<span>FRONT-END</span>' +
+              '<section class="craft-tile craft-tile--chd mood-afternoon" id="craft-chd-tile" aria-label="Chandigarh corner">' +
+                '<div class="craft-chd-inner" id="craft-chd-inner">' +
+                  '<div class="craft-chd-face craft-chd-front">' +
+                    '<div class="craft-chd-info">' +
+                      '<div class="craft-chd-head">' +
+                        '<span class="craft-chd-title">Chandigarh corner <span class="craft-chd-star" aria-hidden="true">✸</span></span>' +
+                        '<button type="button" class="craft-chd-unit" id="craft-chd-unit" aria-label="Switch temperature unit between Celsius and Fahrenheit">°C / °F</button>' +
+                      '</div>' +
+                      '<div class="craft-chd-time-row">' +
+                        '<div class="craft-chd-clock-wrap" aria-live="off">' +
+                          '<span class="craft-chd-date" id="craft-chd-date"></span>' +
+                          '<strong class="craft-chd-clock" id="craft-chd-clock" aria-hidden="true">--:--:--</strong>' +
+                        '</div>' +
+                        '<div class="craft-chd-weather" id="craft-chd-weather">Loading…</div>' +
+                      '</div>' +
+                      '<p class="craft-chd-greeting" id="craft-chd-greeting"></p>' +
+                    '</div>' +
+                    '<div class="craft-chd-spot-side">' +
+                      '<button type="button" class="craft-chd-polaroid-btn" id="craft-chd-flip" aria-label="Flip to see coffee spot details">' +
+                        '<span class="craft-chd-polaroid">' +
+                          '<img class="craft-chd-spot-img" id="craft-chd-spot-img" src="' + renderChdSpotPlaceholderSvg(CRAFT_COFFEE_SPOTS[0], 0) + '" alt="' + escapeHtml(CRAFT_COFFEE_SPOTS[0].name) + '" />' +
+                        '</span>' +
+                        '<span class="craft-chd-spot-text">' +
+                          '<strong id="craft-chd-spot-name">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].name) + '</strong>' +
+                          '<span id="craft-chd-spot-cap">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].caption) + '</span>' +
+                        '</span>' +
+                      '</button>' +
+                      '<div class="craft-chd-spot-ctrl">' +
+                        '<div class="craft-chd-dots" id="craft-chd-dots" aria-hidden="true">' +
+                          CRAFT_COFFEE_SPOTS.map(function (_, i) {
+                            return '<span class="craft-chd-dot' + (i === 0 ? " is-active" : "") + '"></span>';
+                          }).join("") +
+                        '</div>' +
+                        '<button type="button" class="craft-chd-next" id="craft-chd-next" aria-label="Next coffee spot">Next spot →</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="craft-chd-face craft-chd-back" aria-hidden="true" id="craft-chd-back">' +
+                    '<div class="craft-chd-back-head">' +
+                      '<div>' +
+                        '<strong class="craft-chd-back-name" id="craft-chd-back-name">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].name) + '</strong>' +
+                        '<span class="craft-chd-back-area" id="craft-chd-back-area">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].area) + '</span>' +
+                      '</div>' +
+                      '<button type="button" class="craft-chd-back-btn" id="craft-chd-unflip" aria-label="Back to Chandigarh clock and weather">← Back</button>' +
+                    '</div>' +
+                    '<div class="craft-chd-back-body">' +
+                      '<p><span>Why I love it:</span> <em id="craft-chd-back-why">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].why) + '</em></p>' +
+                      '<p><span>My order:</span> <em id="craft-chd-back-order">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].order) + '</em></p>' +
+                    '</div>' +
+                    '<a class="craft-chd-maps" id="craft-chd-maps" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CRAFT_COFFEE_SPOTS[0].mapsQuery) + '" target="_blank" rel="noopener" aria-label="Get directions on Google Maps">Get directions ↗</a>' +
+                  '</div>' +
                 '</div>' +
-                '<span class="craft-tile-sub">HTML · CSS · JS ↗</span>' +
-              '</a>' +
+              '</section>' +
               '<button type="button" class="craft-tile craft-tile--daily" id="craft-daily-teaser" aria-label="Daily four tools — scroll to The toolkit">' +
                 '<span class="craft-daily-label">Daily four</span>' +
                 '<div class="craft-daily-grid">' + dailyChipsHtml + '</div>' +
@@ -2806,12 +2914,219 @@
       resetMatchGame();
     }
 
+    var chdTile = document.getElementById("craft-chd-tile");
+    var chdClockEl = document.getElementById("craft-chd-clock");
+    var chdDateEl = document.getElementById("craft-chd-date");
+    var chdGreetingEl = document.getElementById("craft-chd-greeting");
+    var chdWeatherEl = document.getElementById("craft-chd-weather");
+    var chdUnitBtn = document.getElementById("craft-chd-unit");
+    var chdFlipBtn = document.getElementById("craft-chd-flip");
+    var chdUnflipBtn = document.getElementById("craft-chd-unflip");
+    var chdBackFace = document.getElementById("craft-chd-back");
+    var chdNextBtn = document.getElementById("craft-chd-next");
+    var chdSpotImg = document.getElementById("craft-chd-spot-img");
+    var chdSpotName = document.getElementById("craft-chd-spot-name");
+    var chdSpotCap = document.getElementById("craft-chd-spot-cap");
+    var chdDotsEl = document.getElementById("craft-chd-dots");
+    var chdBackName = document.getElementById("craft-chd-back-name");
+    var chdBackArea = document.getElementById("craft-chd-back-area");
+    var chdBackWhy = document.getElementById("craft-chd-back-why");
+    var chdBackOrder = document.getElementById("craft-chd-back-order");
+    var chdMapsLink = document.getElementById("craft-chd-maps");
+    var chdClockTimer = null;
+    var chdWeatherTimer = null;
+    var chdSwipeTimer = null;
+
+    if (chdTile && chdClockEl && chdDateEl) {
+      var UNIT_KEY = "kanika-chd-temp-unit";
+      var tempUnit = "C";
+      try {
+        var savedUnit = window.localStorage.getItem(UNIT_KEY);
+        if (savedUnit === "F" || savedUnit === "C") tempUnit = savedUnit;
+      } catch (err) { /* ignore storage errors */ }
+
+      var lastTempC = null;
+      var lastWmoCode = null;
+      var weatherFailed = false;
+      var spotIdx = 0;
+      var chdReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      var timeFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      var dateFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      });
+      var hourFmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        hour12: false
+      });
+
+      function updateChdClock() {
+        var dNow = new Date();
+        chdClockEl.textContent = timeFmt.format(dNow);
+        chdDateEl.textContent = dateFmt.format(dNow);
+        var hr = parseInt(hourFmt.format(dNow), 10);
+        var mood = "mood-night";
+        var greet = "Raat ka design shift.";
+        if (hr >= 5 && hr < 11) {
+          mood = "mood-morning";
+          greet = "Subah ho gayi. Coffee time.";
+        } else if (hr >= 11 && hr < 17) {
+          mood = "mood-afternoon";
+          greet = "Dopahar hai. Keep designing.";
+        } else if (hr >= 17 && hr < 21) {
+          mood = "mood-evening";
+          greet = "Shaam ki chai, ya coffee?";
+        }
+        chdTile.classList.remove("mood-morning", "mood-afternoon", "mood-evening", "mood-night");
+        chdTile.classList.add(mood);
+        if (chdGreetingEl) chdGreetingEl.textContent = greet;
+      }
+
+      function renderChdWeather() {
+        if (!chdWeatherEl) return;
+        if (chdUnitBtn) {
+          chdUnitBtn.textContent = tempUnit === "C" ? "°C / °F" : "°F / °C";
+          chdUnitBtn.setAttribute("aria-pressed", tempUnit === "F" ? "true" : "false");
+        }
+        if (weatherFailed) {
+          chdWeatherEl.textContent = "Weather unavailable";
+          return;
+        }
+        if (lastTempC === null) {
+          chdWeatherEl.textContent = "Loading…";
+          return;
+        }
+        var shownTemp = tempUnit === "F"
+          ? Math.round((lastTempC * 9) / 5 + 32) + "°F"
+          : Math.round(lastTempC) + "°C";
+        var info = mapWmoWeather(lastWmoCode);
+        chdWeatherEl.innerHTML =
+          '<span class="craft-chd-w-icon" aria-hidden="true">' + info.icon + '</span>' +
+          '<strong>' + shownTemp + '</strong> ' +
+          '<span>' + escapeHtml(info.label) + '</span>';
+      }
+
+      function fetchChdWeather() {
+        if (typeof window.fetch !== "function") {
+          weatherFailed = true;
+          renderChdWeather();
+          return;
+        }
+        window.fetch("https://api.open-meteo.com/v1/forecast?latitude=30.7333&longitude=76.7794&current_weather=true")
+          .then(function (res) {
+            if (!res.ok) throw new Error("Weather fetch failed");
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !data.current_weather || typeof data.current_weather.temperature !== "number") {
+              throw new Error("Invalid weather payload");
+            }
+            weatherFailed = false;
+            lastTempC = data.current_weather.temperature;
+            lastWmoCode = data.current_weather.weathercode;
+            renderChdWeather();
+          })
+          .catch(function () {
+            weatherFailed = true;
+            renderChdWeather();
+          });
+      }
+
+      function renderSpot(idx, animate) {
+        var spot = CRAFT_COFFEE_SPOTS[idx];
+        if (!spot) return;
+        var src = spot.image && spot.image.trim() ? spot.image.trim() : renderChdSpotPlaceholderSvg(spot, idx);
+        function applySpot() {
+          if (chdSpotImg) {
+            chdSpotImg.src = src;
+            chdSpotImg.alt = spot.name;
+          }
+          if (chdSpotName) chdSpotName.textContent = spot.name;
+          if (chdSpotCap) chdSpotCap.textContent = spot.caption;
+          if (chdBackName) chdBackName.textContent = spot.name;
+          if (chdBackArea) chdBackArea.textContent = spot.area;
+          if (chdBackWhy) chdBackWhy.textContent = spot.why;
+          if (chdBackOrder) chdBackOrder.textContent = spot.order;
+          if (chdMapsLink) {
+            chdMapsLink.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(spot.mapsQuery || (spot.name + " " + spot.area));
+          }
+          if (chdDotsEl) {
+            Array.prototype.slice.call(chdDotsEl.querySelectorAll(".craft-chd-dot")).forEach(function (d, i) {
+              d.classList.toggle("is-active", i === idx);
+            });
+          }
+        }
+        if (animate && !chdReduceMotion.matches && chdFlipBtn) {
+          chdFlipBtn.classList.add("is-swiping");
+          if (chdSwipeTimer) window.clearTimeout(chdSwipeTimer);
+          chdSwipeTimer = window.setTimeout(function () {
+            applySpot();
+            chdFlipBtn.classList.remove("is-swiping");
+          }, 160);
+        } else {
+          applySpot();
+        }
+      }
+
+      if (chdUnitBtn) {
+        chdUnitBtn.addEventListener("click", function () {
+          tempUnit = tempUnit === "C" ? "F" : "C";
+          try {
+            window.localStorage.setItem(UNIT_KEY, tempUnit);
+          } catch (err) { /* ignore storage errors */ }
+          renderChdWeather();
+        });
+      }
+
+      if (chdFlipBtn) {
+        chdFlipBtn.addEventListener("click", function () {
+          chdTile.classList.add("is-flipped");
+          if (chdBackFace) chdBackFace.setAttribute("aria-hidden", "false");
+          if (chdUnflipBtn) chdUnflipBtn.focus();
+        });
+      }
+
+      if (chdUnflipBtn) {
+        chdUnflipBtn.addEventListener("click", function () {
+          chdTile.classList.remove("is-flipped");
+          if (chdBackFace) chdBackFace.setAttribute("aria-hidden", "true");
+          if (chdFlipBtn) chdFlipBtn.focus();
+        });
+      }
+
+      if (chdNextBtn) {
+        chdNextBtn.addEventListener("click", function () {
+          spotIdx = (spotIdx + 1) % CRAFT_COFFEE_SPOTS.length;
+          renderSpot(spotIdx, true);
+        });
+      }
+
+      updateChdClock();
+      renderChdWeather();
+      fetchChdWeather();
+      chdClockTimer = window.setInterval(updateChdClock, 1000);
+      chdWeatherTimer = window.setInterval(fetchChdWeather, 900000);
+    }
+
     activeCraftCleanup = function () {
       window.clearInterval(clockTimer);
       if (favTimer) window.clearInterval(favTimer);
       if (favSwipeTimer) window.clearTimeout(favSwipeTimer);
       if (matchFlipTimer) window.clearTimeout(matchFlipTimer);
       if (matchCapTimer) window.clearTimeout(matchCapTimer);
+      if (chdClockTimer) window.clearInterval(chdClockTimer);
+      if (chdWeatherTimer) window.clearInterval(chdWeatherTimer);
+      if (chdSwipeTimer) window.clearTimeout(chdSwipeTimer);
     };
   }
 

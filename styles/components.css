@@ -6192,7 +6192,7 @@ a.craft-tile:hover {
   min-height: 0;
   height: 100%;
   display: grid;
-  grid-template-rows: 1.22fr 0.72fr 1.18fr;
+  grid-template-rows: 1.05fr 1.05fr 1.02fr;
   gap: 6px;
 }
 
@@ -6217,30 +6217,423 @@ a.craft-tile:hover {
   transform: scale(1.06) rotate(-2deg);
 }
 
-.craft-tile--type {
-  padding: clamp(4px, 0.9vh, 14px) 16px;
+.craft-tile--chd {
+  min-height: 0;
+  height: 100%;
+  perspective: 800px;
+  background: transparent;
+  overflow: hidden;
+  padding: 0;
+}
+
+.craft-chd-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-apple);
+}
+
+.craft-tile--chd.is-flipped .craft-chd-inner {
+  transform: rotateY(180deg);
+}
+
+.craft-chd-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #ffffff;
+  color: #0a0a0a;
+  padding: clamp(7px, 1vh, 11px) 12px;
+  overflow: hidden;
+}
+
+.craft-tile--chd.mood-morning .craft-chd-face {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 88, 59, 0.08) 100%);
+}
+
+.craft-tile--chd.mood-afternoon .craft-chd-face {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255, 88, 59, 0.05) 100%);
+}
+
+.craft-tile--chd.mood-evening .craft-chd-face {
+  background: linear-gradient(135deg, #fffaf8 0%, rgba(255, 88, 59, 0.14) 100%);
+}
+
+.craft-tile--chd.mood-night .craft-chd-face {
+  background: linear-gradient(135deg, #f5f5f7 0%, rgba(255, 88, 59, 0.1) 100%);
+}
+
+.craft-chd-front {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.craft-chd-info {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 2px;
+}
+
+.craft-chd-head {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: space-between;
+  gap: 4px;
 }
 
-.craft-type-lockup {
+.craft-chd-title {
+  font-family: var(--font-mono);
+  font-size: clamp(8.5px, 1.1vh, 9.5px);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.craft-chd-star {
+  color: var(--color-primary);
+}
+
+.craft-chd-unit {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.craft-chd-unit:hover,
+.craft-chd-unit:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  outline: none;
+}
+
+.craft-chd-time-row {
   display: flex;
   flex-direction: column;
-  line-height: 0.94;
-  font-size: clamp(18px, 3vh, 27px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  gap: 1px;
+  min-width: 0;
 }
 
-.craft-tile-sub {
-  margin-top: clamp(3px, 0.6vh, 7px);
+.craft-chd-clock-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.craft-chd-date {
   font-family: var(--font-mono);
-  font-size: clamp(10px, 1.45vh, 12px);
-  color: var(--color-primary);
+  font-size: clamp(8px, 1.05vh, 9px);
+  color: var(--color-ink-muted);
+}
+
+.craft-chd-clock {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 2.5vh, 22px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #0a0a0a;
+}
+
+.craft-chd-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: clamp(8.5px, 1.15vh, 10px);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.craft-chd-w-icon {
+  width: 13px;
+  height: 13px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.craft-chd-w-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.craft-chd-greeting {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 1.05vh, 9.2px);
+  line-height: 1.2;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.craft-chd-spot-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 3px;
+  border-left: 1px solid var(--color-border);
+  padding-left: 9px;
+}
+
+.craft-chd-polaroid-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+  transition: transform 0.2s var(--ease-apple), opacity 0.16s ease;
+}
+
+.craft-chd-polaroid-btn.is-swiping {
+  opacity: 0.25;
+  transform: translateX(-8px);
+}
+
+.craft-chd-polaroid-btn:hover {
+  transform: translateY(-2px);
+}
+
+.craft-chd-polaroid-btn:focus-visible {
+  outline: 1.5px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.craft-chd-polaroid {
+  width: clamp(40px, 6.2vh, 52px);
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 2px 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 4px 10px rgba(10, 10, 10, 0.14);
+  animation: craftChdJiggle 3.6s ease-in-out infinite;
+  transition: border-color 0.18s ease;
+}
+
+.craft-chd-polaroid-btn:hover .craft-chd-polaroid {
+  border-color: var(--color-primary);
+}
+
+@keyframes craftChdJiggle {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-2.5px) rotate(1.5deg); }
+}
+
+.craft-chd-spot-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.craft-chd-spot-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.craft-chd-spot-text strong {
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 1.35vh, 11.5px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0a0a0a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.craft-chd-spot-text span {
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 1.02vh, 9px);
+  line-height: 1.2;
+  color: var(--color-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.craft-chd-spot-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.craft-chd-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.craft-chd-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+  transition: width 0.2s var(--ease-apple), background-color 0.2s ease;
+}
+
+.craft-chd-dot.is-active {
+  width: 10px;
+  background: var(--color-primary);
+}
+
+.craft-chd-next,
+.craft-chd-back-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 1px 2px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
   font-weight: 600;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.craft-chd-next:hover,
+.craft-chd-next:focus-visible,
+.craft-chd-back-btn:hover,
+.craft-chd-back-btn:focus-visible {
+  color: var(--color-primary);
+  outline: none;
+}
+
+.craft-chd-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.craft-chd-back-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.craft-chd-back-name {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, 1.5vh, 13px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0a0a0a;
+}
+
+.craft-chd-back-area {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--color-ink-muted);
+}
+
+.craft-chd-back-body p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(8.5px, 1.1vh, 9.5px);
+  line-height: 1.3;
+  color: var(--color-ink-secondary);
+}
+
+.craft-chd-back-body span {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.craft-chd-back-body em {
+  font-style: normal;
+}
+
+.craft-chd-maps {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-chd-inner,
+  .craft-chd-polaroid,
+  .craft-chd-polaroid-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-theme="dark"] .craft-chd-face {
+  background: #15171c;
+  color: #f4f4f6;
+}
+
+html[data-theme="dark"] .craft-tile--chd.mood-morning .craft-chd-face {
+  background: linear-gradient(135deg, #15171c 0%, rgba(255, 88, 59, 0.12) 100%);
+}
+
+html[data-theme="dark"] .craft-tile--chd.mood-afternoon .craft-chd-face {
+  background: linear-gradient(135deg, #15171c 0%, rgba(255, 88, 59, 0.08) 100%);
+}
+
+html[data-theme="dark"] .craft-tile--chd.mood-evening .craft-chd-face {
+  background: linear-gradient(135deg, #17181e 0%, rgba(255, 88, 59, 0.18) 100%);
+}
+
+html[data-theme="dark"] .craft-tile--chd.mood-night .craft-chd-face {
+  background: linear-gradient(135deg, #101216 0%, rgba(255, 88, 59, 0.12) 100%);
+}
+
+html[data-theme="dark"] .craft-chd-clock,
+html[data-theme="dark"] .craft-chd-spot-text strong,
+html[data-theme="dark"] .craft-chd-back-name,
+html[data-theme="dark"] .craft-chd-back-body span {
+  color: #f4f4f6;
+}
+
+html[data-theme="dark"] .craft-chd-polaroid {
+  background: #f4f4f6;
 }
 
 .craft-tile--daily {
@@ -7332,9 +7725,30 @@ html[data-theme="dark"] .craft-loc-badge {
     padding: 14px 16px;
   }
 
-  .craft-tile--type {
-    min-height: 112px;
-    padding: 18px 16px 32px;
+  .craft-tile--chd {
+    min-height: 230px;
+  }
+
+  .craft-chd-front {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .craft-chd-spot-side {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    padding-left: 0;
+    padding-top: 8px;
+  }
+
+  .craft-chd-unit,
+  .craft-chd-next,
+  .craft-chd-back-btn,
+  .craft-chd-maps,
+  .craft-chd-polaroid-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .craft-tile--favs {
