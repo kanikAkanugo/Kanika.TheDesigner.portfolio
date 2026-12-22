@@ -1953,11 +1953,6 @@
       var nonVideo = list.filter(function (m) { return !m.isVideo; });
       var thumbFallback = nonVideo.length ? nonVideo[0].src : renderBtsArtSvg(ev);
       var result = list.slice(0, 3);
-      while (result.length < 3) {
-        var src = nonVideo.length ? nonVideo[result.length % nonVideo.length].src : thumbFallback;
-        var pos = nonVideo.length ? nonVideo[result.length % nonVideo.length].pos : "50% 50%";
-        result.push({ src: src, pos: pos, isVideo: false, cap: ev.t });
-      }
       return result.map(function (item) {
         return {
           src: item.src,
@@ -2001,7 +1996,6 @@
                     '<h2 class="bts-st-title" id="bts-st-title"></h2>' +
                     '<div class="bts-st-role" id="bts-st-role"></div>' +
                     '<p class="bts-st-story" id="bts-st-story"></p>' +
-                    '<button type="button" class="bts-st-read-btn" id="bts-st-read-btn">Read the full story</button>' +
                   '</div>' +
                 '</div>' +
                 '<div class="bts-st-photo-tile" id="bts-st-photo-tile">' +
@@ -2146,14 +2140,20 @@
       storyEl.textContent = ev.s[0] || "";
 
       curMediaList = getMediaItems(ev);
-      railEl.innerHTML = curMediaList.map(function (m, idx) {
-        return (
-          '<button type="button" role="option" class="bts-st-thumb' + (idx === 0 ? " is-active" : "") + '" data-media-idx="' + idx + '" aria-selected="' + (idx === 0 ? "true" : "false") + '" aria-label="View photo ' + (idx + 1) + '">' +
-            '<img src="' + escapeHtml(m.thumbSrc) + '" alt="" style="object-position:' + escapeHtml(m.pos) + ';" />' +
-            (m.isVideo ? '<span class="bts-st-thumb-play" aria-hidden="true">&#9654;</span>' : '') +
-          '</button>'
-        );
-      }).join("");
+      if (curMediaList.length <= 1) {
+        railEl.innerHTML = "";
+        railEl.style.display = "none";
+      } else {
+        railEl.style.display = "";
+        railEl.innerHTML = curMediaList.map(function (m, idx) {
+          return (
+            '<button type="button" role="option" class="bts-st-thumb' + (idx === 0 ? " is-active" : "") + '" data-media-idx="' + idx + '" aria-selected="' + (idx === 0 ? "true" : "false") + '" aria-label="View photo ' + (idx + 1) + '">' +
+              '<img src="' + escapeHtml(m.thumbSrc) + '" alt="" style="object-position:' + escapeHtml(m.pos) + ';" />' +
+              (m.isVideo ? '<span class="bts-st-thumb-play" aria-hidden="true">&#9654;</span>' : '') +
+            '</button>'
+          );
+        }).join("");
+      }
 
       Array.prototype.slice.call(railEl.querySelectorAll(".bts-st-thumb")).forEach(function (btn, idx) {
         btn.addEventListener("click", function () {
