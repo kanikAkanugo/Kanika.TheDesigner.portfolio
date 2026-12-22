@@ -6358,7 +6358,7 @@ button.craft-tile--daily:focus-visible {
   min-height: 0;
   height: 100%;
   display: grid;
-  grid-template-rows: auto 1.1fr 1.45fr;
+  grid-template-rows: auto 0.78fr 1.77fr;
   gap: 6px;
 }
 
@@ -6412,25 +6412,26 @@ button.craft-tile--daily:focus-visible {
 }
 
 .craft-tile--sticker {
-  padding: 12px;
+  min-height: 0;
+  padding: clamp(6px, 0.9vh, 10px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   background: #ffffff;
 }
 
 .craft-sticker-img {
-  width: 88%;
-  max-height: min(64px, 8.5vh);
+  width: 84%;
+  max-height: min(48px, 6.2vh);
   object-fit: contain;
   transition: transform 0.3s var(--ease-spring);
 }
 
 .craft-sticker-img--vibe {
-  width: 68%;
-  max-height: min(42px, 5.8vh);
+  width: 64%;
+  max-height: min(34px, 4.5vh);
 }
 
 .craft-tile--sticker:hover .craft-sticker-img {
@@ -6513,7 +6514,7 @@ button.craft-tile--daily:focus-visible {
 
 .craft-fav-card {
   position: absolute;
-  width: clamp(50px, 10vh, 84px);
+  width: clamp(66px, 12.8vh, 106px);
   pointer-events: none;
   transition: transform 0.34s var(--ease-apple), opacity 0.26s ease;
 }
@@ -6526,13 +6527,13 @@ button.craft-tile--daily:focus-visible {
 
 .craft-fav-card[data-pos="1"] {
   z-index: 2;
-  transform: translate3d(-16px, 3px, 0) rotate(-9.5deg) scale(0.95);
+  transform: translate3d(-20px, 4px, 0) rotate(-9.5deg) scale(0.95);
   opacity: 0.96;
 }
 
 .craft-fav-card[data-pos="2"] {
   z-index: 1;
-  transform: translate3d(16px, 4px, 0) rotate(8.5deg) scale(0.92);
+  transform: translate3d(20px, 5px, 0) rotate(8.5deg) scale(0.92);
   opacity: 0.92;
 }
 
@@ -6543,12 +6544,12 @@ button.craft-tile--daily:focus-visible {
 
 .craft-tile--favs:hover .craft-fav-card[data-pos="1"],
 .craft-fav-stack:focus-visible .craft-fav-card[data-pos="1"] {
-  transform: translate3d(-24px, 5px, 0) rotate(-14deg) scale(0.96);
+  transform: translate3d(-28px, 6px, 0) rotate(-14deg) scale(0.96);
 }
 
 .craft-tile--favs:hover .craft-fav-card[data-pos="2"],
 .craft-fav-stack:focus-visible .craft-fav-card[data-pos="2"] {
-  transform: translate3d(24px, 6px, 0) rotate(13deg) scale(0.94);
+  transform: translate3d(28px, 6px, 0) rotate(13deg) scale(0.94);
 }
 
 .craft-fav-card.is-swiping,
@@ -7083,17 +7084,17 @@ html[data-theme="dark"] .craft-loc-badge {
   }
 
   .craft-tile--favs {
-    min-height: 224px;
+    min-height: 252px;
     padding: 16px;
     gap: 10px;
   }
 
   .craft-fav-stack {
-    min-height: 120px;
+    min-height: 146px;
   }
 
   .craft-fav-card {
-    width: 82px;
+    width: 104px;
   }
 
   .craft-tile-tag {

@@ -2184,17 +2184,17 @@
     {
       name: "Black coffee",
       caption: "Strong, no sugar. My design fuel.",
-      image: ""
+      image: "assets/fav-coffee.jpg"
     },
     {
       name: "Pizza",
       caption: "Always a yes.",
-      image: ""
+      image: "assets/fav-pizza.jpg"
     },
     {
       name: "Driving",
       caption: "Where I think best.",
-      image: ""
+      image: "assets/fav-driving.jpg"
     }
   ];
 
