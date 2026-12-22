@@ -571,6 +571,7 @@
         '<section class="hero-section">' +
           '<div class="hero-open-canvas" id="hero-open-canvas">' +
             '<div class="hero-ambient-glow" aria-hidden="true"></div>' +
+            '<div class="hero-id-copy">' +
             '<div class="hero-editorial-col">' +
               '<h1 class="hero-editorial-title" id="hero-editorial-title">' +
                 '<span class="hero-line-mask"><span class="hero-editorial-muted hero-line-in" style="--di:0;">hello,</span></span>' +
@@ -589,8 +590,26 @@
               '<p class="hero-editorial-sub">' + escapeHtml(DATA.owner.philosophy) + '</p>' +
               '<div class="hero-actions">' +
                 '<a class="btn-apple-primary" href="#sec-projects" data-anchor="sec-projects">Explore work ↓</a>' +
-                '<a class="btn-apple-ghost" href="#sec-about" data-anchor="sec-about">Meet Kanika</a>' +
+                '<a class="btn-apple-ghost" id="hero-meet-btn" href="#sec-about" data-anchor="sec-about">Meet Kanika</a>' +
               '</div>' +
+            '</div>' +
+            '</div>' +
+            '<div class="hero-id-stage" id="hero-id-stage">' +
+              '<svg class="hero-id-rope" aria-hidden="true"><path id="hero-id-rope" /><path id="hero-id-core" /></svg>' +
+              '<div class="hero-id-rig" id="hero-id-rig" tabindex="0" role="button" aria-label="Kanika\u2019s ID card. Press Enter to flip it.">' +
+                '<img class="hero-id-hook" src="assets/kanika-id-card.png" alt="" draggable="false" />' +
+                '<div class="hero-id-flip">' +
+                  '<div class="hero-id-front">' +
+                    '<img src="assets/kanika-id-card.png" alt="Kanika Chitkara Design School ID Card" draggable="false" />' +
+                    '<span class="hero-id-roll-mask" aria-hidden="true"></span>' +
+                  '</div>' +
+                  '<div class="hero-id-back">' +
+                    '<b>Great taste builds better products.</b>' +
+                    '<span>UX/UI design, and hands-on AI experiments.</span>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="hero-id-hint">Click anywhere for sound. Tap the card to flip, pull for lights.<br /><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true">Sound on</button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1257,6 +1276,202 @@
   }
 
   function initHeroInteraction() {
+    var S = document.getElementById("hero-id-stage");
+    var r = document.getElementById("hero-id-rig");
+    var rope = document.getElementById("hero-id-rope");
+    var core = document.getElementById("hero-id-core");
+    var sndBtn = document.getElementById("hero-id-snd");
+    var meetBtn = document.getElementById("hero-meet-btn");
+    if (S && r && rope && core) {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var L = Math.max(40, window.innerHeight * 0.08);
+      var x = calm ? 0 : 120, y = calm ? L : 60, vx = 0, vy = 0, rot = 0, w = 0;
+      var drag = null, lastT = performance.now(), ac = null, mute = false, rang = 0;
+      var isVisible = true, rafId = null;
+
+      function size() { L = Math.max(40, window.innerHeight * 0.08); }
+      size();
+      window.addEventListener("resize", size);
+
+      function jingle(s) {
+        if (mute || !ac || ac.state !== "running" || performance.now() - rang < 110) return;
+        rang = performance.now();
+        for (var i = 0; i < 5; i++) {
+          var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + Math.random() * 0.08;
+          o.frequency.value = [2150, 2900, 3700, 4600, 5900][i] * (0.95 + Math.random() * 0.1);
+          g.gain.setValueAtTime(0.09 * Math.min(s, 1), t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12 + Math.random() * 0.25);
+          o.connect(g).connect(ac.destination);
+          o.start(t); o.stop(t + 0.4);
+        }
+      }
+
+      function wake() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ac = ac || new AC();
+        if (ac.resume) ac.resume().catch(function () {});
+      }
+
+      function tone(f, len, vol, type, at) {
+        if (mute || !ac) return;
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + (at || 0);
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g).connect(ac.destination);
+        o.start(t); o.stop(t + len);
+      }
+
+      function flick() {
+        if (mute || !ac) return;
+        var n = (ac.sampleRate * 0.09) | 0;
+        var b = ac.createBuffer(1, n, ac.sampleRate);
+        var a = b.getChannelData(0);
+        for (var i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+        var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+        s.buffer = b; f.type = "bandpass"; f.frequency.value = 2400; g.gain.value = 0.35;
+        s.connect(f).connect(g).connect(ac.destination); s.start();
+      }
+
+      function flip() {
+        r.classList.toggle("on");
+        w += 1.5;
+        flick();
+        jingle(0.3);
+      }
+
+      function step(t) {
+        rafId = null;
+        if (!isVisible && !drag) return;
+        var d = Math.min((t - lastT) / 1000, 0.025);
+        lastT = t;
+        if (!drag) {
+          var l = Math.hypot(x, y) || 1;
+          var f = 120 * (l - L + 15);
+          vx += (-f * x / l - 1.6 * vx) * d;
+          vy += (1800 - f * y / l - 5 * vy) * d;
+          x += vx * d; y += vy * d;
+        }
+        var aim = -Math.atan2(x, y + 200), ow = w;
+        w += ((aim - rot) * 70 - w * 5) * d;
+        rot += w * d;
+        if (ow * w < 0 && Math.abs(rot - aim) > 0.035) jingle(Math.abs(rot - aim) * 5);
+        var c = S.clientWidth / 2;
+        var W = r.offsetWidth || 220;
+        r.style.transform = "translate(" + (c + x - W / 2).toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(4) + "rad)";
+        var k = W * 1188 / 580 * 0.109;
+        var ux = -Math.sin(rot), uy = Math.cos(rot);
+        var ex = c + x + ux * k, ey = y + uy * k;
+        var path = "M" + c + " -20 C" + c + " " + (y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
+        rope.setAttribute("d", path);
+        core.setAttribute("d", path);
+        rope.style.strokeWidth = (W * 0.14).toFixed(1);
+        core.style.strokeWidth = (W * 0.125).toFixed(1);
+        rafId = window.requestAnimationFrame(step);
+      }
+
+      function ensureLoop() {
+        if (!rafId) {
+          lastT = performance.now();
+          rafId = window.requestAnimationFrame(step);
+        }
+      }
+
+      if (typeof IntersectionObserver === "function") {
+        var io = new IntersectionObserver(function (entries) {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible) ensureLoop();
+        }, { threshold: 0.05 });
+        io.observe(S);
+      }
+      ensureLoop();
+
+      r.addEventListener("pointerdown", function (e) {
+        wake();
+        r.setPointerCapture(e.pointerId);
+        drag = { px: e.clientX, py: e.clientY, x: x, y: y, m: 0 };
+        vx = vy = 0;
+        jingle(0.6);
+        ensureLoop();
+      });
+
+      r.addEventListener("pointermove", function (e) {
+        if (!drag) {
+          if (!calm && e.pointerType === "mouse") vx += e.movementX * 4;
+          return;
+        }
+        var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+        var nx = drag.x + dx, ny = Math.max(10, Math.min(L + 170, drag.y + dy));
+        vx = (nx - x) * 25; vy = (ny - y) * 25; x = nx; y = ny;
+        drag.m = Math.max(drag.m, Math.hypot(dx, dy));
+        if (Math.hypot(e.movementX, e.movementY) > 9) jingle(0.7);
+      });
+
+      function endDrag() {
+        if (!drag) return;
+        if (drag.m < 6) {
+          flip();
+        } else if (y > L + 110) {
+          var themeBtn = document.getElementById("theme-toggle-btn");
+          if (themeBtn) themeBtn.click();
+          tone(1500, 0.03, 0.2, "square");
+          tone(700, 0.05, 0.2, "square", 0.09);
+        }
+        drag = null;
+        jingle(1);
+      }
+
+      r.addEventListener("pointerup", endDrag);
+      r.addEventListener("pointercancel", function () { drag = null; });
+      r.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          wake();
+          flip();
+        }
+      });
+
+      if (meetBtn) {
+        meetBtn.addEventListener("click", function () {
+          wake();
+          if (!calm) vx += 700;
+          tone(1760, 0.16, 0.12, "sine");
+          jingle(0.5);
+          ensureLoop();
+        });
+      }
+
+      if (sndBtn) {
+        sndBtn.addEventListener("click", function () {
+          mute = !mute;
+          wake();
+          sndBtn.textContent = mute ? "Sound off" : "Sound on";
+          sndBtn.setAttribute("aria-pressed", mute ? "false" : "true");
+          if (!mute) jingle(1);
+        });
+      }
+
+      var greeted = false;
+      function hello() {
+        if (greeted || mute) return;
+        wake();
+        if (!ac) return;
+        ac.resume().then(function () {
+          if (greeted || ac.state !== "running") return;
+          greeted = true;
+          if (!calm) vx += 450;
+          [0, 160, 340].forEach(function (ms, i) {
+            setTimeout(function () { rang = 0; jingle(1 - i * 0.25); }, ms);
+          });
+        }).catch(function () {});
+      }
+      ["pointerup", "click", "keydown", "touchend"].forEach(function (n) {
+        window.addEventListener(n, hello, { once: true });
+      });
+      setTimeout(hello, 700);
+    }
+
     var canvas = document.getElementById("hero-open-canvas");
     var nameBtn = document.getElementById("hero-name-trigger");
     if (!canvas || !nameBtn) return;
