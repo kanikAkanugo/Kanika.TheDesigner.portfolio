@@ -10043,21 +10043,22 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
   position: relative;
   z-index: 1;
   align-self: center;
-  padding-top: 64px;
+  padding: 64px 0 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
   gap: 0;
+  transform: none;
 }
 
-.hero-id-copy .hero-editorial-col,
-.hero-id-copy .hero-editorial-bio {
-  margin: 0;
-  padding: 0;
-  max-width: none;
-  transform: none;
-  position: static;
+.hero-id-copy > * {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  margin-right: 0 !important;
+  transform: none !important;
+  position: static !important;
 }
 
 .hero-id-copy .hero-editorial-title {

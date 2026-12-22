@@ -572,7 +572,6 @@
           '<div class="hero-open-canvas" id="hero-open-canvas">' +
             '<div class="hero-ambient-glow" aria-hidden="true"></div>' +
             '<div class="hero-id-copy">' +
-            '<div class="hero-editorial-col">' +
               '<h1 class="hero-editorial-title" id="hero-editorial-title">' +
                 '<span class="hero-line-mask"><span class="hero-editorial-muted hero-line-in" style="--di:0;">hello,</span></span>' +
                 '<span class="hero-line-mask"><span class="hero-editorial-muted hero-line-in" style="--di:1;">my name is</span></span>' +
@@ -585,14 +584,11 @@
               '<p class="hero-role-statement">' +
                 '<span class="hero-line-mask"><span class="hero-line-in" style="--di:3.8;">I am a <span class="hero-role-accent">UX/UI Designer.</span></span></span>' +
               '</p>' +
-            '</div>' +
-            '<div class="hero-editorial-bio">' +
               '<p class="hero-editorial-sub">' + escapeHtml(DATA.owner.philosophy) + '</p>' +
               '<div class="hero-actions">' +
                 '<a class="btn-apple-primary" href="#sec-projects" data-anchor="sec-projects">Explore work ↓</a>' +
                 '<a class="btn-apple-ghost" id="hero-meet-btn" href="#sec-about" data-anchor="sec-about">Meet Kanika</a>' +
               '</div>' +
-            '</div>' +
             '</div>' +
             '<div class="hero-id-stage" id="hero-id-stage">' +
               '<svg class="hero-id-rope" aria-hidden="true"><path id="hero-id-rope" /><path id="hero-id-core" /></svg>' +
