@@ -1847,8 +1847,19 @@
         y: "2025",
         tilt: -2.2,
         pal: ["#2A3B2E", "#F0A04B", "#fdfdfd", "#ff7e67"],
-        image: "",
+        images: [
+          "assets/bts-learning-1.jpg",
+          "assets/bts-learning-2.jpg",
+          "assets/bts-learning-video.mp4"
+        ],
+        imgPos: [
+          "55% 42%",
+          "62% 38%",
+          "50% 50%"
+        ],
         s: [
+          "I learned Figma and Adobe tools, started working with a proper design process, and built my first projects.",
+          "I learned Figma and Adobe tools, started working with a proper design process, and built my first projects.",
           "I learned Figma and Adobe tools, started working with a proper design process, and built my first projects."
         ]
       },
@@ -1947,6 +1958,7 @@
             '</div>' +
             '<div class="bts-story-shot" id="bts-story-shot">' +
               '<img id="bts-story-img" alt="" />' +
+              '<video id="bts-story-video" muted loop playsinline autoplay preload="metadata" style="display:none;width:100%;height:100%;object-fit:cover;"></video>' +
               '<button type="button" class="bts-story-nav bts-story-nav--prev" id="bts-story-prev" aria-label="Previous chapter"></button>' +
               '<button type="button" class="bts-story-nav bts-story-nav--next" id="bts-story-next" aria-label="Next chapter"></button>' +
             '</div>' +
@@ -1964,6 +1976,7 @@
     var barsEl = document.getElementById("bts-story-bars");
     var mt = document.getElementById("bts-story-title");
     var mi = document.getElementById("bts-story-img");
+    var mv = document.getElementById("bts-story-video");
     var mc = document.getElementById("bts-story-cap");
     var closeBtn = document.getElementById("bts-story-close");
     var prevBtn = document.getElementById("bts-story-prev");
@@ -2046,18 +2059,39 @@
         : ev.label + " · " + ev.t;
 
       var pos = (ev.imgPos && ev.imgPos[curSlide]) || "center center";
-      if (animate && !reduceMotion.matches) {
-        mi.classList.add("swap");
-        setTimeout(function () {
-          mi.src = ev.imgs[curSlide];
+      var mediaSrc = ev.imgs[curSlide] || "";
+      var isVideo = /\.(mp4|webm|ogg)$/i.test(mediaSrc);
+
+      if (isVideo && mv) {
+        mi.style.display = "none";
+        mv.style.display = "block";
+        mv.style.objectPosition = pos;
+        mv.muted = true;
+        if (mv.getAttribute("src") !== mediaSrc) {
+          mv.setAttribute("src", mediaSrc);
+        }
+        mv.currentTime = 0;
+        var p = mv.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else {
+        if (mv) {
+          mv.pause();
+          mv.style.display = "none";
+        }
+        mi.style.display = "block";
+        if (animate && !reduceMotion.matches) {
+          mi.classList.add("swap");
+          setTimeout(function () {
+            mi.src = mediaSrc;
+            mi.style.objectPosition = pos;
+            mi.alt = ev.t + " — frame " + (curSlide + 1);
+            window.requestAnimationFrame(function () { mi.classList.remove("swap"); });
+          }, 120);
+        } else {
+          mi.src = mediaSrc;
           mi.style.objectPosition = pos;
           mi.alt = ev.t + " — frame " + (curSlide + 1);
-          window.requestAnimationFrame(function () { mi.classList.remove("swap"); });
-        }, 120);
-      } else {
-        mi.src = ev.imgs[curSlide];
-        mi.style.objectPosition = pos;
-        mi.alt = ev.t + " — frame " + (curSlide + 1);
+        }
       }
 
       mc.innerHTML = "<small>" + escapeHtml(ev.role.toUpperCase()) + " · " + escapeHtml(String(ev.y)) + "</small>" + escapeHtml(ev.s[curSlide]);
@@ -2071,6 +2105,10 @@
     }
 
     function closeStory() {
+      if (mv) {
+        mv.pause();
+        mv.style.display = "none";
+      }
       modal.classList.remove("open");
       curEvent = -1;
       clearHoverState();
