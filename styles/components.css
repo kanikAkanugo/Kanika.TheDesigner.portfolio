@@ -8672,7 +8672,7 @@ html[data-theme="dark"] .craft-hero-online {
   align-items: center;
   align-content: center;
   justify-content: flex-start;
-  gap: 10px 28px;
+  gap: 10px 0;
   padding: 8px 4px;
   opacity: 1;
   transition: opacity 0.2s ease;
@@ -8695,7 +8695,28 @@ html[data-theme="dark"] .craft-hero-online {
   min-height: 0;
   cursor: pointer;
   position: relative;
-  transition: transform 0.18s var(--ease-apple), color 0.16s ease;
+  transition: transform 0.18s var(--ease-apple), color 0.18s ease, opacity 0.22s ease;
+}
+
+.craft-tk-item:not(:last-child)::after {
+  content: "✸";
+  color: var(--color-primary);
+  font-size: clamp(12px, 1.3vw, 16px);
+  line-height: 1;
+  margin: 0 clamp(14px, 1.8vw, 22px);
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.craft-tk-panel:hover .craft-tk-item:not(:hover),
+.craft-tk-panel:focus-within .craft-tk-item:not(:focus-visible) {
+  opacity: 0.35;
+}
+
+.craft-tk-panel:hover .craft-tk-item:hover,
+.craft-tk-panel:focus-within .craft-tk-item:focus-visible {
+  opacity: 1;
 }
 
 .craft-tk-name {
