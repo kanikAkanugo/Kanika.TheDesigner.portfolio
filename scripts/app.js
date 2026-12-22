@@ -3325,6 +3325,7 @@
                 return (
                   '<button type="button" role="option" class="craft-drop-card" data-drop-idx="' + idx + '" aria-label="' + escapeHtml(it.label) + '">' +
                     '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
+                    '<span class="craft-drop-cap">' + escapeHtml(it.label) + '</span>' +
                   '</button>'
                 );
               }).join("") +
@@ -3453,7 +3454,14 @@
         });
       }
       cards.forEach(function (card, i) {
-        card.addEventListener("click", function () { active = i; layoutDrops(); });
+        card.addEventListener("click", function () {
+          if (i === active) {
+            window.location.hash = "#/bts";
+          } else {
+            active = i;
+            layoutDrops();
+          }
+        });
         card.addEventListener("keydown", function (e) {
           if (e.key === "ArrowRight") { e.preventDefault(); active = (active + 1) % cards.length; layoutDrops(); cards[active].focus(); }
           else if (e.key === "ArrowLeft") { e.preventDefault(); active = (active - 1 + cards.length) % cards.length; layoutDrops(); cards[active].focus(); }

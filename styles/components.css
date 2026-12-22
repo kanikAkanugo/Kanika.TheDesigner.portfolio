@@ -11005,6 +11005,41 @@ body.is-menu-open {
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.22);
 }
 
+.craft-drop-cap {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 22px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111113;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-apple);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .craft-drop-cap {
+  background: rgba(20, 20, 24, 0.92);
+  color: #ffffff;
+}
+
+.craft-drop-card:hover .craft-drop-cap,
+.craft-drop-card:focus-visible .craft-drop-cap,
+.craft-drop-card.is-active .craft-drop-cap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.craft-drop-card:hover {
+  filter: brightness(1.03);
+}
+
 .craft-drop-card:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
