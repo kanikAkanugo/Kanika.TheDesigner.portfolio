@@ -8681,10 +8681,10 @@ html[data-theme="dark"] .craft-hero-online {
 
 .craft-tk-item {
   appearance: none;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface-subtle);
+  border: 0;
+  background: transparent;
   color: var(--color-ink);
-  border-radius: 12px;
+  border-radius: 0;
   padding: clamp(6px, 0.9vh, 10px) 6px;
   display: flex;
   flex-direction: column;
@@ -8693,13 +8693,13 @@ html[data-theme="dark"] .craft-hero-online {
   gap: 5px;
   min-height: 0;
   cursor: pointer;
-  transition: transform 0.18s var(--ease-apple), border-color 0.16s ease;
+  transition: transform 0.18s var(--ease-apple), color 0.16s ease;
 }
 
 .craft-tk-item:hover,
 .craft-tk-item:focus-visible {
   transform: translateY(-2px);
-  border-color: var(--color-primary);
+  color: var(--color-primary);
   outline: none;
 }
 
