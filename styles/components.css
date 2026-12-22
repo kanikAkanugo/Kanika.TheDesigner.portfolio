@@ -8700,10 +8700,10 @@ html[data-theme="dark"] .craft-hero-online {
 
 .craft-tk-name {
   font-family: var(--font-sans);
-  font-size: clamp(19px, 2.1vw, 26px);
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .craft-tk-item:hover,
@@ -8726,17 +8726,6 @@ html[data-theme="dark"] .craft-hero-online {
   width: 100%;
   height: 100%;
   display: block;
-}
-
-.craft-tk-name {
-  font-family: var(--font-mono);
-  font-size: clamp(8.5px, 1.1vh, 10px);
-  font-weight: 600;
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
 }
 
 .craft-tk-caption-bar {
