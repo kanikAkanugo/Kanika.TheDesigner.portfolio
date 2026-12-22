@@ -1848,14 +1848,14 @@
         tilt: -2.2,
         pal: ["#2A3B2E", "#F0A04B", "#fdfdfd", "#ff7e67"],
         images: [
+          "assets/bts-learning-video.mp4",
           "assets/bts-learning-1.jpg",
-          "assets/bts-learning-2.jpg",
-          "assets/bts-learning-video.mp4"
+          "assets/bts-learning-2.jpg"
         ],
         imgPos: [
+          "50% 50%",
           "55% 42%",
-          "62% 38%",
-          "50% 50%"
+          "62% 38%"
         ],
         s: [
           "I learned Figma and Adobe tools, started working with a proper design process, and built my first projects.",
