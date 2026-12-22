@@ -9703,6 +9703,11 @@ html[data-theme="dark"] .bts-st-read-btn {
   opacity: 0.2;
 }
 
+.bts-st-photo-main[src*="bts-now-next"] {
+  object-fit: contain !important;
+  background: #17171a;
+}
+
 .bts-st-cap-pill {
   position: absolute;
   left: 14px;
