@@ -10479,14 +10479,14 @@ html[data-theme="dark"] .hero-id-snd-btn.is-muted {
   }
 }
 
-/* Prevent hero ID card from spilling into Meet The Designer while keeping strap above nav */
+/* Keep hero ID card unclipped and Meet The Designer background transparent */
 .hero-section {
   overflow: visible !important;
-  clip-path: inset(-200px -100vw 0px -100vw) !important;
+  clip-path: none !important;
 }
 
 .meet-grid {
   position: relative;
   z-index: 5;
-  background: var(--color-bg);
+  background: transparent;
 }
