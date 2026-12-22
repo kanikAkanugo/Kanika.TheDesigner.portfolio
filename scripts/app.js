@@ -1823,7 +1823,8 @@
         y: "2026 → 2027",
         tilt: -2.4,
         pal: ["#15171c", "#ff583b", "#f4f4f6", "#ff7e67"],
-        image: "",
+        image: "assets/bts-now-next.jpg",
+        imgPos: ["50% 52%"],
         s: [
           "I design, I code, and I'm building AI into how I work. I started as a designer, became a UX/UI designer, then an AI-aware designer, and in 2026 I began coding and grew into a design engineer. In 2027 I'm focusing on integrating AI into my workflows and my design practice. This is where my story is heading."
         ]
