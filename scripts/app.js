@@ -604,7 +604,7 @@
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="hero-id-hint">Click anywhere for sound. Tap the card to flip, pull for lights.<br /><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">&#10038;</span> <span class="snd-lbl">Sound on &#9834;</span></button></div>' +
+              '<div class="hero-id-hint">Click anywhere for sound. Tap the card to flip, pull for lights.<br /><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true">Sound on</button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1280,7 +1280,7 @@
     if (S && r && rope && core) {
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var L = Math.max(40, window.innerHeight * 0.08);
-      var x = 0, y = L, vx = 0, vy = 0, rot = 0, w = 0;
+      var x = calm ? 0 : 120, y = calm ? L : 60, vx = 0, vy = 0, rot = 0, w = 0;
       var drag = null, lastT = performance.now(), ac = null, mute = false, rang = 0;
       var isVisible = true, rafId = null;
 
@@ -1346,7 +1346,7 @@
           var f = 120 * (l - L + 15);
           vx += (-f * x / l - 1.6 * vx) * d;
           vy += (1800 - f * y / l - 5 * vy) * d;
-          x += vx * d; y = Math.min(Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24), y + vy * d);
+          x += vx * d; y += vy * d;
         }
         var aim = -Math.atan2(x, y + 200), ow = w;
         w += ((aim - rot) * 70 - w * 5) * d;
@@ -1355,15 +1355,11 @@
         var c = S.clientWidth / 2;
         var W = r.offsetWidth || 220;
         r.style.transform = "translate(" + (c + x - W / 2).toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(4) + "rad)";
-        var cardH = r.offsetHeight || (W * 1188 / 580);
-        var k = cardH * 0.112;
+        var k = W * 1616 / 700 * 0.109;
         var ux = -Math.sin(rot), uy = Math.cos(rot);
         var ex = c + x + ux * k, ey = y + uy * k;
-        var startY = -40;
-        var cp1y = startY + (ey - startY) * 0.38;
-        var cp2x = ex - ux * Math.max(24, Math.abs(ey - startY) * 0.32);
-        var cp2y = ey - uy * Math.max(24, Math.abs(ey - startY) * 0.32);
-        var path = "M" + c.toFixed(1) + " " + startY + " C" + c.toFixed(1) + " " + cp1y.toFixed(1) + " " + cp2x.toFixed(1) + " " + cp2y.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
+        var startY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+        var path = "M" + c + " " + startY.toFixed(1) + " C" + c + " " + (startY * 0.4 + y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
         rope.setAttribute("d", path);
         core.setAttribute("d", path);
         rope.style.strokeWidth = (W * 0.14).toFixed(1);
@@ -1397,10 +1393,12 @@
       });
 
       r.addEventListener("pointermove", function (e) {
-        if (!drag) return;
+        if (!drag) {
+          if (!calm && e.pointerType === "mouse") vx += e.movementX * 4;
+          return;
+        }
         var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
-        var nx = drag.x + dx; var maxY = Math.max(10, S.clientHeight - (r.offsetHeight || 360) - 24);
-        var ny = Math.max(10, Math.min(maxY, drag.y + dy));
+        var nx = drag.x + dx, ny = Math.max(10, Math.min(window.innerHeight - 60, drag.y + dy));
         vx = (nx - x) * 25; vy = (ny - y) * 25; x = nx; y = ny;
         drag.m = Math.max(drag.m, Math.hypot(dx, dy));
         if (Math.hypot(e.movementX, e.movementY) > 9) jingle(0.7);
@@ -1432,9 +1430,7 @@
       });
 
       if (meetBtn) {
-        meetBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
+        meetBtn.addEventListener("click", function () {
           wake();
           if (!calm) vx += 700;
           tone(1760, 0.16, 0.12, "sine");
@@ -1447,7 +1443,7 @@
         sndBtn.addEventListener("click", function () {
           mute = !mute;
           wake();
-          var lbl = sndBtn.querySelector(".snd-lbl"); if (lbl) lbl.textContent = mute ? "Sound off" : "Sound on \u266A"; sndBtn.classList.toggle("is-muted", mute);
+          sndBtn.textContent = mute ? "Sound off" : "Sound on";
           sndBtn.setAttribute("aria-pressed", mute ? "false" : "true");
           if (!mute) jingle(1);
         });
@@ -1471,79 +1467,6 @@
         window.addEventListener(n, hello, { once: true });
       });
       setTimeout(hello, 700);
-
-      // Scroll-scrubbed ID Card -> Polaroid transition (#sec-about)
-      var aboutSec = document.getElementById("sec-about");
-      var polaroidStage = aboutSec ? aboutSec.querySelector(".portrait-stage") : null;
-      var ropeSvg = S.querySelector(".hero-id-rope");
-      var morphRaf = null;
-      var morphActive = false;
-
-      function updateMorph() {
-        morphRaf = null;
-        if (!aboutSec || !polaroidStage || window.innerWidth <= 900 || calm) {
-          if (polaroidStage) polaroidStage.style.opacity = "";
-          if (ropeSvg) { ropeSvg.style.opacity = ""; ropeSvg.style.transform = ""; }
-          r.style.opacity = "";
-          morphActive = false;
-          return;
-        }
-        var sy = window.scrollY || window.pageYOffset || 0;
-        var targetTop = aboutSec.getBoundingClientRect().top + sy;
-        var endY = Math.max(240, targetTop - window.innerHeight * 0.16);
-        var p = Math.max(0, Math.min(1, sy / endY));
-
-        if (p <= 0.01) {
-          morphActive = false;
-          polaroidStage.style.opacity = "0";
-          if (ropeSvg) { ropeSvg.style.opacity = "1"; ropeSvg.style.transform = ""; }
-          r.style.opacity = "1";
-          ensureLoop();
-          return;
-        }
-
-        morphActive = true;
-        if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
-
-        // Retract lanyard upward
-        var ropeOp = Math.max(0, 1 - p * 2.1);
-        if (ropeSvg) {
-          ropeSvg.style.opacity = ropeOp.toFixed(3);
-          ropeSvg.style.transform = "translate3d(0," + (-p * 140).toFixed(1) + "px,0)";
-        }
-
-        // Compute flight delta from stage resting center to polaroid center
-        var sRect = S.getBoundingClientRect();
-        var pRect = polaroidStage.getBoundingClientRect();
-        var cardW = r.offsetWidth || 220;
-        var cardH = r.offsetHeight || 420;
-        var startCX = sRect.left + sRect.width * 0.5;
-        var startCY = sRect.top + L + cardH * 0.55;
-        var endCX = pRect.left + pRect.width * 0.5;
-        var endCY = pRect.top + pRect.height * 0.5;
-
-        var dx = (endCX - startCX) * p;
-        var dy = (endCY - startCY) * p;
-        var scale = 1 + ((Math.min(1.18, Math.max(0.75, pRect.width / cardW)) - 1) * p);
-        var flipDeg = p * 180;
-
-        r.style.transform =
-          "translate3d(" + (sRect.width * 0.5 - cardW * 0.5 + dx).toFixed(1) + "px," +
-          (L + dy).toFixed(1) + "px,0) rotateY(" + flipDeg.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
-
-        // Single-copy crossfade near destination
-        var handoff = Math.max(0, Math.min(1, (p - 0.65) / 0.25));
-        r.style.opacity = (1 - handoff).toFixed(3);
-        polaroidStage.style.opacity = handoff.toFixed(3);
-      }
-
-      window.addEventListener("scroll", function () {
-        if (!morphRaf) morphRaf = window.requestAnimationFrame(updateMorph);
-      }, { passive: true });
-      window.addEventListener("resize", function () {
-        if (!morphRaf) morphRaf = window.requestAnimationFrame(updateMorph);
-      });
-      updateMorph();
     }
 
     var canvas = document.getElementById("hero-open-canvas");
@@ -2896,12 +2819,14 @@
   ];
 
   // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
-  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ";
+  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/";
   var CRAFT_PLAYLIST = [
-    { title: "Moonroof", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/moonroof/1760569302" },
-    { title: "Straight Up", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/straight-up/6814002652" },
-    { title: "Star Girl", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/star-girl/6770745759" },
-    { title: "Itz a Hustle", artist: "Apple Music", cover: "", youtubeId: "", appleUrl: "https://music.apple.com/in/song/itz-a-hustle/1585816943" }
+    { title: "Night Drive", artist: "Track Artist 01", cover: "", youtubeId: "" },
+    { title: "Late Coffee", artist: "Track Artist 02", cover: "", youtubeId: "" },
+    { title: "Quiet Hours", artist: "Track Artist 03", cover: "", youtubeId: "" },
+    { title: "Sunday Sketch", artist: "Track Artist 04", cover: "", youtubeId: "" },
+    { title: "Coral Sunset", artist: "Track Artist 05", cover: "", youtubeId: "" },
+    { title: "Final Draft", artist: "Track Artist 06", cover: "", youtubeId: "" }
   ];
 
   function renderVinylCoverPlaceholderSvg(track, idx) {
@@ -3182,8 +3107,32 @@
                 '<a class="craft-vinyl-apple-icon" href="' + escapeHtml(APPLE_MUSIC_PLAYLIST_URL) + '" target="_blank" rel="noopener" aria-label="Open full playlist on Apple Music" title="Apple Music">↗</a>' +
               '</span>' +
             '</div>' +
-            '<div class="craft-vinyl-tall-body" style="padding:0;flex:1;min-height:0;">' +
-              '<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" style="width:100%;height:100%;min-height:240px;border:0;border-radius:12px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ" title="Kanika Apple Music Playlist"></iframe>' +
+            '<div class="craft-vinyl-tall-body">' +
+              '<div class="craft-vinyl-stage">' +
+                '<button type="button" class="craft-vinyl-disc-btn" id="craft-vinyl-disc-btn" aria-label="Play or pause current track">' +
+                  '<span class="craft-vinyl-disc" id="craft-vinyl-disc">' +
+                    '<span class="craft-vinyl-sheen" aria-hidden="true"></span>' +
+                    '<span class="craft-vinyl-label">' +
+                      '<img class="craft-vinyl-cover" id="craft-vinyl-cover" src="' + renderVinylCoverPlaceholderSvg(CRAFT_PLAYLIST[0], 0) + '" alt="' + escapeHtml(CRAFT_PLAYLIST[0].title) + '" />' +
+                    '</span>' +
+                    '<span class="craft-vinyl-hole" aria-hidden="true"></span>' +
+                  '</span>' +
+                '</button>' +
+                '<span class="craft-vinyl-arm" id="craft-vinyl-arm" aria-hidden="true">' +
+                  '<span class="craft-vinyl-arm-pivot"></span>' +
+                  '<span class="craft-vinyl-arm-rod"></span>' +
+                  '<span class="craft-vinyl-arm-head"></span>' +
+                '</span>' +
+              '</div>' +
+              '<div class="craft-vinyl-meta">' +
+                '<strong class="craft-vinyl-title" id="craft-vinyl-title">' + escapeHtml(CRAFT_PLAYLIST[0].title) + '</strong>' +
+                '<span class="craft-vinyl-artist" id="craft-vinyl-artist">' + escapeHtml(CRAFT_PLAYLIST[0].artist) + '</span>' +
+              '</div>' +
+              '<input type="range" class="craft-vinyl-progress" id="craft-vinyl-progress" min="0" max="100" value="0" step="0.5" aria-label="Track progress" />' +
+              '<div class="craft-vinyl-controls">' +
+                '<button type="button" class="craft-vinyl-btn craft-vinyl-btn--play" id="craft-vinyl-play" aria-label="Play">▶</button>' +
+                '<button type="button" class="craft-vinyl-btn" id="craft-vinyl-next" aria-label="Next track">Next →</button>' +
+              '</div>' +
             '</div>' +
             '<div class="craft-yt-hidden" id="craft-yt-player" aria-hidden="true"></div>' +
           '</section>' +
