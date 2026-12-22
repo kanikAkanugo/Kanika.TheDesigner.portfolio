@@ -1279,12 +1279,12 @@
     var meetBtn = document.getElementById("hero-meet-btn");
     if (S && r && rope && core) {
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var L = Math.max(40, window.innerHeight * 0.08);
-      var x = calm ? 0 : 120, y = calm ? L : 60, vx = 0, vy = 0, rot = 0, w = 0;
+      var L = Math.max(24, Math.min(54, window.innerHeight * 0.045));
+      var x = calm ? 0 : 90, y = calm ? L : 28, vx = 0, vy = 0, rot = 0, w = 0;
       var drag = null, lastT = performance.now(), ac = null, mute = false, rang = 0;
       var isVisible = true, rafId = null;
 
-      function size() { L = Math.max(40, window.innerHeight * 0.08); }
+      function size() { L = Math.max(24, Math.min(54, window.innerHeight * 0.045)); }
       size();
       window.addEventListener("resize", size);
 

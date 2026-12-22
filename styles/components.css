@@ -10032,12 +10032,12 @@ html[data-theme="dark"] .bts-st-seg.is-active .bts-st-seg-ttl {
 .hero-id-stage {
   position: relative;
   flex: 0 0 clamp(240px, 28vw, 340px);
-  min-height: 440px;
+  min-height: clamp(460px, 68vh, 620px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
   user-select: none;
   z-index: 3;
   overflow: visible;
@@ -10076,7 +10076,7 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
   position: absolute;
   top: 0;
   left: 0;
-  width: min(34vh, 90%);
+  width: clamp(165px, 24vh, 230px);
   transform-origin: 50% 0;
   cursor: grab;
   touch-action: none;
@@ -10172,8 +10172,8 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
 }
 
 .hero-id-hint {
-  position: absolute;
-  bottom: 24px;
+  position: relative;
+  margin-top: 20px;
   width: 100%;
   text-align: center;
   font-family: var(--font-sans);
@@ -10186,7 +10186,7 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
 .hero-id-snd-btn {
   display: block;
   appearance: none;
-  margin: 8px auto 0;
+  margin: 10px auto 0;
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--color-border-strong);
@@ -10215,11 +10215,11 @@ html[data-theme="dark"] .hero-id-rope path#hero-id-core {
   .hero-id-stage {
     flex: 0 0 auto;
     width: 100%;
-    min-height: 300px;
-    padding-bottom: 0;
+    min-height: 410px;
+    padding-bottom: 12px;
   }
   .hero-id-rig {
-    width: min(195px, 60vw);
+    width: min(175px, 52vw);
   }
 }
 
