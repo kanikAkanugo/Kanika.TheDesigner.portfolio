@@ -1280,11 +1280,15 @@
     if (S && r && rope && core) {
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var L = Math.max(24, Math.min(54, window.innerHeight * 0.045));
+      var cachedStartY = -40;
       var x = calm ? 0 : 90, y = calm ? L : 28, vx = 0, vy = 0, rot = 0, w = 0;
       var drag = null, lastT = performance.now(), ac = null, mute = false, rang = 0;
       var isVisible = true, rafId = null;
 
-      function size() { L = Math.max(24, Math.min(54, window.innerHeight * 0.045)); }
+      function size() {
+        L = Math.max(24, Math.min(54, window.innerHeight * 0.045));
+        cachedStartY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+      }
       size();
       window.addEventListener("resize", size);
 
@@ -1338,8 +1342,7 @@
 
       function step(t) {
         rafId = null;
-        if (!isVisible && !drag) return;
-        var d = Math.min((t - lastT) / 1000, 0.025);
+        var d = Math.max(0.001, Math.min((t - lastT) / 1000, 0.032));
         lastT = t;
         if (!drag) {
           var l = Math.hypot(x, y) || 1;
@@ -1354,11 +1357,11 @@
         if (ow * w < 0 && Math.abs(rot - aim) > 0.035) jingle(Math.abs(rot - aim) * 5);
         var c = S.clientWidth / 2;
         var W = r.offsetWidth || 220;
-        r.style.transform = "translate(" + (c + x - W / 2).toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(4) + "rad)";
+        r.style.transform = "translate3d(" + (c + x - W / 2).toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(4) + "rad)";
         var k = W * 1616 / 700 * 0.109;
         var ux = -Math.sin(rot), uy = Math.cos(rot);
         var ex = c + x + ux * k, ey = y + uy * k;
-        var startY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+        var startY = cachedStartY;
         var path = "M" + c + " " + startY.toFixed(1) + " C" + c + " " + (startY * 0.4 + y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
         rope.setAttribute("d", path);
         core.setAttribute("d", path);
