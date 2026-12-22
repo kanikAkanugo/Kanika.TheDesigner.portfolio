@@ -9482,16 +9482,14 @@ html[data-theme="dark"] .bts-tm-pol {
 }
 
 .bts-st-head-wrap {
-  width: 100%;
-  max-width: 1480px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 6px 16px 8px;
-  box-sizing: border-box;
+  padding: 10px 24px 6px;
 }
 
 .bts-st-head-wrap .case-back-link {
   display: inline-flex;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .bts-st-head-wrap .bts-events-head {
@@ -9510,13 +9508,13 @@ html[data-theme="dark"] .bts-tm-pol {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding: 6px 16px 16px;
+  padding: 8px 24px 18px;
   box-sizing: border-box;
 }
 
 .bts-st-frame {
   width: 100%;
-  max-width: 1480px;
+  max-width: 1440px;
   height: 100%;
   background: #111113;
   border-radius: 22px;
@@ -9540,11 +9538,12 @@ html[data-theme="dark"] .bts-tm-pol {
   background: var(--color-surface, #ffffff);
   color: var(--color-ink);
   border-radius: 16px;
-  padding: clamp(22px, 3vw, 36px);
+  padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 0;
+  height: 100%;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -9657,6 +9656,7 @@ html[data-theme="dark"] .bts-st-read-btn {
   border-radius: 16px;
   overflow: hidden;
   min-height: 0;
+  height: 100%;
 }
 
 .bts-st-photo-main,
