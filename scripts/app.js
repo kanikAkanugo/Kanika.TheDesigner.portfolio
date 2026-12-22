@@ -2003,10 +2003,10 @@
                     '</div>' +
                   '</div>' +
                 '</div>' +
-                '<div class="bts-tm-hint" id="bts-tm-hint" aria-hidden="true">' +
-                  '<span class="bts-tm-mouse"><i></i></span>' +
+                '<button type="button" class="bts-tm-hint" id="bts-tm-hint" aria-label="Scroll to previous chapter">' +
+                  '<span class="bts-tm-mouse" aria-hidden="true"><i></i></span>' +
                   '<span>' + (SCROLL_TRAVELS_BACK ? 'Scroll ↓ to travel back in time' : 'Scroll ↓ to travel forward in time') + '</span>' +
-                '</div>' +
+                '</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -2261,6 +2261,15 @@
         scrollToStop(idx, false);
       });
     });
+
+    if (hintEl) {
+      hintEl.addEventListener("click", function () {
+        var nextIdx = SCROLL_TRAVELS_BACK
+          ? Math.max(0, curStopIdx - 1)
+          : Math.min(stopCount - 1, curStopIdx + 1);
+        scrollToStop(nextIdx, false);
+      });
+    }
 
     function openCurrent(trigger) {
       openStory(stopIdxToEventIdx(curStopIdx), trigger);

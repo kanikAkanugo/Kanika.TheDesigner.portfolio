@@ -9365,13 +9365,30 @@ html[data-theme="dark"] .bts-tm-pol {
 }
 
 .bts-tm-hint {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--color-ink-muted);
-  transition: opacity 0.4s ease;
+  cursor: pointer;
+  transition: opacity 0.4s ease, color 0.2s ease, transform 0.2s var(--ease-apple);
+}
+
+.bts-tm-hint:hover,
+.bts-tm-hint:focus-visible {
+  color: var(--color-primary);
+  transform: translateY(1px);
+}
+
+.bts-tm-hint:hover .bts-tm-mouse,
+.bts-tm-hint:focus-visible .bts-tm-mouse {
+  border-color: var(--color-primary);
 }
 
 .bts-tm-hint.is-hidden {
