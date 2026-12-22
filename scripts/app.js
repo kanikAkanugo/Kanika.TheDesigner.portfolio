@@ -2179,6 +2179,40 @@
     { name: "Perplexity", category: "THINK WITH AI", caption: "I use it to understand the market." }
   ];
 
+  // Memory match game pairs — edit or add entries here ({ name, icon, caption })
+  var CRAFT_MATCH_TOOLS = [
+    {
+      name: "Figma",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z" fill="#F24E1E"/><path d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z" fill="#FF7262"/><path d="M12 9h3.5a3 3 0 1 1 0 6H12V9Z" fill="#1ABCFE"/><path d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z" fill="#A259FF"/><path d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z" fill="#0ACF83"/></svg>',
+      caption: "I design and prototype every interface here."
+    },
+    {
+      name: "Photoshop",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#31A8FF">Ps</text></svg>',
+      caption: "I edit images and polish visuals."
+    },
+    {
+      name: "Illustrator",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#330000"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#FF9A00">Ai</text></svg>',
+      caption: "I make vector graphics, icons and brand marks."
+    },
+    {
+      name: "Canva",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><path d="M15.4 14.3a4.1 4.1 0 0 1-3.2 1.5c-2.3 0-3.9-1.7-3.9-3.9 0-2.3 1.7-4 3.9-4 1.3 0 2.3.5 3 1.3l-1.3 1.2a2.1 2.1 0 0 0-1.7-.8c-1.2 0-2 .9-2 2.3s.8 2.2 2 2.2c.8 0 1.4-.3 1.9-.9l1.3 1.1Z" fill="#ffffff"/></svg>',
+      caption: "Where I started. I still use it for quick visuals."
+    },
+    {
+      name: "Claude",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M4.2 7l15.6 10M19.8 7 4.2 17M6.5 4l11 16M17.5 4l-11 16" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg>',
+      caption: "I think through ideas and write code with it."
+    },
+    {
+      name: "GitHub",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.47.09.65-.2.65-.45v-1.6c-2.64.57-3.2-1.12-3.2-1.12-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.46.98 1.46.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.88.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.51 1.31.19 2.28.09 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.45-4.34 4.68.34.29.65.87.65 1.76v2.61c0 .25.18.55.66.45A9.5 9.5 0 0 0 12 2.5Z"/></svg>',
+      caption: "I version my code and host my projects."
+    }
+  ];
+
   // Replace image: "" with your own 4:5 photo path (e.g. "assets/fav-coffee.jpg")
   var CRAFT_FAVOURITES = [
     {
@@ -2371,10 +2405,21 @@
                 '<div class="craft-online-pill"><span class="craft-online-dot" aria-hidden="true"></span>ONLINE</div>' +
                 '<a class="craft-plus-btn" href="#/say-hi" aria-label="Say Hi or start a project" title="Say Hi">+</a>' +
               '</div>' +
-              '<a class="craft-tile craft-tile--sticker" href="https://kanika-kango-folio.lovable.app/" target="_blank" rel="noopener noreferrer" data-cursor="external" aria-label="I design stuff craft folio">' +
-                '<img class="craft-sticker-img" src="assets/side-badge-design.png" alt="I design stuff sticker" decoding="async" />' +
-                '<img class="craft-sticker-img craft-sticker-img--vibe" src="assets/side-badge-vibe.png" alt="Vibe coder sticker" decoding="async" />' +
-              '</a>' +
+              '<section class="craft-tile craft-tile--match" id="craft-match-tile" aria-label="Match my tools memory game">' +
+                '<div class="craft-match-head">' +
+                  '<span class="craft-match-title">Match my tools <span class="craft-match-star" aria-hidden="true">✸</span></span>' +
+                  '<span class="craft-match-stats">' +
+                    '<span id="craft-match-moves">Moves: 0</span>' +
+                    '<span id="craft-match-best">Best: –</span>' +
+                  '</span>' +
+                '</div>' +
+                '<div class="craft-match-grid" id="craft-match-grid"></div>' +
+                '<p class="craft-match-caption" id="craft-match-caption" aria-live="polite"></p>' +
+                '<div class="craft-match-win hidden" id="craft-match-win" role="status" aria-live="polite">' +
+                  '<span class="craft-match-win-text" id="craft-match-win-text"></span>' +
+                  '<button type="button" class="craft-match-again" id="craft-match-again">Play again</button>' +
+                '</div>' +
+              '</section>' +
               '<section class="craft-tile craft-tile--favs" id="craft-favs-tile" aria-label="Favourite things">' +
                 '<div class="craft-fav-head">' +
                   '<span class="craft-fav-heading">Favourite things <span class="craft-fav-star" aria-hidden="true">✸</span></span>' +
@@ -2597,10 +2642,176 @@
       });
     }
 
+    var matchGrid = document.getElementById("craft-match-grid");
+    var matchMovesEl = document.getElementById("craft-match-moves");
+    var matchBestEl = document.getElementById("craft-match-best");
+    var matchCapEl = document.getElementById("craft-match-caption");
+    var matchWinEl = document.getElementById("craft-match-win");
+    var matchWinText = document.getElementById("craft-match-win-text");
+    var matchAgainBtn = document.getElementById("craft-match-again");
+    var matchFlipTimer = null;
+    var matchCapTimer = null;
+
+    if (matchGrid && matchMovesEl && matchBestEl) {
+      var BEST_KEY = "kanika-studio-match-best";
+      function readBest() {
+        try {
+          var v = window.localStorage.getItem(BEST_KEY);
+          var n = v ? parseInt(v, 10) : NaN;
+          return isFinite(n) && n > 0 ? n : null;
+        } catch (err) {
+          return null;
+        }
+      }
+      function writeBest(val) {
+        try {
+          window.localStorage.setItem(BEST_KEY, String(val));
+        } catch (err) {
+          /* ignore storage errors */
+        }
+      }
+
+      var bestMoves = readBest();
+      var moves = 0;
+      var matchedCount = 0;
+      var firstCard = null;
+      var secondCard = null;
+      var isLocked = false;
+      var deck = [];
+
+      function updateBestLabel() {
+        matchBestEl.textContent = "Best: " + (bestMoves !== null ? bestMoves : "–");
+      }
+
+      function shuffle(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function showMatchCaption(text) {
+        if (!matchCapEl) return;
+        if (matchCapTimer) window.clearTimeout(matchCapTimer);
+        matchCapEl.textContent = text;
+        matchCapEl.classList.add("is-visible");
+        matchCapTimer = window.setTimeout(function () {
+          matchCapEl.textContent = "";
+          matchCapEl.classList.remove("is-visible");
+        }, 2000);
+      }
+
+      function resetMatchGame() {
+        if (matchFlipTimer) window.clearTimeout(matchFlipTimer);
+        if (matchCapTimer) window.clearTimeout(matchCapTimer);
+        moves = 0;
+        matchedCount = 0;
+        firstCard = null;
+        secondCard = null;
+        isLocked = false;
+        matchMovesEl.textContent = "Moves: 0";
+        updateBestLabel();
+        if (matchCapEl) {
+          matchCapEl.textContent = "";
+          matchCapEl.classList.remove("is-visible");
+        }
+        if (matchWinEl) matchWinEl.classList.add("hidden");
+
+        deck = shuffle(CRAFT_MATCH_TOOLS.concat(CRAFT_MATCH_TOOLS));
+        matchGrid.innerHTML = deck
+          .map(function (tool, idx) {
+            var delay = ((idx * 0.27) % 2.4).toFixed(2);
+            return (
+              '<button type="button" class="craft-match-card" data-card-idx="' + idx + '" data-tool-name="' + escapeHtml(tool.name) + '" style="--jiggle-delay:-' + delay + 's" aria-label="Card, face down">' +
+                '<span class="craft-match-card-inner">' +
+                  '<span class="craft-match-face craft-match-face--back" aria-hidden="true">✸</span>' +
+                  '<span class="craft-match-face craft-match-face--front" aria-hidden="true">' +
+                    '<span class="craft-match-icon">' + tool.icon + '</span>' +
+                    '<span class="craft-match-name">' + escapeHtml(tool.name) + '</span>' +
+                  '</span>' +
+                '</span>' +
+              '</button>'
+            );
+          })
+          .join("");
+
+        var cardBtns = Array.prototype.slice.call(matchGrid.querySelectorAll(".craft-match-card"));
+        cardBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (isLocked) return;
+            if (btn.classList.contains("is-flipped") || btn.classList.contains("is-matched")) return;
+
+            var idx = Number(btn.getAttribute("data-card-idx"));
+            var tool = deck[idx];
+            btn.classList.add("is-flipped");
+            btn.setAttribute("aria-label", tool.name + ", face up");
+
+            if (!firstCard) {
+              firstCard = { btn: btn, tool: tool };
+              return;
+            }
+
+            secondCard = { btn: btn, tool: tool };
+            isLocked = true;
+            moves += 1;
+            matchMovesEl.textContent = "Moves: " + moves;
+
+            if (firstCard.tool.name === secondCard.tool.name) {
+              firstCard.btn.classList.add("is-matched");
+              secondCard.btn.classList.add("is-matched");
+              firstCard.btn.setAttribute("aria-label", firstCard.tool.name + ", matched");
+              secondCard.btn.setAttribute("aria-label", secondCard.tool.name + ", matched");
+              showMatchCaption(firstCard.tool.caption);
+              matchedCount += 1;
+              firstCard = null;
+              secondCard = null;
+              isLocked = false;
+
+              if (matchedCount === CRAFT_MATCH_TOOLS.length) {
+                if (bestMoves === null || moves < bestMoves) {
+                  bestMoves = moves;
+                  writeBest(bestMoves);
+                  updateBestLabel();
+                }
+                if (matchWinText) {
+                  matchWinText.innerHTML = 'Done in ' + moves + ' moves <span class="craft-match-star" aria-hidden="true">✸</span>';
+                }
+                if (matchWinEl) matchWinEl.classList.remove("hidden");
+              }
+            } else {
+              var c1 = firstCard.btn;
+              var c2 = secondCard.btn;
+              matchFlipTimer = window.setTimeout(function () {
+                c1.classList.remove("is-flipped");
+                c2.classList.remove("is-flipped");
+                c1.setAttribute("aria-label", "Card, face down");
+                c2.setAttribute("aria-label", "Card, face down");
+                firstCard = null;
+                secondCard = null;
+                isLocked = false;
+              }, 800);
+            }
+          });
+        });
+      }
+
+      if (matchAgainBtn) {
+        matchAgainBtn.addEventListener("click", resetMatchGame);
+      }
+
+      resetMatchGame();
+    }
+
     activeCraftCleanup = function () {
       window.clearInterval(clockTimer);
       if (favTimer) window.clearInterval(favTimer);
       if (favSwipeTimer) window.clearTimeout(favSwipeTimer);
+      if (matchFlipTimer) window.clearTimeout(matchFlipTimer);
+      if (matchCapTimer) window.clearTimeout(matchCapTimer);
     };
   }
 
