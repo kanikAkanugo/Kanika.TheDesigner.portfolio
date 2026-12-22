@@ -1926,24 +1926,40 @@
 
     var dividerHtml =
       '<li class="bts-story-divider" aria-hidden="true">' +
-        '<span class="bts-story-divider-label">How I got here</span>' +
-        '<span class="bts-story-divider-line"></span>' +
+        '<span class="bts-tl-year"></span>' +
+        '<span class="bts-tl-spine"><span class="bts-tl-line bts-tl-line--solid"></span></span>' +
+        '<span class="bts-story-divider-label">↓ how I got here</span>' +
       '</li>';
 
     var rowsHtml = events
       .map(function (ev, i) {
         var rowCls = "bts-ev-row" + (ev.pinned ? " bts-ev-row--pinned" : "");
-        var liCls = ev.pinned ? ' class="bts-ev-item--pinned"' : "";
+        var liCls = "bts-tl-item" + (ev.pinned ? " bts-ev-item--pinned" : "") + (i === events.length - 1 ? " bts-tl-item--last" : "");
         var tagHtml = ev.tag
           ? '<span class="bts-now-tag"><span class="bts-now-dot" aria-hidden="true"></span>' + escapeHtml(ev.tag) + '</span>'
           : "";
+        var nonVideoImgs = ev.imgs.filter(function (u) { return !/\.(mp4|webm|ogg)$/i.test(u); });
+        var fallbackThumb = nonVideoImgs.length ? nonVideoImgs[0] : renderBtsArtSvg(ev);
+        var thumbList = [0, 1, 2].map(function (idx) {
+          var src = nonVideoImgs[idx] || fallbackThumb;
+          var origIdx = ev.imgs.indexOf(src);
+          var pos = (ev.imgPos && origIdx >= 0 && ev.imgPos[origIdx]) || "50% 50%";
+          return '<span class="bts-ev-thumb bts-ev-thumb--' + idx + '"><img src="' + escapeHtml(src) + '" alt="" style="object-position:' + escapeHtml(pos) + ';" loading="lazy" /></span>';
+        }).join("");
+        var staggerIdx = Math.max(0, events.length - 1 - i);
         var rowHtml =
-          '<li' + liCls + '>' +
+          '<li class="' + liCls + '" style="--tl-order:' + staggerIdx + ';">' +
+            '<span class="bts-tl-year' + (ev.pinned ? ' bts-tl-year--pinned' : '') + '">' + escapeHtml(String(ev.y)) + '</span>' +
+            '<span class="bts-tl-spine" aria-hidden="true">' +
+              (ev.pinned ? '<span class="bts-tl-line-top"></span>' : '') +
+              '<span class="bts-tl-dot' + (ev.pinned ? ' bts-tl-dot--pinned' : '') + '"></span>' +
+              (i < events.length - 1 ? '<span class="bts-tl-line bts-tl-line--solid"></span>' : '') +
+            '</span>' +
             '<button type="button" class="' + rowCls + '" data-ev-idx="' + i + '">' +
-              '<span class="bts-ev-idx">' + escapeHtml(ev.label) + '</span>' +
+              '<span class="bts-ev-year-mobile' + (ev.pinned ? ' bts-tl-year--pinned' : '') + '">' + escapeHtml(String(ev.y)) + '</span>' +
               '<span class="bts-ev-ttl">' + escapeHtml(ev.t) + tagHtml + '</span>' +
               '<span class="bts-ev-role">' + escapeHtml(ev.role) + '</span>' +
-              '<span class="bts-ev-yr">' + escapeHtml(String(ev.y)) + '</span>' +
+              '<span class="bts-ev-thumbs" aria-hidden="true">' + thumbList + '</span>' +
             '</button>' +
           '</li>';
         return ev.pinned ? rowHtml + dividerHtml : rowHtml;
