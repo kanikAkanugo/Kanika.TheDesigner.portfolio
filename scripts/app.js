@@ -1978,15 +1978,15 @@
 
     appRoot.innerHTML =
       '<section class="bts-st-page" aria-label="My personal story time machine">' +
-        '<div class="bts-st-head-wrap">' +
-          '<a class="case-back-link" href="#/">&#8592; Back to Portfolio</a>' +
-          '<header class="bts-events-head">' +
-            '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">&#10035;</span></h1>' +
-            '<p class="bts-events-sub">Scroll or drag the handle to travel through time.</p>' +
-          '</header>' +
-        '</div>' +
         '<div class="bts-st-scroll" id="bts-st-scroll">' +
           '<div class="bts-st-sticky">' +
+            '<div class="bts-st-head-wrap">' +
+              '<a class="case-back-link" href="#/">&#8592; Back to Portfolio</a>' +
+              '<header class="bts-events-head">' +
+                '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">&#10035;</span></h1>' +
+                '<p class="bts-events-sub">Scroll or drag the handle to travel through time.</p>' +
+              '</header>' +
+            '</div>' +
             '<div class="bts-st-frame" id="bts-st-stage" role="tabpanel" aria-live="polite">' +
               '<div class="bts-st-top">' +
                 '<div class="bts-st-text-tile">' +

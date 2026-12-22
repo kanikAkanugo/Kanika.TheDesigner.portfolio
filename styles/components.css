@@ -9482,14 +9482,16 @@ html[data-theme="dark"] .bts-tm-pol {
 }
 
 .bts-st-head-wrap {
+  width: 100%;
   max-width: 1440px;
-  margin: 0 auto;
-  padding: 10px 24px 6px;
+  margin: 0 auto 8px;
+  padding: 0;
+  flex-shrink: 0;
 }
 
 .bts-st-head-wrap .case-back-link {
   display: inline-flex;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .bts-st-head-wrap .bts-events-head {
@@ -9506,16 +9508,19 @@ html[data-theme="dark"] .bts-tm-pol {
   top: 64px;
   height: calc(100dvh - 64px);
   display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding: 8px 24px 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 24px 16px;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .bts-st-frame {
+  flex: 1;
+  min-height: 0;
   width: 100%;
   max-width: 1440px;
-  height: 100%;
   background: #111113;
   border-radius: 22px;
   padding: 8px;
