@@ -3193,7 +3193,6 @@
             .map(function (item, idx) {
               return (
                 '<button type="button" class="craft-tk-item" data-tk-item="' + idx + '" aria-label="' + escapeHtml(item.name) + ': ' + escapeHtml(item.caption) + '">' +
-                  '<span class="craft-tk-icon" aria-hidden="true">' + item.icon + '</span>' +
                   '<span class="craft-tk-name">' + escapeHtml(item.name) + '</span>' +
                 '</button>'
               );
