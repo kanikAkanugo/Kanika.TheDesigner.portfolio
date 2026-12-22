@@ -604,7 +604,7 @@
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="hero-id-hint"><span class="hero-id-caption">Click anywhere for sound. Tap the card to flip, pull for lights.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="hero-id-snd-star" aria-hidden="true">✶</span> <span class="hero-id-snd-txt">Sound on ♪</span></button></div>' +
+              '<div class="hero-id-hint">Click anywhere for sound. Tap the card to flip, pull for lights.<br /><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">&#10038;</span> <span class="snd-lbl">Sound on &#9834;</span></button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1443,7 +1443,7 @@
         sndBtn.addEventListener("click", function () {
           mute = !mute;
           wake();
-          sndBtn.classList.toggle("is-off", mute); var st = sndBtn.querySelector(".hero-id-snd-txt"); if (st) st.textContent = mute ? "Sound off" : "Sound on \u266a";
+          var lbl = sndBtn.querySelector(".snd-lbl"); if (lbl) lbl.textContent = mute ? "Sound off" : "Sound on \u266A"; sndBtn.classList.toggle("is-muted", mute);
           sndBtn.setAttribute("aria-pressed", mute ? "false" : "true");
           if (!mute) jingle(1);
         });
