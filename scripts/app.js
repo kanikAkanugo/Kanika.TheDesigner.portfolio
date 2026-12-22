@@ -1398,7 +1398,7 @@
           return;
         }
         var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
-        var nx = drag.x + dx, ny = Math.max(10, Math.min(L + 170, drag.y + dy));
+        var nx = drag.x + dx, ny = Math.max(10, Math.min(window.innerHeight - 60, drag.y + dy));
         vx = (nx - x) * 25; vy = (ny - y) * 25; x = nx; y = ny;
         drag.m = Math.max(drag.m, Math.hypot(dx, dy));
         if (Math.hypot(e.movementX, e.movementY) > 9) jingle(0.7);
@@ -1419,7 +1419,8 @@
       }
 
       r.addEventListener("pointerup", endDrag);
-      r.addEventListener("pointercancel", function () { drag = null; });
+      r.addEventListener("pointercancel", endDrag);
+      r.addEventListener("lostpointercapture", endDrag);
       r.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
