@@ -10378,12 +10378,13 @@ html[data-theme="dark"] #hero-id-core {
 .hero-id-copy {
   flex: 1 1 auto;
   min-width: 0;
-  align-self: flex-start !important;
+  align-self: stretch !important;
   margin: 0 !important;
   padding: clamp(24px, 4vh, 48px) 0 32px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
+  justify-content: space-between !important;
   text-align: left !important;
   gap: 0 !important;
 }
@@ -10442,11 +10443,20 @@ html[data-theme="dark"] #hero-id-core {
 
 .hero-id-hint {
   position: absolute !important;
-  bottom: 12px !important;
+  bottom: 32px !important;
   left: 0 !important;
   right: 0 !important;
   padding-bottom: 0 !important;
   text-align: center;
+}
+
+.hero-id-snd-btn {
+  height: clamp(44px, 6vh, 52px) !important;
+  padding: 0 24px !important;
+  margin-top: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 @media (max-width: 900px) {
