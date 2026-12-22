@@ -10378,10 +10378,9 @@ html[data-theme="dark"] #hero-id-core {
 .hero-id-copy {
   flex: 1 1 auto;
   min-width: 0;
-  align-self: stretch !important;
-  position: relative !important;
+  align-self: flex-start !important;
   margin: 0 !important;
-  padding: clamp(24px, 4vh, 48px) 0 80px !important;
+  padding: clamp(24px, 4vh, 48px) 0 32px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
@@ -10414,13 +10413,9 @@ html[data-theme="dark"] #hero-id-core {
 }
 
 .hero-id-copy .hero-actions {
-  position: absolute !important;
-  left: 0 !important;
-  bottom: 12px !important;
-  margin: 0 !important;
+  margin: clamp(14px, 2.4vh, 28px) 0 0 !important;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 12px;
 }
 
@@ -10442,15 +10437,15 @@ html[data-theme="dark"] #hero-id-core {
 }
 
 .hero-id-rig {
-  width: min(25vh, 240px) !important;
+  width: min(29vh, 290px) !important;
 }
 
 .hero-id-hint {
   position: absolute !important;
-  bottom: 12px !important;
+  bottom: 24px !important;
   left: 0 !important;
   right: 0 !important;
-  padding-bottom: 0 !important;
+  padding-bottom: 44px;
   text-align: center;
 }
 
@@ -10465,10 +10460,6 @@ html[data-theme="dark"] #hero-id-core {
     order: 0;
     padding: 24px 0 8px !important;
   }
-  .hero-id-copy .hero-actions {
-    position: static !important;
-    margin-top: 20px !important;
-  }
   .hero-id-stage {
     order: 1 !important;
     width: 100% !important;
@@ -10481,5 +10472,100 @@ html[data-theme="dark"] #hero-id-core {
   .hero-id-hint {
     bottom: 8px !important;
     padding-bottom: 0;
+  }
+}
+
+/* ===== PART 1 & 2: HERO RIGHT FLEX COLUMN + SOUND PILL BUTTON ===== */
+.hero-id-stage {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding-bottom: 24px !important;
+  box-sizing: border-box !important;
+}
+
+.hero-id-hint {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: 0 0 auto !important;
+  width: 100%;
+  margin-top: 24px !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 16px !important;
+  text-align: center !important;
+  z-index: 4;
+}
+
+.hero-id-caption {
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.hero-id-snd-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  margin-top: 0 !important;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  background: #FFF1ED !important;
+  border: 1.5px solid var(--color-primary, #DE3D1F) !important;
+  color: var(--color-primary, #DE3D1F) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 0 rgba(222, 61, 31, 0.22) !important;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-apple), box-shadow 0.18s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.hero-id-snd-star {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-apple);
+}
+
+.hero-id-snd-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(222, 61, 31, 0.22) !important;
+}
+
+.hero-id-snd-btn:hover .hero-id-snd-star {
+  transform: rotate(35deg);
+}
+
+.hero-id-snd-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(222, 61, 31, 0.22) !important;
+}
+
+.hero-id-snd-btn.is-off {
+  background: #f2f2f5 !important;
+  border-color: #c5c6cc !important;
+  color: #6b6c75 !important;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08) !important;
+}
+
+html[data-theme="dark"] .hero-id-snd-btn {
+  background: rgba(255, 88, 59, 0.14) !important;
+}
+
+html[data-theme="dark"] .hero-id-snd-btn.is-off {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #a1a1aa !important;
+}
+
+@media (max-width: 900px) {
+  .hero-id-caption {
+    white-space: normal;
   }
 }

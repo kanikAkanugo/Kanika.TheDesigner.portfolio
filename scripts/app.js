@@ -604,7 +604,7 @@
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="hero-id-hint">Click anywhere for sound. Tap the card to flip, pull for lights.<br /><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true">Sound on</button></div>' +
+              '<div class="hero-id-hint"><span class="hero-id-caption">Click anywhere for sound. Tap the card to flip, pull for lights.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="hero-id-snd-star" aria-hidden="true">✶</span> <span class="hero-id-snd-txt">Sound on ♪</span></button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1443,7 +1443,7 @@
         sndBtn.addEventListener("click", function () {
           mute = !mute;
           wake();
-          sndBtn.textContent = mute ? "Sound off" : "Sound on";
+          sndBtn.classList.toggle("is-off", mute); var st = sndBtn.querySelector(".hero-id-snd-txt"); if (st) st.textContent = mute ? "Sound off" : "Sound on \u266a";
           sndBtn.setAttribute("aria-pressed", mute ? "false" : "true");
           if (!mute) jingle(1);
         });
@@ -1467,6 +1467,79 @@
         window.addEventListener(n, hello, { once: true });
       });
       setTimeout(hello, 700);
+
+      // Scroll-scrubbed ID Card -> Polaroid transition (#sec-about)
+      var aboutSec = document.getElementById("sec-about");
+      var polaroidStage = aboutSec ? aboutSec.querySelector(".portrait-stage") : null;
+      var ropeSvg = S.querySelector(".hero-id-rope");
+      var morphRaf = null;
+      var morphActive = false;
+
+      function updateMorph() {
+        morphRaf = null;
+        if (!aboutSec || !polaroidStage || window.innerWidth <= 900 || calm) {
+          if (polaroidStage) polaroidStage.style.opacity = "";
+          if (ropeSvg) { ropeSvg.style.opacity = ""; ropeSvg.style.transform = ""; }
+          r.style.opacity = "";
+          morphActive = false;
+          return;
+        }
+        var sy = window.scrollY || window.pageYOffset || 0;
+        var targetTop = aboutSec.getBoundingClientRect().top + sy;
+        var endY = Math.max(240, targetTop - window.innerHeight * 0.16);
+        var p = Math.max(0, Math.min(1, sy / endY));
+
+        if (p <= 0.01) {
+          morphActive = false;
+          polaroidStage.style.opacity = "0";
+          if (ropeSvg) { ropeSvg.style.opacity = "1"; ropeSvg.style.transform = ""; }
+          r.style.opacity = "1";
+          ensureLoop();
+          return;
+        }
+
+        morphActive = true;
+        if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
+
+        // Retract lanyard upward
+        var ropeOp = Math.max(0, 1 - p * 2.1);
+        if (ropeSvg) {
+          ropeSvg.style.opacity = ropeOp.toFixed(3);
+          ropeSvg.style.transform = "translate3d(0," + (-p * 140).toFixed(1) + "px,0)";
+        }
+
+        // Compute flight delta from stage resting center to polaroid center
+        var sRect = S.getBoundingClientRect();
+        var pRect = polaroidStage.getBoundingClientRect();
+        var cardW = r.offsetWidth || 220;
+        var cardH = r.offsetHeight || 420;
+        var startCX = sRect.left + sRect.width * 0.5;
+        var startCY = sRect.top + L + cardH * 0.55;
+        var endCX = pRect.left + pRect.width * 0.5;
+        var endCY = pRect.top + pRect.height * 0.5;
+
+        var dx = (endCX - startCX) * p;
+        var dy = (endCY - startCY) * p;
+        var scale = 1 + ((Math.min(1.18, Math.max(0.75, pRect.width / cardW)) - 1) * p);
+        var flipDeg = p * 180;
+
+        r.style.transform =
+          "translate3d(" + (sRect.width * 0.5 - cardW * 0.5 + dx).toFixed(1) + "px," +
+          (L + dy).toFixed(1) + "px,0) rotateY(" + flipDeg.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
+
+        // Single-copy crossfade near destination
+        var handoff = Math.max(0, Math.min(1, (p - 0.65) / 0.25));
+        r.style.opacity = (1 - handoff).toFixed(3);
+        polaroidStage.style.opacity = handoff.toFixed(3);
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!morphRaf) morphRaf = window.requestAnimationFrame(updateMorph);
+      }, { passive: true });
+      window.addEventListener("resize", function () {
+        if (!morphRaf) morphRaf = window.requestAnimationFrame(updateMorph);
+      });
+      updateMorph();
     }
 
     var canvas = document.getElementById("hero-open-canvas");
