@@ -3309,7 +3309,6 @@
               '<h2 class="craft-drops-title">Behind the work.<br/>Moments in progress.</h2>' +
               '<div class="craft-drops-actions">' +
                 '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
-                '<a class="craft-drops-btn craft-drops-btn--ghost" href="#/bts">My story</a>' +
               '</div>' +
             '</div>' +
             '<div class="craft-drops-stage" id="craft-drops-stage" role="listbox" aria-label="Studio snapshots">' +
@@ -3325,7 +3324,6 @@
                 return (
                   '<button type="button" role="option" class="craft-drop-card" data-drop-idx="' + idx + '" aria-label="' + escapeHtml(it.label) + '">' +
                     '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
-                    '<span class="craft-drop-cap">' + escapeHtml(it.label) + '</span>' +
                   '</button>'
                 );
               }).join("") +
@@ -3455,12 +3453,8 @@
       }
       cards.forEach(function (card, i) {
         card.addEventListener("click", function () {
-          if (i === active) {
-            window.location.hash = "#/bts";
-          } else {
-            active = i;
-            layoutDrops();
-          }
+          active = i;
+          layoutDrops();
         });
         card.addEventListener("keydown", function (e) {
           if (e.key === "ArrowRight") { e.preventDefault(); active = (active + 1) % cards.length; layoutDrops(); cards[active].focus(); }
