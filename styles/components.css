@@ -8185,3 +8185,442 @@ html[data-theme="dark"] .craft-loc-badge {
     min-height: 22px;
   }
 }
+
+/* =====================================================================
+   Studio Bento 4×4 Grid Redesign (#/craft)
+   ===================================================================== */
+.craft-bento-board.craft-bento-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* Equal corner radius & consistent inner padding on every tile */
+.craft-bento-grid-4 .craft-tile {
+  border-radius: 16px;
+  min-height: 0;
+  height: 100%;
+  padding: clamp(10px, 1.5vh, 16px);
+}
+
+/* Row 1–2 placements */
+.craft-bento-grid-4 .craft-tile--hero {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+}
+
+.craft-bento-grid-4 .craft-tile--vinyl {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+}
+
+.craft-bento-grid-4 .craft-tile--favs {
+  grid-column: 4 / 5;
+  grid-row: 1 / 3;
+}
+
+/* Row 3–4 placements */
+.craft-bento-grid-4 .craft-tile--toolkit {
+  grid-column: 1 / 3;
+  grid-row: 3 / 5;
+  border: 2px solid var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(8px, 1.1vh, 12px);
+}
+
+.craft-bento-grid-4 .craft-tile--match {
+  grid-column: 3 / 5;
+  grid-row: 3 / 4;
+}
+
+.craft-bento-grid-4 .craft-tile--chd {
+  grid-column: 3 / 5;
+  grid-row: 4 / 5;
+  padding: 0;
+}
+
+.craft-bento-grid-4 .craft-chd-face {
+  padding: clamp(10px, 1.4vh, 14px) clamp(12px, 1.4vw, 16px);
+}
+
+/* Hero Online status pill */
+.craft-hero-head-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.craft-hero-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+html[data-theme="dark"] .craft-hero-online {
+  background: #22252e;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f4f6;
+}
+
+/* Tall Vinyl tile */
+.craft-vinyl-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.craft-vinyl-apple-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.craft-vinyl-apple-icon:hover,
+.craft-vinyl-apple-icon:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  outline: none;
+}
+
+.craft-vinyl-tall-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: clamp(6px, 0.9vh, 10px);
+  padding-top: 2px;
+}
+
+.craft-bento-grid-4 .craft-vinyl-stage {
+  width: clamp(96px, 16vh, 148px);
+  height: clamp(96px, 16vh, 148px);
+}
+
+.craft-bento-grid-4 .craft-vinyl-arm {
+  top: 6px;
+  right: 2px;
+}
+
+.craft-bento-grid-4 .craft-vinyl-meta {
+  align-items: center;
+  max-width: 100%;
+}
+
+.craft-bento-grid-4 .craft-vinyl-progress {
+  width: 100%;
+  max-width: 210px;
+}
+
+.craft-bento-grid-4 .craft-vinyl-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.craft-bento-grid-4 .craft-vinyl-btn {
+  min-width: 54px;
+  height: 28px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Tall Favourite Things tile */
+.craft-bento-grid-4 .craft-fav-card {
+  width: clamp(82px, 14.5vh, 128px);
+}
+
+.craft-bento-grid-4 .craft-fav-stack {
+  min-height: 0;
+  flex: 1;
+}
+
+/* Match My Tools — 6 columns × 2 rows */
+.craft-bento-grid-4 .craft-match-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+/* Tabbed Toolkit Tile */
+.craft-tk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.craft-tk-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.craft-tk-tab {
+  appearance: none;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-ink-muted);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.craft-tk-tab:hover,
+.craft-tk-tab:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-ink);
+  outline: none;
+}
+
+.craft-tk-tab.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.craft-tk-panel {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-content: start;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.craft-tk-panel.is-fading {
+  opacity: 0;
+}
+
+.craft-tk-item {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink);
+  border-radius: 12px;
+  padding: clamp(6px, 0.9vh, 10px) 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 0;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-apple), border-color 0.16s ease;
+}
+
+.craft-tk-item:hover,
+.craft-tk-item:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.craft-tk-icon {
+  width: clamp(18px, 2.7vh, 24px);
+  height: clamp(18px, 2.7vh, 24px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.craft-tk-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.craft-tk-name {
+  font-family: var(--font-mono);
+  font-size: clamp(8.5px, 1.1vh, 10px);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.craft-tk-caption-bar {
+  border-top: 1px solid var(--color-border);
+  padding-top: clamp(6px, 0.9vh, 9px);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 22px;
+}
+
+.craft-tk-cap-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+}
+
+.craft-tk-cap-text {
+  font-family: var(--font-mono);
+  font-size: clamp(9.5px, 1.25vh, 11px);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-theme="dark"] .craft-tk-item {
+  background: #1e212a;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f4f6;
+}
+
+html[data-theme="dark"] .craft-tk-tab:hover,
+html[data-theme="dark"] .craft-tk-tab:focus-visible {
+  color: #f4f4f6;
+}
+
+html[data-theme="dark"] .craft-tk-tab.is-active {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .craft-tk-cap-text {
+  color: #d6dae6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-tk-panel,
+  .craft-tk-item {
+    transition: none !important;
+  }
+}
+
+/* Tablet (< 1024px): 2 columns */
+@media (max-width: 1023px) {
+  html.is-craft-page,
+  body.is-craft-page {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: auto !important;
+  }
+
+  .craft-bento-wrap {
+    height: auto !important;
+    padding: 24px 16px 80px;
+  }
+
+  .craft-bento-board.craft-bento-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    flex: none;
+  }
+
+  .craft-bento-grid-4 .craft-tile {
+    height: auto;
+  }
+
+  .craft-bento-grid-4 .craft-tile--hero {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    min-height: 280px;
+  }
+
+  .craft-bento-grid-4 .craft-tile--vinyl {
+    grid-column: 1 / 2;
+    grid-row: auto;
+    min-height: 300px;
+  }
+
+  .craft-bento-grid-4 .craft-tile--favs {
+    grid-column: 2 / 3;
+    grid-row: auto;
+    min-height: 300px;
+  }
+
+  .craft-bento-grid-4 .craft-tile--toolkit {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    min-height: 260px;
+  }
+
+  .craft-bento-grid-4 .craft-tile--match {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    min-height: 170px;
+  }
+
+  .craft-bento-grid-4 .craft-tile--chd {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    min-height: 160px;
+  }
+}
+
+/* Mobile (< 640px): single column in requested order */
+@media (max-width: 639px) {
+  .craft-bento-board.craft-bento-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .craft-bento-grid-4 .craft-tile--hero,
+  .craft-bento-grid-4 .craft-tile--vinyl,
+  .craft-bento-grid-4 .craft-tile--favs,
+  .craft-bento-grid-4 .craft-tile--toolkit,
+  .craft-bento-grid-4 .craft-tile--match,
+  .craft-bento-grid-4 .craft-tile--chd {
+    grid-column: 1 / 2;
+  }
+
+  .craft-bento-grid-4 .craft-match-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .craft-tk-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .craft-tk-cap-text {
+    white-space: normal;
+  }
+
+  .craft-bento-grid-4 .craft-tile--chd {
+    min-height: 230px;
+  }
+}
