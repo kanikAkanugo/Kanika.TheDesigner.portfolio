@@ -1909,6 +1909,7 @@
         tilt: -1.8,
         pal: ["#3A2540", "#ff7e67", "#fdfdfd", "#FFB347"],
         image: "assets/bts-drawing-to-canva.jpg",
+        imgPos: ["50% 82%"],
         s: [
           "I loved drawing and drew constantly. I chose non-medical in 11th despite disliking maths, because I wanted to keep creating. On Canva, I started building templates. This is where my design journey began."
         ]
