@@ -3110,7 +3110,6 @@
             '<div class="craft-vinyl-tall-body" style="padding:0;flex:1;min-height:0;">' +
               '<iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" style="width:100%;height:100%;min-height:240px;border:0;border-radius:12px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ" title="Kanika Apple Music Playlist"></iframe>' +
             '</div>' +
-            '</div>' +
             '<div class="craft-yt-hidden" id="craft-yt-player" aria-hidden="true"></div>' +
           '</section>' +
 
