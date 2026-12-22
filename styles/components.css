@@ -8667,10 +8667,13 @@ html[data-theme="dark"] .craft-hero-online {
 .craft-tk-panel {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  align-content: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: flex-start;
+  gap: 10px 28px;
+  padding: 8px 4px;
   opacity: 1;
   transition: opacity 0.2s ease;
 }
@@ -8685,15 +8688,22 @@ html[data-theme="dark"] .craft-hero-online {
   background: transparent;
   color: var(--color-ink);
   border-radius: 0;
-  padding: clamp(6px, 0.9vh, 10px) 6px;
-  display: flex;
-  flex-direction: column;
+  padding: 4px 0;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
+  justify-content: flex-start;
   min-height: 0;
   cursor: pointer;
+  position: relative;
   transition: transform 0.18s var(--ease-apple), color 0.16s ease;
+}
+
+.craft-tk-name {
+  font-family: var(--font-sans);
+  font-size: clamp(19px, 2.1vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .craft-tk-item:hover,
