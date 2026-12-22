@@ -1430,7 +1430,9 @@
       });
 
       if (meetBtn) {
-        meetBtn.addEventListener("click", function () {
+        meetBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
           wake();
           if (!calm) vx += 700;
           tone(1760, 0.16, 0.12, "sine");
