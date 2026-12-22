@@ -8912,7 +8912,7 @@ html[data-theme="dark"] .craft-tk-cap-text {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 24px 24px;
+  padding: 12px 24px 82px;
   box-sizing: border-box;
 }
 
@@ -8920,7 +8920,7 @@ html[data-theme="dark"] .craft-tk-cap-text {
   position: relative;
   width: 100%;
   max-width: 1100px;
-  height: min(640px, calc(100dvh - 110px));
+  height: min(560px, calc(100dvh - 170px));
   background: var(--color-surface, #ffffff);
   border: 1px solid var(--color-border-strong);
   border-radius: 24px;
@@ -8928,7 +8928,7 @@ html[data-theme="dark"] .craft-tk-cap-text {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(20px, 3.2vw, 40px) clamp(20px, 3.6vw, 44px) clamp(18px, 2.8vh, 28px);
+  padding: clamp(18px, 2.8vw, 34px) clamp(20px, 3.4vw, 42px) clamp(14px, 2.2vh, 22px);
   box-sizing: border-box;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.06);
   transition: background-color 0.35s var(--ease-apple), border-color 0.35s ease;
@@ -9301,7 +9301,7 @@ html[data-theme="dark"] .bts-tm-pol {
 
 .bts-tm-stop-lbl {
   position: absolute;
-  top: 20px;
+  top: 26px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--color-ink-muted);
