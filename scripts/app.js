@@ -2003,10 +2003,6 @@
                     '</div>' +
                   '</div>' +
                 '</div>' +
-                '<button type="button" class="bts-tm-hint" id="bts-tm-hint" aria-label="Scroll to previous chapter">' +
-                  '<span class="bts-tm-mouse" aria-hidden="true"><i></i></span>' +
-                  '<span>' + (SCROLL_TRAVELS_BACK ? 'Scroll ↓ to travel back in time' : 'Scroll ↓ to travel forward in time') + '</span>' +
-                '</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -2178,11 +2174,11 @@
 
       if (p > 0.02) {
         hasScrolledOnce = true;
-        hintEl.classList.add("is-hidden");
+        if (hintEl) hintEl.classList.add("is-hidden");
         if (hintIdleTimer) { clearTimeout(hintIdleTimer); hintIdleTimer = null; }
-      } else if (hasScrolledOnce && !hintIdleTimer) {
+      } else if (hasScrolledOnce && hintEl && !hintIdleTimer) {
         hintIdleTimer = setTimeout(function () {
-          if (getScrollProgress() <= 0.02) hintEl.classList.remove("is-hidden");
+          if (getScrollProgress() <= 0.02 && hintEl) hintEl.classList.remove("is-hidden");
           hintIdleTimer = null;
         }, 5000);
       }
