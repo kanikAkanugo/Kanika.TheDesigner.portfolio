@@ -3301,95 +3301,80 @@
     appRoot.innerHTML =
       '<section class="craft-bento-wrap" aria-label="Kanika Studio Bento">' +
         '<a class="case-back-link craft-back-link" href="#/">← Back to Portfolio</a>' +
-        '<div class="craft-bento-board craft-bento-grid-4">' +
-          '<!-- 1. Hero Tile (Cols 1-2, Rows 1-2) -->' +
-          '<div class="craft-tile craft-tile--hero">' +
-            '<div class="craft-hero-head">' +
-              '<a class="craft-hero-emblem" href="#/" aria-label="Kanika home">' +
-                renderBurstStarSvg("craft-hero-star", "#FF583B") +
-              '</a>' +
-              '<div class="craft-hero-head-right">' +
-                '<span class="craft-hero-online"><span class="craft-online-dot" aria-hidden="true"></span>Online</span>' +
-                '<div class="craft-hero-clock">' +
-                  '<span class="craft-clock-date" id="craft-clock-date">' + escapeHtml(dateStr) + '</span>' +
-                  '<strong class="craft-clock-time" id="craft-clock-time">' + escapeHtml(formatClock(now)) + '</strong>' +
-                '</div>' +
-              '</div>' +
+        '<div class="craft-bento-board craft-bento-redesign">' +
+          '<!-- 1. Left Full-Height Mindmap Card (~60% width) -->' +
+          '<section class="craft-tile craft-tile--mindmap" id="craft-mindmap-tile" aria-label="Kanika creative world and project thumbnails">' +
+            '<svg class="craft-mindmap-svg" id="craft-mindmap-svg" aria-hidden="true"></svg>' +
+            '<div class="craft-mm-thumb" data-mm="0" style="left:4%;top:6%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-drawing-to-canva.jpg" alt="Drawing to Canva" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="1" style="left:24%;top:5%;width:13%;aspect-ratio:4/5;"><img src="assets/bts-discovering-1.jpg" alt="Discovering UX/UI" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="2" style="left:46%;top:6%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-now-next-book.jpg" alt="Design Decisions book" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="3" style="left:70%;top:7%;width:15%;aspect-ratio:4/3;"><img src="assets/bts-now-next-ipad.jpg" alt="AI design exploration" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="4" style="left:11%;top:27%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-learning-1.jpg" alt="Learning the craft" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="5" style="left:32%;top:29%;width:15%;aspect-ratio:4/3;"><img src="assets/bts-field-1.jpg" alt="Field research presentation" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="6" style="left:6%;top:52%;width:15%;aspect-ratio:4/3;"><img src="assets/bts-field-2.jpg" alt="User research session" /></div>' +
+            '<div class="craft-mm-thumb" data-mm="7" style="left:18%;top:74%;width:14%;aspect-ratio:4/3;"><img src="assets/bts-learning-2.jpg" alt="Studio work" /></div>' +
+            '<div class="craft-mindmap-person" id="craft-mindmap-person">' +
+              '<img src="assets/kanika-portrait.jpg" alt="Kanika Kanugo" />' +
             '</div>' +
-            '<div class="craft-hero-main">' +
-              '<h1 class="craft-hero-statement">' +
-                'HELLO: I AM KANIKA <span class="craft-inline-star" aria-hidden="true">✸</span><br/>' +
-                'UX/UI + BRAND &amp; AI<br/>' +
-                'PRODUCT DESIGNER.' +
-              '</h1>' +
-            '</div>' +
-            '<div class="craft-hero-foot">' +
-              '<div class="craft-links-grid">' +
-                '<a href="' + escapeHtml(DATA.owner.behance) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">BEHANCE</a>' +
-                '<a href="mailto:' + escapeHtml(DATA.owner.email) + '">EMAIL</a>' +
-                '<a href="' + escapeHtml(DATA.owner.linkedin) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">LINKEDIN</a>' +
-                '<a href="' + escapeHtml(DATA.owner.resumeUrl) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">RESUME</a>' +
-              '</div>' +
-              '<span class="craft-loc-badge"><span class="live-loc-dot" aria-hidden="true"></span>Chandigarh, IN</span>' +
-            '</div>' +
-          '</div>' +
+          '</section>' +
 
-          '<!-- 2. On Repeat Vinyl Tile (Col 3, Rows 1-2) -->' +
-          '<section class="craft-tile craft-tile--vinyl" id="craft-vinyl-tile" tabindex="0" aria-label="On repeat vinyl music player">' +
-            '<div class="craft-vinyl-head">' +
-              '<span class="craft-vinyl-heading">On repeat <span class="craft-vinyl-star" aria-hidden="true">✸</span></span>' +
-              '<span class="craft-vinyl-head-right">' +
-                '<span class="craft-vinyl-count" id="craft-vinyl-count">01 / ' + String(CRAFT_PLAYLIST.length).padStart(2, "0") + '</span>' +
-                '<a class="craft-vinyl-apple-icon" href="' + escapeHtml(APPLE_MUSIC_PLAYLIST_URL) + '" target="_blank" rel="noopener" aria-label="Open full playlist on Apple Music" title="Apple Music">↗</a>' +
-              '</span>' +
-            '</div>' +
-            '<div class="craft-vinyl-tall-body">' +
-              '<div class="craft-vinyl-stage">' +
-                '<button type="button" class="craft-vinyl-disc-btn" id="craft-vinyl-disc-btn" aria-label="Play or pause current track">' +
-                  '<span class="craft-vinyl-disc" id="craft-vinyl-disc">' +
-                    '<span class="craft-vinyl-sheen" aria-hidden="true"></span>' +
-                    '<span class="craft-vinyl-label">' +
-                      '<img class="craft-vinyl-cover" id="craft-vinyl-cover" src="' + renderVinylCoverPlaceholderSvg(CRAFT_PLAYLIST[0], 0) + '" alt="' + escapeHtml(CRAFT_PLAYLIST[0].title) + '" />' +
-                    '</span>' +
-                    '<span class="craft-vinyl-hole" aria-hidden="true"></span>' +
-                  '</span>' +
-                '</button>' +
-                '<span class="craft-vinyl-arm" id="craft-vinyl-arm" aria-hidden="true">' +
-                  '<span class="craft-vinyl-arm-pivot"></span>' +
-                  '<span class="craft-vinyl-arm-rod"></span>' +
-                  '<span class="craft-vinyl-arm-head"></span>' +
+          '<!-- 2. Top Right Row: Favourite Things + On Repeat -->' +
+          '<div class="craft-right-top">' +
+            '<section class="craft-tile craft-tile--favs" id="craft-favs-tile" aria-label="Favourite things">' +
+              '<div class="craft-fav-head">' +
+                '<span class="craft-fav-heading">Favourite things <span class="craft-fav-star" aria-hidden="true">✸</span></span>' +
+                '<button type="button" class="craft-fav-next" id="craft-fav-next" aria-label="Next favourite">Next →</button>' +
+              '</div>' +
+              '<button type="button" class="craft-fav-stack" id="craft-fav-stack" aria-label="Favourite things photo stack, click for next">' +
+                favCardsHtml +
+              '</button>' +
+              '<div class="craft-fav-meta">' +
+                '<strong class="craft-fav-name" id="craft-fav-name">' + escapeHtml(CRAFT_FAVOURITES[0].name) + '</strong>' +
+                '<p class="craft-fav-caption" id="craft-fav-caption" aria-live="polite">' + escapeHtml(CRAFT_FAVOURITES[0].caption) + '</p>' +
+                '<div class="craft-fav-dots" id="craft-fav-dots" aria-hidden="true">' + favDotsHtml + '</div>' +
+              '</div>' +
+            '</section>' +
+
+            '<section class="craft-tile craft-tile--vinyl" id="craft-vinyl-tile" tabindex="0" aria-label="On repeat vinyl music player">' +
+              '<div class="craft-vinyl-head">' +
+                '<span class="craft-vinyl-heading">On repeat <span class="craft-vinyl-star" aria-hidden="true">✸</span></span>' +
+                '<span class="craft-vinyl-head-right">' +
+                  '<span class="craft-vinyl-count" id="craft-vinyl-count">01 / ' + String(CRAFT_PLAYLIST.length).padStart(2, "0") + '</span>' +
+                  '<a class="craft-vinyl-apple-icon" href="' + escapeHtml(APPLE_MUSIC_PLAYLIST_URL) + '" target="_blank" rel="noopener" aria-label="Open full playlist on Apple Music" title="Apple Music">↗</a>' +
                 '</span>' +
               '</div>' +
-              '<div class="craft-vinyl-meta">' +
-                '<strong class="craft-vinyl-title" id="craft-vinyl-title">' + escapeHtml(CRAFT_PLAYLIST[0].title) + '</strong>' +
-                '<span class="craft-vinyl-artist" id="craft-vinyl-artist">' + escapeHtml(CRAFT_PLAYLIST[0].artist) + '</span>' +
+              '<div class="craft-vinyl-tall-body">' +
+                '<div class="craft-vinyl-stage">' +
+                  '<button type="button" class="craft-vinyl-disc-btn" id="craft-vinyl-disc-btn" aria-label="Play or pause current track">' +
+                    '<span class="craft-vinyl-disc" id="craft-vinyl-disc">' +
+                      '<span class="craft-vinyl-sheen" aria-hidden="true"></span>' +
+                      '<span class="craft-vinyl-label">' +
+                        '<img class="craft-vinyl-cover" id="craft-vinyl-cover" src="' + renderVinylCoverPlaceholderSvg(CRAFT_PLAYLIST[0], 0) + '" alt="' + escapeHtml(CRAFT_PLAYLIST[0].title) + '" />' +
+                      '</span>' +
+                      '<span class="craft-vinyl-hole" aria-hidden="true"></span>' +
+                    '</span>' +
+                  '</button>' +
+                  '<span class="craft-vinyl-arm" id="craft-vinyl-arm" aria-hidden="true">' +
+                    '<span class="craft-vinyl-arm-pivot"></span>' +
+                    '<span class="craft-vinyl-arm-rod"></span>' +
+                    '<span class="craft-vinyl-arm-head"></span>' +
+                  '</span>' +
+                '</div>' +
+                '<div class="craft-vinyl-meta">' +
+                  '<strong class="craft-vinyl-title" id="craft-vinyl-title">' + escapeHtml(CRAFT_PLAYLIST[0].title) + '</strong>' +
+                  '<span class="craft-vinyl-artist" id="craft-vinyl-artist">' + escapeHtml(CRAFT_PLAYLIST[0].artist) + '</span>' +
+                '</div>' +
+                '<input type="range" class="craft-vinyl-progress" id="craft-vinyl-progress" min="0" max="100" value="0" step="0.5" aria-label="Track progress" />' +
+                '<div class="craft-vinyl-controls">' +
+                  '<button type="button" class="craft-vinyl-btn craft-vinyl-btn--play" id="craft-vinyl-play" aria-label="Play">▶</button>' +
+                  '<button type="button" class="craft-vinyl-btn" id="craft-vinyl-next" aria-label="Next track">Next →</button>' +
+                '</div>' +
               '</div>' +
-              '<input type="range" class="craft-vinyl-progress" id="craft-vinyl-progress" min="0" max="100" value="0" step="0.5" aria-label="Track progress" />' +
-              '<div class="craft-vinyl-controls">' +
-                '<button type="button" class="craft-vinyl-btn craft-vinyl-btn--play" id="craft-vinyl-play" aria-label="Play">▶</button>' +
-                '<button type="button" class="craft-vinyl-btn" id="craft-vinyl-next" aria-label="Next track">Next →</button>' +
-              '</div>' +
-            '</div>' +
-            '<div class="craft-yt-hidden" id="craft-yt-player" aria-hidden="true"></div>' +
-          '</section>' +
+              '<div class="craft-yt-hidden" id="craft-yt-player" aria-hidden="true"></div>' +
+            '</section>' +
+          '</div>' +
 
-          '<!-- 3. Favourite Things Tile (Col 4, Rows 1-2) -->' +
-          '<section class="craft-tile craft-tile--favs" id="craft-favs-tile" aria-label="Favourite things">' +
-            '<div class="craft-fav-head">' +
-              '<span class="craft-fav-heading">Favourite things <span class="craft-fav-star" aria-hidden="true">✸</span></span>' +
-              '<button type="button" class="craft-fav-next" id="craft-fav-next" aria-label="Next favourite">Next →</button>' +
-            '</div>' +
-            '<button type="button" class="craft-fav-stack" id="craft-fav-stack" aria-label="Favourite things photo stack, click for next">' +
-              favCardsHtml +
-            '</button>' +
-            '<div class="craft-fav-meta">' +
-              '<strong class="craft-fav-name" id="craft-fav-name">' + escapeHtml(CRAFT_FAVOURITES[0].name) + '</strong>' +
-              '<p class="craft-fav-caption" id="craft-fav-caption" aria-live="polite">' + escapeHtml(CRAFT_FAVOURITES[0].caption) + '</p>' +
-              '<div class="craft-fav-dots" id="craft-fav-dots" aria-hidden="true">' + favDotsHtml + '</div>' +
-            '</div>' +
-          '</section>' +
-
-          '<!-- 4. The Toolkit Tile (Cols 1-2, Rows 3-4) -->' +
+          '<!-- 3. Bottom Right: The Toolkit Tile -->' +
           '<section class="craft-tile craft-tile--toolkit" id="craft-toolkit-tile" aria-labelledby="craft-toolkit-heading">' +
             '<header class="craft-toolkit-head">' +
               '<h2 class="craft-toolkit-title" id="craft-toolkit-heading">The <span style="color:var(--color-primary);">toolkit</span> <span class="bts-events-star" aria-hidden="true">✸</span></h2>' +
@@ -3401,81 +3386,37 @@
               '<span class="craft-tk-cap-text" id="craft-tk-cap-text"></span>' +
             '</div>' +
           '</section>' +
-
-          '<!-- 5. Match My Tools Game (Cols 3-4, Row 3) -->' +
-          '<section class="craft-tile craft-tile--match" id="craft-match-tile" aria-label="Match my tools memory game">' +
-            '<div class="craft-match-head">' +
-              '<span class="craft-match-title">Match my tools <span class="craft-match-star" aria-hidden="true">✸</span></span>' +
-              '<span class="craft-match-stats">' +
-                '<span id="craft-match-moves">Moves: 0</span>' +
-                '<span id="craft-match-best">Best: –</span>' +
-              '</span>' +
-            '</div>' +
-            '<div class="craft-match-grid" id="craft-match-grid"></div>' +
-            '<p class="craft-match-caption" id="craft-match-caption" aria-live="polite"></p>' +
-            '<div class="craft-match-win hidden" id="craft-match-win" role="status" aria-live="polite">' +
-              '<span class="craft-match-win-text" id="craft-match-win-text"></span>' +
-              '<button type="button" class="craft-match-again" id="craft-match-again">Play again</button>' +
-            '</div>' +
-          '</section>' +
-
-          '<!-- 6. Chandigarh Corner Tile (Cols 3-4, Row 4) -->' +
-          '<section class="craft-tile craft-tile--chd mood-afternoon" id="craft-chd-tile" aria-label="Chandigarh corner">' +
-            '<div class="craft-chd-inner" id="craft-chd-inner">' +
-              '<div class="craft-chd-face craft-chd-front">' +
-                '<div class="craft-chd-info">' +
-                  '<div class="craft-chd-head">' +
-                    '<span class="craft-chd-title">Chandigarh corner <span class="craft-chd-star" aria-hidden="true">✸</span></span>' +
-                    '<button type="button" class="craft-chd-unit" id="craft-chd-unit" aria-label="Switch temperature unit between Celsius and Fahrenheit">°C / °F</button>' +
-                  '</div>' +
-                  '<div class="craft-chd-time-row">' +
-                    '<div class="craft-chd-clock-wrap" aria-live="off">' +
-                      '<span class="craft-chd-date" id="craft-chd-date"></span>' +
-                      '<strong class="craft-chd-clock" id="craft-chd-clock" aria-hidden="true">--:--:--</strong>' +
-                    '</div>' +
-                    '<div class="craft-chd-weather" id="craft-chd-weather">Loading…</div>' +
-                  '</div>' +
-                  '<p class="craft-chd-greeting" id="craft-chd-greeting"></p>' +
-                '</div>' +
-                '<div class="craft-chd-spot-side">' +
-                  '<button type="button" class="craft-chd-polaroid-btn" id="craft-chd-flip" aria-label="Flip to see coffee spot details">' +
-                    '<span class="craft-chd-polaroid">' +
-                      '<img class="craft-chd-spot-img" id="craft-chd-spot-img" src="' + renderChdSpotPlaceholderSvg(CRAFT_COFFEE_SPOTS[0], 0) + '" alt="' + escapeHtml(CRAFT_COFFEE_SPOTS[0].name) + '" />' +
-                    '</span>' +
-                    '<span class="craft-chd-spot-text">' +
-                      '<strong id="craft-chd-spot-name">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].name) + '</strong>' +
-                      '<span id="craft-chd-spot-cap">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].caption) + '</span>' +
-                    '</span>' +
-                  '</button>' +
-                  '<div class="craft-chd-spot-ctrl">' +
-                    '<div class="craft-chd-dots" id="craft-chd-dots" aria-hidden="true">' +
-                      CRAFT_COFFEE_SPOTS.map(function (_, i) {
-                        return '<span class="craft-chd-dot' + (i === 0 ? " is-active" : "") + '"></span>';
-                      }).join("") +
-                    '</div>' +
-                    '<button type="button" class="craft-chd-next" id="craft-chd-next" aria-label="Next coffee spot">Next spot →</button>' +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="craft-chd-face craft-chd-back" aria-hidden="true" id="craft-chd-back">' +
-                '<div class="craft-chd-back-head">' +
-                  '<div>' +
-                    '<strong class="craft-chd-back-name" id="craft-chd-back-name">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].name) + '</strong>' +
-                    '<span class="craft-chd-back-area" id="craft-chd-back-area">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].area) + '</span>' +
-                  '</div>' +
-                  '<button type="button" class="craft-chd-back-btn" id="craft-chd-unflip" aria-label="Back to Chandigarh clock and weather">← Back</button>' +
-                '</div>' +
-                '<div class="craft-chd-back-body">' +
-                  '<p><span>Why I love it:</span> <em id="craft-chd-back-why">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].why) + '</em></p>' +
-                  '<p><span>My order:</span> <em id="craft-chd-back-order">' + escapeHtml(CRAFT_COFFEE_SPOTS[0].order) + '</em></p>' +
-                '</div>' +
-                '<a class="craft-chd-maps" id="craft-chd-maps" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CRAFT_COFFEE_SPOTS[0].mapsQuery) + '" target="_blank" rel="noopener" aria-label="Get directions on Google Maps">Get directions ↗</a>' +
-              '</div>' +
-            '</div>' +
-          '</section>' +
         '</div>' +
       '</section>';
 
+    
+    function drawMindmapLines() {
+      var card = document.getElementById("craft-mindmap-tile");
+      var svg = document.getElementById("craft-mindmap-svg");
+      var person = document.getElementById("craft-mindmap-person");
+      if (!card || !svg || !person) return;
+      var cr = card.getBoundingClientRect();
+      if (!cr.width || !cr.height) return;
+      var pr = person.getBoundingClientRect();
+      var hx = pr.left - cr.left + pr.width * 0.5;
+      var hy = pr.top - cr.top + pr.height * 0.14;
+      var thumbs = card.querySelectorAll(".craft-mm-thumb");
+      var paths = "";
+      thumbs.forEach(function (t) {
+        var tr = t.getBoundingClientRect();
+        var tx = tr.left - cr.left + tr.width * 0.5;
+        var ty = tr.top - cr.top + tr.height * 0.5;
+        var c1x = hx;
+        var c1y = hy - Math.max(40, (hy - ty) * 0.65);
+        var c2x = tx + (hx - tx) * 0.35;
+        var c2y = ty + Math.max(24, (hy - ty) * 0.35);
+        paths += '<path d="M ' + hx.toFixed(1) + ' ' + hy.toFixed(1) + ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + '"/>';
+      });
+      svg.innerHTML = paths;
+    }
+    window.requestAnimationFrame(drawMindmapLines);
+    setTimeout(drawMindmapLines, 180);
+    window.addEventListener("resize", drawMindmapLines);
     var clockEl = document.getElementById("craft-clock-time");
     var dateEl = document.getElementById("craft-clock-date");
     var clockTimer = window.setInterval(function () {
