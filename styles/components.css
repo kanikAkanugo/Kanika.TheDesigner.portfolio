@@ -9677,7 +9677,7 @@ html[data-theme="dark"] .bts-st-read-btn {
 /* Photo Tile */
 .bts-st-photo-tile {
   position: relative;
-  background: var(--color-surface, #ffffff);
+  background: #111113;
   border-radius: 16px;
   overflow: hidden;
   min-height: 0;
@@ -9690,7 +9690,7 @@ html[data-theme="dark"] .bts-st-read-btn {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 16px;
   display: block;
   transition: opacity 0.2s ease;
