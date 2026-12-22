@@ -604,7 +604,7 @@
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="hero-id-hint">Click anywhere for sound. Tap the card to flip, pull for lights.<br /><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true">Sound on</button></div>' +
+              '<div class="hero-id-hint"><span class="hero-id-hint-line">Click anywhere for sound. Tap the card to flip, pull for lights.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">✶</span> Sound on ♪</button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -1443,7 +1443,7 @@
         sndBtn.addEventListener("click", function () {
           mute = !mute;
           wake();
-          sndBtn.textContent = mute ? "Sound off" : "Sound on";
+          sndBtn.innerHTML = mute ? '<span class="snd-star" aria-hidden="true">✶</span> Sound off' : '<span class="snd-star" aria-hidden="true">✶</span> Sound on ♪';
           sndBtn.setAttribute("aria-pressed", mute ? "false" : "true");
           if (!mute) jingle(1);
         });
