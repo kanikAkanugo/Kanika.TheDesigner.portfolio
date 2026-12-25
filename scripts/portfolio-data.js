@@ -308,7 +308,7 @@ window.PORTFOLIO_DATA = {
       title: "Pharmaceutical",
       subtitle: "Design Project - 2",
       product: "SealQ",
-      externalCaseStudyUrl: "https://www.figma.com/deck/Jx8NgdfFYxB1zs0GzSsp2r/Pharmaceutical?node-id=1-117&t=12EB7gtdHZfhl1xA-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
+      externalCaseStudyUrl: "https://www.figma.com/deck/Jx8NgdfFYxB1zs0GzSsp2r/Pharmaceutical?node-id=1-117&t=yuHezpXJS2lr6G4J-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
       gradient: "linear-gradient(135deg, #439fff 12%, #2d8ff6 48%, #0471e4 86%)",
       accent: "#0471e4",
       images: [

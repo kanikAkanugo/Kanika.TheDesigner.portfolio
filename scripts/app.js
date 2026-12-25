@@ -1802,9 +1802,13 @@
 
     var hasExternalUrl = Boolean(proj.externalCaseStudyUrl && proj.externalCaseStudyUrl.trim());
     var ctaHref = hasExternalUrl ? proj.externalCaseStudyUrl : "#";
-    var ctaAttrs = hasExternalUrl
-      ? ' target="_blank" rel="noopener noreferrer" data-cursor="external"'
-      : ' data-cursor="external"';
+    var isFigmaEmbed = hasExternalUrl && proj.externalCaseStudyUrl.indexOf("figma.com") !== -1;
+    var ctaAttrs = isFigmaEmbed
+      ? ' data-cursor="case-study"'
+      : (hasExternalUrl
+        ? ' target="_blank" rel="noopener noreferrer" data-cursor="external"'
+        : ' data-cursor="external"');
+    var ctaLabel = isFigmaEmbed ? 'View Full Case Study' : 'View Full Case Study ↗';
 
     var visualsHtml = imgsHtml;
     if (proj.slug === "pharmaceutical") {
@@ -1890,7 +1894,7 @@
             (proj.heroLabel && proj.subtitle ? '<div style="margin:-4px 0 10px;font-size:16px;font-weight:500;opacity:0.92;letter-spacing:-0.01em;">' + escapeHtml(proj.subtitle) + '</div>' : '') +
             '<p style="margin:0;font-size:15px;opacity:0.94;">' + escapeHtml(proj.summary) + '</p>' +
             '<div class="case-cta-row">' +
-              '<a class="case-cta-btn" id="case-cta-btn" href="' + escapeHtml(ctaHref) + '"' + ctaAttrs + '>View Full Case Study ↗</a>' +
+              '<a class="case-cta-btn" id="case-cta-btn" href="' + escapeHtml(ctaHref) + '"' + ctaAttrs + '>' + ctaLabel + '</a>' +
               '<span class="case-cta-note hidden" id="case-cta-note">Behance / Figma link coming soon</span>' +
             '</div>' +
           '</div>' +
@@ -1911,7 +1915,50 @@
       '</article>' +
       renderFooter();
 
-    if (!hasExternalUrl) {
+    if (isFigmaEmbed) {
+      var embedBtn = document.getElementById("case-cta-btn");
+      if (embedBtn) {
+        embedBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var existing = document.getElementById("case-embed-modal");
+          if (existing) existing.remove();
+          var embedSrc = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(proj.externalCaseStudyUrl);
+          var modal = document.createElement("div");
+          modal.id = "case-embed-modal";
+          modal.className = "case-embed-modal";
+          modal.setAttribute("role", "dialog");
+          modal.setAttribute("aria-modal", "true");
+          modal.setAttribute("aria-label", proj.title + " full case study");
+          modal.innerHTML =
+            '<div class="case-embed-dialog">' +
+              '<div class="case-embed-head">' +
+                '<span class="case-embed-title">' + escapeHtml(proj.title) + ' — Case Study</span>' +
+                '<button type="button" class="case-embed-close" id="case-embed-close" aria-label="Close case study">Close ×</button>' +
+              '</div>' +
+              '<iframe class="case-embed-frame" src="' + escapeHtml(embedSrc) + '" allowfullscreen loading="lazy" title="' + escapeHtml(proj.title) + ' Figma deck"></iframe>' +
+            '</div>';
+          document.body.appendChild(modal);
+          document.body.style.overflow = "hidden";
+          function closeEmbed() {
+            modal.remove();
+            document.body.style.overflow = "";
+            document.removeEventListener("keydown", onEsc);
+          }
+          function onEsc(ev) {
+            if (ev.key === "Escape") closeEmbed();
+          }
+          document.addEventListener("keydown", onEsc);
+          modal.addEventListener("click", function (ev) {
+            if (ev.target === modal) closeEmbed();
+          });
+          var closeBtn = document.getElementById("case-embed-close");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", closeEmbed);
+            closeBtn.focus();
+          }
+        });
+      }
+    } else if (!hasExternalUrl) {
       var ctaBtn = document.getElementById("case-cta-btn");
       var ctaNote = document.getElementById("case-cta-note");
       if (ctaBtn && ctaNote) {

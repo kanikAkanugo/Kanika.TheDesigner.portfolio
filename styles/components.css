@@ -11062,3 +11062,79 @@ html[data-theme="dark"] .craft-drop-cap {
     width: 170px;
   }
 }
+
+/* ---------- In-Portfolio Case Study Embed Modal ---------- */
+.case-embed-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.5vw, 28px);
+  background: rgba(12, 12, 14, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.case-embed-dialog {
+  width: 100%;
+  max-width: 1280px;
+  height: min(88vh, 860px);
+  background: var(--color-surface, #ffffff);
+  color: var(--color-ink, #111111);
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+
+.case-embed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
+  background: var(--color-surface, #ffffff);
+}
+
+.case-embed-title {
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.case-embed-close {
+  appearance: none;
+  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.14));
+  background: transparent;
+  color: var(--color-ink, #111111);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.case-embed-close:hover,
+.case-embed-close:focus-visible {
+  background: var(--color-primary, #de3d1f);
+  border-color: var(--color-primary, #de3d1f);
+  color: #ffffff;
+  outline: none;
+}
+
+.case-embed-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111111;
+}
