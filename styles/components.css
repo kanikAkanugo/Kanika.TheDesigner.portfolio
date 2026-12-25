@@ -11149,6 +11149,10 @@ html[data-theme="dark"] .craft-drop-cap {
   background: var(--color-surface, #ffffff);
 }
 
+.case-embed-stage--pdf {
+  max-width: none;
+}
+
 .case-embed-frame {
   width: calc(100% + 4px);
   height: calc(100% + 4px);

@@ -1802,13 +1802,15 @@
 
     var hasExternalUrl = Boolean(proj.externalCaseStudyUrl && proj.externalCaseStudyUrl.trim());
     var ctaHref = hasExternalUrl ? proj.externalCaseStudyUrl : "#";
+    var isPdfEmbed = hasExternalUrl && /\.pdf(\?|#|$)/i.test(proj.externalCaseStudyUrl);
     var isFigmaEmbed = hasExternalUrl && proj.externalCaseStudyUrl.indexOf("figma.com") !== -1;
-    var ctaAttrs = isFigmaEmbed
+    var isInlineEmbed = isPdfEmbed || isFigmaEmbed;
+    var ctaAttrs = isInlineEmbed
       ? ' data-cursor="case-study"'
       : (hasExternalUrl
         ? ' target="_blank" rel="noopener noreferrer" data-cursor="external"'
         : ' data-cursor="external"');
-    var ctaLabel = isFigmaEmbed ? 'View Full Case Study' : 'View Full Case Study ↗';
+    var ctaLabel = isInlineEmbed ? 'View Full Case Study' : 'View Full Case Study ↗';
 
     var visualsHtml = imgsHtml;
     if (proj.slug === "pharmaceutical") {
@@ -1915,11 +1917,12 @@
       '</article>' +
       renderFooter();
 
-    if (isFigmaEmbed) {
+    if (isInlineEmbed) {
       var existingModal = document.getElementById("case-embed-modal");
       if (existingModal) existingModal.remove();
-      var figmaUrl = proj.externalCaseStudyUrl.replace("scaling=min-zoom", "scaling=scale-down-width");
-      var embedSrc = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(figmaUrl);
+      var embedSrc = isPdfEmbed
+        ? (proj.externalCaseStudyUrl + "#toolbar=1&navpanes=0&view=FitH")
+        : ("https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(proj.externalCaseStudyUrl.replace("scaling=min-zoom", "scaling=scale-down-width")));
       var modal = document.createElement("div");
       modal.id = "case-embed-modal";
       modal.className = "case-embed-modal";
