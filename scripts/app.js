@@ -1921,7 +1921,7 @@
       var existingModal = document.getElementById("case-embed-modal");
       if (existingModal) existingModal.remove();
       var embedSrc = isPdfEmbed
-        ? (proj.externalCaseStudyUrl + "#toolbar=0&navpanes=0&scrollbar=1&view=FitH")
+        ? (proj.externalCaseStudyUrl + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH")
         : ("https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(proj.externalCaseStudyUrl.replace("scaling=min-zoom", "scaling=scale-down-width")));
       var modal = document.createElement("div");
       modal.id = "case-embed-modal";
