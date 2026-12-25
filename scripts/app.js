@@ -1916,46 +1916,53 @@
       renderFooter();
 
     if (isFigmaEmbed) {
+      var existingModal = document.getElementById("case-embed-modal");
+      if (existingModal) existingModal.remove();
+      var figmaUrl = proj.externalCaseStudyUrl.replace("scaling=min-zoom", "scaling=scale-down-width");
+      var embedSrc = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(figmaUrl);
+      var modal = document.createElement("div");
+      modal.id = "case-embed-modal";
+      modal.className = "case-embed-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-hidden", "true");
+      modal.setAttribute("aria-label", proj.title + " full case study");
+      modal.innerHTML =
+        '<div class="case-embed-dialog">' +
+          '<div class="case-embed-head">' +
+            '<span class="case-embed-title">' + escapeHtml(proj.title) + ' — Case Study</span>' +
+            '<button type="button" class="case-embed-close" id="case-embed-close" aria-label="Close case study">Close ×</button>' +
+          '</div>' +
+          '<div class="case-embed-stage">' +
+            '<iframe class="case-embed-frame" src="' + escapeHtml(embedSrc) + '" allowfullscreen title="' + escapeHtml(proj.title) + ' Figma deck"></iframe>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      function closeEmbed() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        document.removeEventListener("keydown", onEsc);
+      }
+      function onEsc(ev) {
+        if (ev.key === "Escape") closeEmbed();
+      }
+      modal.addEventListener("click", function (ev) {
+        if (ev.target === modal) closeEmbed();
+      });
+      var closeBtn = document.getElementById("case-embed-close");
+      if (closeBtn) closeBtn.addEventListener("click", closeEmbed);
+
       var embedBtn = document.getElementById("case-cta-btn");
       if (embedBtn) {
         embedBtn.addEventListener("click", function (e) {
           e.preventDefault();
-          var existing = document.getElementById("case-embed-modal");
-          if (existing) existing.remove();
-          var figmaUrl = proj.externalCaseStudyUrl.replace("scaling=min-zoom", "scaling=scale-down-width"); if (figmaUrl.indexOf("hide-ui=") === -1) figmaUrl += "&hide-ui=1"; var embedSrc = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(figmaUrl);
-          var modal = document.createElement("div");
-          modal.id = "case-embed-modal";
-          modal.className = "case-embed-modal";
-          modal.setAttribute("role", "dialog");
-          modal.setAttribute("aria-modal", "true");
-          modal.setAttribute("aria-label", proj.title + " full case study");
-          modal.innerHTML =
-            '<div class="case-embed-dialog">' +
-              '<div class="case-embed-head">' +
-                '<span class="case-embed-title">' + escapeHtml(proj.title) + ' — Case Study</span>' +
-                '<button type="button" class="case-embed-close" id="case-embed-close" aria-label="Close case study">Close ×</button>' +
-              '</div>' +
-              '<iframe class="case-embed-frame" src="' + escapeHtml(embedSrc) + '" allowfullscreen title="' + escapeHtml(proj.title) + ' Figma deck"></iframe>' +
-            '</div>';
-          document.body.appendChild(modal);
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
-          function closeEmbed() {
-            modal.remove();
-            document.body.style.overflow = "";
-            document.removeEventListener("keydown", onEsc);
-          }
-          function onEsc(ev) {
-            if (ev.key === "Escape") closeEmbed();
-          }
           document.addEventListener("keydown", onEsc);
-          modal.addEventListener("click", function (ev) {
-            if (ev.target === modal) closeEmbed();
-          });
-          var closeBtn = document.getElementById("case-embed-close");
-          if (closeBtn) {
-            closeBtn.addEventListener("click", closeEmbed);
-            closeBtn.focus();
-          }
+          if (closeBtn) closeBtn.focus();
         });
       }
     } else if (!hasExternalUrl) {

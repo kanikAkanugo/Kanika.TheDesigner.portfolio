@@ -11073,6 +11073,16 @@ html[data-theme="dark"] .craft-drop-cap {
   justify-content: stretch;
   padding: 0;
   background: var(--color-surface, #ffffff);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.case-embed-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .case-embed-dialog {
@@ -11129,12 +11139,20 @@ html[data-theme="dark"] .craft-drop-cap {
   outline: none;
 }
 
-.case-embed-frame {
+.case-embed-stage {
   flex: 1 1 auto;
   width: 100%;
   max-width: calc((100dvh - 62px) * 16 / 9);
   margin: 0 auto;
   height: 100%;
+  overflow: hidden;
+  background: var(--color-surface, #ffffff);
+}
+
+.case-embed-frame {
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  margin: -2px;
   border: 0;
   background: var(--color-surface, #ffffff);
 }
