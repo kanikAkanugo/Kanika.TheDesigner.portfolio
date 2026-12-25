@@ -11069,26 +11069,24 @@ html[data-theme="dark"] .craft-drop-cap {
   inset: 0;
   z-index: 9999;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(12px, 2.5vw, 28px);
-  background: rgba(12, 12, 14, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+  background: var(--color-surface, #ffffff);
 }
 
 .case-embed-dialog {
   width: 100%;
-  max-width: 1280px;
-  height: min(88vh, 860px);
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
   background: var(--color-surface, #ffffff);
   color: var(--color-ink, #111111);
-  border: 1px solid var(--color-border, rgba(0, 0, 0, 0.12));
-  border-radius: 18px;
+  border: 0;
+  border-radius: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
 }
 
 .case-embed-head {
