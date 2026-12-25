@@ -11132,6 +11132,8 @@ html[data-theme="dark"] .craft-drop-cap {
 .case-embed-frame {
   flex: 1 1 auto;
   width: 100%;
+  max-width: calc((100dvh - 62px) * 16 / 9);
+  margin: 0 auto;
   height: 100%;
   border: 0;
   background: var(--color-surface, #ffffff);
