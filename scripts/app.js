@@ -1922,7 +1922,7 @@
           e.preventDefault();
           var existing = document.getElementById("case-embed-modal");
           if (existing) existing.remove();
-          var embedSrc = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(proj.externalCaseStudyUrl);
+          var figmaUrl = proj.externalCaseStudyUrl.replace("scaling=min-zoom", "scaling=scale-down-width"); if (figmaUrl.indexOf("hide-ui=") === -1) figmaUrl += "&hide-ui=1"; var embedSrc = "https://www.figma.com/embed?embed_host=share&url=" + encodeURIComponent(figmaUrl);
           var modal = document.createElement("div");
           modal.id = "case-embed-modal";
           modal.className = "case-embed-modal";
@@ -1935,7 +1935,7 @@
                 '<span class="case-embed-title">' + escapeHtml(proj.title) + ' — Case Study</span>' +
                 '<button type="button" class="case-embed-close" id="case-embed-close" aria-label="Close case study">Close ×</button>' +
               '</div>' +
-              '<iframe class="case-embed-frame" src="' + escapeHtml(embedSrc) + '" allowfullscreen loading="lazy" title="' + escapeHtml(proj.title) + ' Figma deck"></iframe>' +
+              '<iframe class="case-embed-frame" src="' + escapeHtml(embedSrc) + '" allowfullscreen title="' + escapeHtml(proj.title) + ' Figma deck"></iframe>' +
             '</div>';
           document.body.appendChild(modal);
           document.body.style.overflow = "hidden";
