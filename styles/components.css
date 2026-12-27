@@ -12784,39 +12784,50 @@ html[data-theme="dark"] .bts-book-spread {
   bottom: -3px !important;
 }
 
-/* ---------- Notebook Corner Stickers (Transparent BG + Gentle Motion) ---------- */
+/* ---------- Floating Notebook Corner Stickers ---------- */
+.bts-book-spread {
+  overflow: visible !important;
+}
+
 .bts-book-sticker {
   position: absolute;
-  width: clamp(64px, 7vw, 88px);
+  width: clamp(68px, 6.5vw, 92px);
   height: auto;
-  z-index: 8;
   pointer-events: none;
+  z-index: 12;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.14));
-  animation: btsStickerFloat 3.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
+  animation: btsStickerFloat 3.6s ease-in-out infinite;
 }
 
 .bts-book-sticker--tl {
-  top: -18px;
-  left: -18px;
-  --st-rot: -10deg;
+  top: -30px;
+  left: -34px;
+  --st-rot: -12deg;
 }
 
 .bts-book-sticker--br {
-  bottom: -18px;
-  right: -18px;
-  --st-rot: 9deg;
-  animation-delay: -1.9s;
+  bottom: -28px;
+  right: -32px;
+  --st-rot: 10deg;
+  animation-delay: -1.8s;
 }
 
 @keyframes btsStickerFloat {
   0%, 100% { transform: rotate(var(--st-rot, 0deg)) translateY(0px); }
-  50% { transform: rotate(calc(var(--st-rot, 0deg) + 3deg)) translateY(-4px); }
+  50% { transform: rotate(calc(var(--st-rot, 0deg) + 4deg)) translateY(-5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bts-book-sticker {
     animation: none;
-    transform: rotate(var(--st-rot, 0deg));
   }
+}
+
+@media (max-width: 820px) {
+  .bts-book-sticker {
+    width: 56px;
+  }
+  .bts-book-sticker--tl { top: -18px; left: -12px; }
+  .bts-book-sticker--br { bottom: -18px; right: -12px; }
 }
