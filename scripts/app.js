@@ -1993,7 +1993,7 @@
           '<a class="sayhi-pond-back" href="#/">← Back to Portfolio</a>' +
           '<h1 class="sayhi-pond-title">Say hi to Kanika.</h1>' +
           '<form class="sayhi-pond-card" id="sayhi-pond-form">' +
-            '<textarea class="sayhi-pond-input" id="sayhi-pond-input" rows="2" placeholder="Start typing — they\u2019ll make room..." aria-label="Your message to Kanika"></textarea>' +
+            '<textarea class="sayhi-pond-input" id="sayhi-pond-input" rows="2" placeholder="✸ Drop a note — the koi are listening..." aria-label="Your message to Kanika"></textarea>' +
             '<div class="sayhi-pond-bar">' +
               '<span></span>' +
               '<button type="submit" class="sayhi-pond-submit" id="sayhi-pond-submit" aria-label="Send message">↑</button>' +
