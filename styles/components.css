@@ -12504,3 +12504,28 @@ html[data-theme="dark"] .bts-book-leaf--right {
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+
+/* ---------- Story Page: Minimal Header, Only Theme Toggle, Larger Notebook ---------- */
+body.is-bts-page .top-nav,
+body.is-bts-page .top-nav__brand,
+body.is-bts-page .top-nav__resume {
+  display: none !important;
+}
+
+.bts-book-page {
+  max-width: 1320px;
+  padding: 10px clamp(16px, 2.5vw, 28px) 36px;
+}
+
+.bts-book-head {
+  margin-bottom: 12px;
+}
+
+.bts-book-heading {
+  margin: 4px 0 0;
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.bts-book-spread {
+  min-height: clamp(500px, 70vh, 660px);
+}
