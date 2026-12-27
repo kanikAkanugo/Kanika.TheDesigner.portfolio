@@ -2099,14 +2099,18 @@
       });
 
       var stars = [];
-      var cols = 7, rows = 4;
-      for (var r = 0; r < rows; r++) {
-        for (var colIdx = 0; colIdx < cols; colIdx++) {
-          var i = r * cols + colIdx;
-          var jx = (((i * 37) % 19) - 9) / 1000;
-          var jy = (((i * 53) % 19) - 9) / 1000;
-          var hx = (colIdx + 0.5) / cols + jx;
-          var hy = (r + 0.5) / rows + jy;
+      var rings = [
+        { count: 8, r: 0.22, offset: 0 },
+        { count: 12, r: 0.34, offset: Math.PI / 12 },
+        { count: 12, r: 0.45, offset: Math.PI / 8 }
+      ];
+      var idx = 0;
+      for (var rg = 0; rg < rings.length; rg++) {
+        var ring = rings[rg];
+        for (var j = 0; j < ring.count; j++) {
+          var ang = (j / ring.count) * Math.PI * 2 + ring.offset;
+          var hx = 0.5 + Math.cos(ang) * ring.r;
+          var hy = 0.5 + Math.sin(ang) * ring.r;
           stars.push({
             hx: hx,
             hy: hy,
@@ -2114,11 +2118,14 @@
             y: (h || 600) * hy,
             vx: 0,
             vy: 0,
-            size: 7 + (i % 4) * 2.5,
-            rot: i * 0.4,
-            accent: i % 3 === 0,
-            phase: i * 0.7
+            size: 6.5 + (idx % 4) * 2.2,
+            rot: ang,
+            accent: idx % 3 === 0,
+            phase: idx * 0.65
           });
+          idx++;
+        }
+      });
         }
       }
 
