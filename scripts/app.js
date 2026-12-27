@@ -3371,14 +3371,6 @@
               '</div>' +
             '</div>' +
             '<div class="craft-arc-stage" id="craft-arc-stage" aria-label="Interactive arched project showcase">' +
-              '<div class="craft-arc-type craft-arc-type--top" aria-hidden="true">' +
-                '<span>Behind</span>' +
-                '<span class="craft-arc-indent">The Work</span>' +
-              '</div>' +
-              '<div class="craft-arc-type craft-arc-type--bottom" aria-hidden="true">' +
-                '<span>Ongoing &amp;</span>' +
-                '<span class="craft-arc-outdent">Previous</span>' +
-              '</div>' +
               '<div class="craft-arc-track" id="craft-arc-track">' +
                 [
                   { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },

@@ -11500,7 +11500,7 @@ html[data-theme="dark"] .craft-orbit-clouds {
   min-height: 360px;
   overflow: hidden;
   border-radius: 14px;
-  background: #eaeaea;
+  background: transparent;
   user-select: none;
   cursor: grab;
 }
@@ -11510,7 +11510,7 @@ html[data-theme="dark"] .craft-orbit-clouds {
 }
 
 html[data-theme="dark"] .craft-arc-stage {
-  background: #16161a;
+  background: transparent;
 }
 
 .craft-arc-type {
