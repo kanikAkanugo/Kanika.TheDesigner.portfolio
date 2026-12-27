@@ -12725,10 +12725,12 @@ html[data-theme="dark"] .bts-book-spread {
 .bts-book-ring {
   position: relative;
   width: 34px;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff 0%, #d1d5db 48%, #6b7280 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  height: 14px;
+  border-radius: 999px 999px 0 0;
+  border: 3.5px solid #d1d5db;
+  border-bottom: 0;
+  background: transparent;
+  box-shadow: 0 -2px 4px rgba(255, 255, 255, 0.7), 0 3px 6px rgba(0, 0, 0, 0.22);
   z-index: 7;
 }
 
@@ -12736,19 +12738,18 @@ html[data-theme="dark"] .bts-book-spread {
 .bts-book-ring::after {
   content: "";
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 10px;
-  height: 10px;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #141416;
   z-index: -1;
 }
 
 .bts-book-ring::before {
-  left: -3px;
+  left: -6px;
 }
 
 .bts-book-ring::after {
-  right: -3px;
+  right: -6px;
 }
