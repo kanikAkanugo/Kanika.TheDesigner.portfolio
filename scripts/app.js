@@ -2429,10 +2429,11 @@
       if (mediaIdx >= imgs.length) mediaIdx = 0;
       if (stageEl) {
         var src = imgs[mediaIdx] || "";
+        var pos = (ev.imgPos && ev.imgPos[mediaIdx]) ? ev.imgPos[mediaIdx] : "50% 15%";
         var isVid = /\.(mp4|webm|mov)(\?|$)/i.test(src);
         stageEl.innerHTML = isVid
-          ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline controls></video>'
-          : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" />';
+          ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline controls style="object-position:' + escapeHtml(pos) + ';"></video>'
+          : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(pos) + ';" />';
       }
       if (thumbsEl) {
         thumbsEl.innerHTML = imgs.map(function (s, i) {
