@@ -12581,14 +12581,14 @@ html[data-theme="dark"] .bts-book-spread {
 
 /* ---------- StrongMe Style Binder Notebook ---------- */
 .bts-book-spread {
-  background: linear-gradient(180deg, #ff6b4a 0%, #ff583b 100%) !important;
+  background: linear-gradient(180deg, #cbe4fa 0%, #dcecfb 100%) !important;
   padding: 8px !important;
   border-radius: 22px !important;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.1) !important;
 }
 
 html[data-theme="dark"] .bts-book-spread {
-  background: linear-gradient(180deg, #9a2e1b 0%, #7a2213 100%) !important;
+  background: linear-gradient(180deg, #1e293b 0%, #17202e 100%) !important;
 }
 
 .bts-book-leaf--left {
@@ -12610,4 +12610,28 @@ html[data-theme="dark"] .bts-book-spread {
     radial-gradient(circle at 50% 50%, #111111 4px, transparent 5px),
     radial-gradient(circle at 50% calc(100% - 42px), #111111 4px, transparent 5px),
     linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 40%, rgba(0,0,0,0.12) 50%, transparent 60%, rgba(0,0,0,0.08) 100%) !important;
+}
+
+/* ---------- Coral-Orange Notebook Cover & Binder ---------- */
+.bts-book-spread {
+  background: linear-gradient(180deg, #ffcabd 0%, #ffe0d8 100%) !important;
+}
+
+html[data-theme="dark"] .bts-book-spread {
+  background: linear-gradient(180deg, #4a1d15 0%, #33140e 100%) !important;
+}
+
+.bts-book-cover {
+  background: linear-gradient(145deg, #FF583B 0%, #de3d1f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 10px 0 24px rgba(255, 255, 255, 0.14), 0 18px 40px rgba(222, 61, 31, 0.28) !important;
+}
+
+.bts-book-cover-eyebrow {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.bts-book-cover-years {
+  color: rgba(255, 255, 255, 0.78) !important;
 }
