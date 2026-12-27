@@ -3370,32 +3370,27 @@
                 '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
               '</div>' +
             '</div>' +
-            '<div class="craft-pan-viewport" id="craft-pan-viewport" aria-label="Interactive project gallery">' +
-              '<div class="craft-pan-canvas" id="craft-pan-canvas">' +
-                [
-                  { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts", ratio: "4/5" },
-                  { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts", ratio: "1/1" },
-                  { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts", ratio: "4/3" },
-                  { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI", tag: "2024", href: "#/bts", ratio: "3/4" },
-                  { src: "assets/bts-field-1.jpg", label: "Field Research", tag: "2026", href: "#/bts", ratio: "1/1" },
-                  { src: "assets/bts-now-next-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts", ratio: "4/5" },
-                  { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts", ratio: "4/3" },
-                  { src: "assets/bts-drawing-to-canva.jpg", label: "Visual Studies", tag: "Previous", href: "#/bts", ratio: "1/1" },
-                  { src: "assets/bts-learning-1.jpg", label: "UI Experiments", tag: "Ongoing", href: "#/bts", ratio: "3/4" },
-                  { src: "assets/bts-field-2.jpg", label: "Field Notes", tag: "Previous", href: "#/bts", ratio: "4/5" },
-                  { src: "assets/bts-now-next-ipad.jpg", label: "Prototypes", tag: "Ongoing", href: "#/bts", ratio: "1/1" },
-                  { src: "assets/bts-discovering-1.jpg", label: "Early Sketches", tag: "Previous", href: "#/bts", ratio: "4/3" }
-                ].map(function (it, idx) {
-                  return (
-                    '<a class="craft-pan-tile" href="' + escapeHtml(it.href) + '" style="--tile-ratio:' + it.ratio + ';" data-pan-idx="' + idx + '">' +
-                      '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" loading="lazy" draggable="false" />' +
-                      '<span class="craft-pan-pill"><span class="craft-pan-tag">' + escapeHtml(it.tag) + '</span> ' + escapeHtml(it.label) + '</span>' +
-                    '</a>'
-                  );
-                }).join("") +
+            ''<div class="craft-orbit-stage" id="craft-orbit-stage" aria-label="Interactive floating project universe">' +
+              '<div class="craft-orbit-center">' +
+                '<img src="assets/kanika-portrait-1.jpg" alt="Kanika" class="craft-orbit-avatar" draggable="false" />' +
+                '<span class="craft-orbit-badge">Push or click ✸</span>' +
               '</div>' +
-              '<button type="button" class="craft-pan-pause" id="craft-pan-pause" aria-pressed="false">Pause motion</button>' +
-              '<span class="craft-pan-hint" aria-hidden="true">Move to look around</span>' +
+              [
+                { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },
+                { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts" },
+                { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts" },
+                { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI", tag: "2024", href: "#/bts" },
+                { src: "assets/bts-field-1.jpg", label: "Field Research", tag: "2026", href: "#/bts" },
+                { src: "assets/bts-now-next-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts" },
+                { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts" }
+              ].map(function (it, idx) {
+                return (
+                  '<a class="craft-orbit-item" href="' + escapeHtml(it.href) + '" data-orbit-idx="' + idx + '">' +
+                    '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
+                    '<span class="craft-orbit-label"><span class="craft-pan-tag">' + escapeHtml(it.tag) + '</span> ' + escapeHtml(it.label) + '</span>' +
+                  '</a>'
+                );
+              }).join("") +
             '</div>' +
           '</section>' +
 
@@ -3498,47 +3493,64 @@
     window.requestAnimationFrame(drawMindmapLines);
     setTimeout(drawMindmapLines, 180);
     window.addEventListener("resize", drawMindmapLines);
-    (function initPanGallery() {
-      var vp = document.getElementById("craft-pan-viewport");
-      var canvas = document.getElementById("craft-pan-canvas");
-      var pauseBtn = document.getElementById("craft-pan-pause");
-      if (!vp || !canvas) return;
-      var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-      if (pauseBtn && paused) {
-        pauseBtn.textContent = "Resume motion";
-        pauseBtn.setAttribute("aria-pressed", "true");
-      }
-      function tick() {
-        raf = null;
-        cx += (tx - cx) * 0.08;
-        cy += (ty - cy) * 0.08;
-        canvas.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
-        if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
-          raf = window.requestAnimationFrame(tick);
+    (function initOrbitPhysics() {
+      var stage = document.getElementById("craft-orbit-stage");
+      if (!stage) return;
+      var els = Array.prototype.slice.call(stage.querySelectorAll(".craft-orbit-item"));
+      if (!els.length) return;
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var px = -9999, py = -9999;
+      var nodes = els.map(function (el, i) {
+        var angle = (i / els.length) * Math.PI * 2 - Math.PI / 2;
+        return {
+          el: el,
+          angle: angle,
+          radiusScale: (i % 2 === 0) ? 0.36 : 0.42,
+          x: 0, y: 0, vx: 0, vy: 0,
+          phase: i * 1.1
+        };
+      });
+      stage.addEventListener("pointermove", function (e) {
+        var r = stage.getBoundingClientRect();
+        px = e.clientX - r.left;
+        py = e.clientY - r.top;
+      });
+      stage.addEventListener("pointerleave", function () {
+        px = -9999; py = -9999;
+      });
+      var last = performance.now();
+      function tick(now) {
+        var dt = Math.min((now - last) / 1000, 0.033);
+        last = now;
+        var w = stage.clientWidth || 500;
+        var h = stage.clientHeight || 340;
+        var cx = w / 2, cy = h / 2;
+        var rx = Math.max(110, w * 0.36);
+        var ry = Math.max(95, h * 0.35);
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var t = reduceMotion ? 0 : now * 0.00045 + n.phase;
+          var homeX = cx + Math.cos(n.angle + (reduceMotion ? 0 : Math.sin(t) * 0.12)) * rx;
+          var homeY = cy + Math.sin(n.angle + (reduceMotion ? 0 : Math.cos(t) * 0.12)) * ry;
+          if (!n.init) { n.x = homeX; n.y = homeY; n.init = true; }
+          var fx = (homeX - n.x) * 18;
+          var fy = (homeY - n.y) * 18;
+          var dx = n.x - px, dy = n.y - py;
+          var dist = Math.hypot(dx, dy);
+          if (dist < 110 && dist > 1) {
+            var push = (110 - dist) * 16;
+            fx += (dx / dist) * push;
+            fy += (dy / dist) * push;
+          }
+          n.vx = (n.vx + fx * dt) * 0.86;
+          n.vy = (n.vy + fy * dt) * 0.86;
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
+          n.el.style.transform = "translate3d(" + n.x.toFixed(1) + "px," + n.y.toFixed(1) + "px,0) translate(-50%,-50%)";
         }
+        if (!document.hidden) window.requestAnimationFrame(tick);
       }
-      vp.addEventListener("pointermove", function (e) {
-        if (paused) return;
-        var r = vp.getBoundingClientRect();
-        var nx = ((e.clientX - r.left) / r.width - 0.5) * -2;
-        var ny = ((e.clientY - r.top) / r.height - 0.5) * -2;
-        tx = nx * 48;
-        ty = ny * 36;
-        if (!raf) raf = window.requestAnimationFrame(tick);
-      });
-      vp.addEventListener("pointerleave", function () {
-        if (paused) return;
-        tx = 0; ty = 0;
-        if (!raf) raf = window.requestAnimationFrame(tick);
-      });
-      if (pauseBtn) {
-        pauseBtn.addEventListener("click", function () {
-          paused = !paused;
-          pauseBtn.textContent = paused ? "Resume motion" : "Pause motion";
-          pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
-        });
-      }
+      window.requestAnimationFrame(tick);
     })();
     var clockEl = document.getElementById("craft-clock-time");
     var dateEl = document.getElementById("craft-clock-date");
