@@ -12646,3 +12646,21 @@ html[data-theme="dark"] .bts-book-spread {
     margin: 0 auto;
   }
 }
+
+/* ---------- Champagne-Gold Spiral Wire Spine ---------- */
+.bts-book-spine {
+  width: 18px !important;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 16px,
+      #9a7b2c 16px,
+      #f3e5c0 19px,
+      #d4af37 22px,
+      #7c6220 24px,
+      transparent 24px,
+      transparent 34px
+    ),
+    linear-gradient(90deg, rgba(0,0,0,0.1) 0%, transparent 35%, rgba(0,0,0,0.18) 50%, transparent 65%, rgba(0,0,0,0.1) 100%) !important;
+}
