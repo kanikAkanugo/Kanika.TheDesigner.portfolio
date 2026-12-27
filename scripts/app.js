@@ -2180,8 +2180,9 @@
           st.y += st.vy * dt;
           if (!reduceMotion) st.rot += dt * 0.25 + Math.hypot(st.vx, st.vy) * 0.0006;
 
-          var col = st.accent ? "#de3d1f" : (isDark ? "#f5f5f7" : "#1d1d1f");
-          var alpha = st.accent ? 0.65 : 0.18;
+          var twinkle = reduceMotion ? 1 : (0.55 + 0.45 * Math.sin(now * 0.0045 + st.phase));
+          var col = st.accent ? "#FF583B" : "#d4dce8";
+          var alpha = st.accent ? 0.8 : (0.45 + 0.45 * twinkle);
           drawStar(st.x, st.y, st.size, st.rot, col, alpha);
         }
 
