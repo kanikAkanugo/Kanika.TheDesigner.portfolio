@@ -2995,7 +2995,7 @@
                   { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },
                   { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts" },
                   { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts" },
-                  { src: "assets/craft-sprint-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts" },
+                  { src: "assets/craft-sprint-book.jpg", label: "Design Sprint", tag: "Reading", href: "#/bts" },
                   { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts" }
                 ].map(function (it, idx) {
                   var mediaHtml = it.video
