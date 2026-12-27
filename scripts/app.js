@@ -2213,6 +2213,7 @@
         if (!document.hidden) window.requestAnimationFrame(frame);
       }
       window.requestAnimationFrame(frame);
+    }
   }
 
   function renderBtsPage() {
