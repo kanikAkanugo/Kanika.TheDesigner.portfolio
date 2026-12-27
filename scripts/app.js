@@ -3116,14 +3116,12 @@
   ];
 
   // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
-  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/";
+  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ";
   var CRAFT_PLAYLIST = [
-    { title: "Night Drive", artist: "Track Artist 01", cover: "", youtubeId: "" },
-    { title: "Late Coffee", artist: "Track Artist 02", cover: "", youtubeId: "" },
-    { title: "Quiet Hours", artist: "Track Artist 03", cover: "", youtubeId: "" },
-    { title: "Sunday Sketch", artist: "Track Artist 04", cover: "", youtubeId: "" },
-    { title: "Coral Sunset", artist: "Track Artist 05", cover: "", youtubeId: "" },
-    { title: "Final Draft", artist: "Track Artist 06", cover: "", youtubeId: "" }
+    { title: "Moonroof", artist: "Jass Manak", cover: "", youtubeId: "" },
+    { title: "Straight Up", artist: "Karan Aujla & MXRCI", cover: "", youtubeId: "" },
+    { title: "Star Girl", artist: "Navaan Sandhu, JayB Singh & Mickey Singh", cover: "", youtubeId: "" },
+    { title: "Itz A Hustle", artist: "Karan Aujla", cover: "", youtubeId: "" }
   ];
 
   function renderVinylCoverPlaceholderSvg(track, idx) {
