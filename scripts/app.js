@@ -3008,6 +3008,12 @@
       caption: "Where I started. I still use it for quick visuals."
     },
     {
+      name: "After Effects",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#00005B"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#9999FF">Ae</text></svg>',
+      caption: "I animate interfaces and create motion design."
+    },
+    {
       name: "HTML",
       category: "CODE",
       icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#E34F26"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#EF652A"/><path d="M7.8 8h8.4l-.3 2.3H10.1l.2 2.2h5.3l-.5 4.5L12 18l-3.1-1-.2-2.3h2.1l.1 1 1.1.3 1.2-.3.2-1.7H8.4L7.8 8Z" fill="#ffffff"/></svg>',
@@ -3102,6 +3108,12 @@
       name: "Canva",
       icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><path d="M15.4 14.3a4.1 4.1 0 0 1-3.2 1.5c-2.3 0-3.9-1.7-3.9-3.9 0-2.3 1.7-4 3.9-4 1.3 0 2.3.5 3 1.3l-1.3 1.2a2.1 2.1 0 0 0-1.7-.8c-1.2 0-2 .9-2 2.3s.8 2.2 2 2.2c.8 0 1.4-.3 1.9-.9l1.3 1.1Z" fill="#ffffff"/></svg>',
       caption: "Where I started. I still use it for quick visuals."
+    },
+    {
+      name: "After Effects",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#00005B"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#9999FF">Ae</text></svg>',
+      caption: "I animate interfaces and create motion design."
     },
     {
       name: "Claude",
@@ -3363,7 +3375,6 @@
         '<div class="craft-bento-board craft-bento-redesign">' +
           '<!-- 1. Left Full-Height Interactive Drops Deck (~60% width) -->' +
           '<section class="craft-tile craft-tile--drops" id="craft-mindmap-tile" aria-label="Interactive creative collection">' +
-            '<video class="craft-drops-bg-video" src="assets/craft-blue-swirl.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>' +
             '<div class="craft-drops-head">' +
               '<span class="craft-drops-eyebrow"><span style="color:var(--color-primary);" aria-hidden="true">✸</span> Studio</span>' +
               '<h2 class="craft-drops-title">Behind the work.<br/>Moments in progress.</h2>' +
