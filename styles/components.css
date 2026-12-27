@@ -12711,3 +12711,44 @@ html[data-theme="dark"] .bts-book-spread {
     linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 35%, rgba(0,0,0,0.16) 50%, transparent 65%, rgba(0,0,0,0.08) 100%) !important;
   background-size: 100% 100% !important;
 }
+
+/* ---------- 3 C-Ring Binder Clasps (Matching Reference) ---------- */
+.bts-book-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 35%, rgba(0,0,0,0.16) 50%, transparent 65%, rgba(0,0,0,0.08) 100%) !important;
+}
+
+.bts-book-ring {
+  position: relative;
+  width: 34px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #d1d5db 48%, #6b7280 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  z-index: 7;
+}
+
+.bts-book-ring::before,
+.bts-book-ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #141416;
+  z-index: -1;
+}
+
+.bts-book-ring::before {
+  left: -3px;
+}
+
+.bts-book-ring::after {
+  right: -3px;
+}

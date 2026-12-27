@@ -2483,7 +2483,11 @@
             '<p class="bts-book-copy" id="bts-book-copy"></p>' +
             '<span class="bts-book-pagenum" id="bts-book-pagenum"></span>' +
           '</div>' +
-          '<div class="bts-book-spine" aria-hidden="true"></div>' +
+          '<div class="bts-book-spine" aria-hidden="true">' +
+            '<span class="bts-book-ring"></span>' +
+            '<span class="bts-book-ring"></span>' +
+            '<span class="bts-book-ring"></span>' +
+          '</div>' +
           '<div class="bts-book-leaf bts-book-leaf--right">' +
             '<div class="bts-book-pin" aria-hidden="true"></div>' +
             '<div class="bts-book-media-stage" id="bts-book-media-stage"></div>' +
@@ -2498,37 +2502,11 @@
       '</section>' +
       renderFooter();
 
-    function playPaperFlip() {
-      try {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        var ac = new Ctx();
-        var n = Math.floor(ac.sampleRate * 0.14);
-        var buf = ac.createBuffer(1, n, ac.sampleRate);
-        var data = buf.getChannelData(0);
-        for (var i = 0; i < n; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.sin((i / n) * Math.PI) * 0.25;
-        }
-        var src = ac.createBufferSource();
-        var flt = ac.createBiquadFilter();
-        var gain = ac.createGain();
-        src.buffer = buf;
-        flt.type = "bandpass";
-        flt.frequency.value = 1600;
-        flt.Q.value = 0.9;
-        gain.gain.value = 0.22;
-        src.connect(flt).connect(gain).connect(ac.destination);
-        src.start();
-        src.onended = function () { ac.close().catch(function () {}); };
-      } catch (err) {}
-    }
-
     function goPage(nextIdx) {
       var clamped = (nextIdx + events.length) % events.length;
       var dir = clamped > bookIdx ? 1 : -1;
       bookIdx = clamped;
       mediaIdx = 0;
-      playPaperFlip();
       renderBookPage(bookIdx, dir);
     }
 
