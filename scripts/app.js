@@ -2099,21 +2099,27 @@
       });
 
       var stars = [];
-      for (var i = 0; i < 28; i++) {
-        var hx = ((i * 137.5) % 90 + 5) / 100;
-        var hy = ((i * 73.1 + 17) % 86 + 7) / 100;
-        stars.push({
-          hx: hx,
-          hy: hy,
-          x: (w || 1000) * hx,
-          y: (h || 600) * hy,
-          vx: 0,
-          vy: 0,
-          size: 7 + (i % 4) * 2.5,
-          rot: (i * 0.4),
-          accent: i % 3 === 0,
-          phase: i * 0.7
-        });
+      var cols = 7, rows = 4;
+      for (var r = 0; r < rows; r++) {
+        for (var colIdx = 0; colIdx < cols; colIdx++) {
+          var i = r * cols + colIdx;
+          var jx = (((i * 37) % 19) - 9) / 1000;
+          var jy = (((i * 53) % 19) - 9) / 1000;
+          var hx = (colIdx + 0.5) / cols + jx;
+          var hy = (r + 0.5) / rows + jy;
+          stars.push({
+            hx: hx,
+            hy: hy,
+            x: (w || 1000) * hx,
+            y: (h || 600) * hy,
+            vx: 0,
+            vy: 0,
+            size: 7 + (i % 4) * 2.5,
+            rot: i * 0.4,
+            accent: i % 3 === 0,
+            phase: i * 0.7
+          });
+        }
       }
 
       function drawStar(x, y, r, rot, color, alpha) {
