@@ -2129,31 +2129,30 @@
 
       function drawStar(x, y, r, rot, color, alpha, isChrome) {
         ctx.save();
-        ctx.translate(x, y);
+        ctx.translate(Math.round(x), Math.round(y));
         ctx.rotate(rot);
         ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        for (var p = 0; p < 16; p++) {
-          var rad = (p % 2 === 0) ? r : r * 0.28;
-          var a = (p / 16) * Math.PI * 2;
-          if (p === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-        }
-        ctx.closePath();
-        if (isChrome) {
-          var grad = ctx.createLinearGradient(-r, -r, r, r);
-          grad.addColorStop(0, "#ffffff");
-          grad.addColorStop(0.45, "#cfd6df");
-          grad.addColorStop(0.8, "#8c96a6");
-          grad.addColorStop(1, "#e5eaf0");
-          ctx.fillStyle = grad;
-          ctx.fill();
-          ctx.lineWidth = 0.7;
-          ctx.strokeStyle = "rgba(51, 65, 85, 0.6)";
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = color;
-          ctx.fill();
+        var px = Math.max(2, Math.round(r / 4));
+        var map = [
+          [0,0,0,1,0,0,0],
+          [0,1,0,1,0,1,0],
+          [0,0,1,1,1,0,0],
+          [1,1,1,1,1,1,1],
+          [0,0,1,1,1,0,0],
+          [0,1,0,1,0,1,0],
+          [0,0,0,1,0,0,0]
+        ];
+        var off = -3.5 * px;
+        for (var row = 0; row < 7; row++) {
+          for (var col = 0; col < 7; col++) {
+            if (!map[row][col]) continue;
+            if (isChrome) {
+              ctx.fillStyle = (row + col < 5) ? "#ffffff" : ((row + col < 8) ? "#cbd5e1" : "#64748b");
+            } else {
+              ctx.fillStyle = color;
+            }
+            ctx.fillRect(Math.round(off + col * px), Math.round(off + row * px), px, px);
+          }
         }
         ctx.restore();
       }
