@@ -12850,7 +12850,7 @@ html[data-theme="dark"] .bts-book-spread {
 }
 
 .bts-book-spread {
-  padding: 8px 16px !important;
+  padding: 16px !important;
 }
 
 @media (min-width: 821px) {
