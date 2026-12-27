@@ -3001,7 +3001,7 @@
                   { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts" },
                   { src: "assets/craft-color-play.jpg", label: "Color & Craft", tag: "Studio", href: "#/bts" },
                   { src: "assets/craft-sprint-book.jpg", label: "Design Sprint", tag: "Reading", href: "#/bts" },
-                  { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts" }
+                  { src: "assets/craft-system-mapping.jpg", label: "System Mapping", tag: "Process", href: "#/bts" }
                 ].map(function (it, idx) {
                   var mediaHtml = it.video
                     ? '<video src="' + escapeHtml(it.video) + '" autoplay loop muted playsinline preload="metadata"></video>'
