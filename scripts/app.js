@@ -2466,7 +2466,12 @@
           '<a class="bts-back-link" href="#/">← Back to Portfolio</a>' +
           '<h1 class="bts-book-heading">My story, <span style="color:var(--color-primary);">so far</span> <span aria-hidden="true">✸</span></h1>' +
         '</header>' +
-        '<div class="bts-book-spread" id="bts-book-spread">' +
+        '<div class="bts-book-spread is-closed" id="bts-book-spread">' +
+          '<div class="bts-book-cover" id="bts-book-cover" aria-hidden="true">' +
+            '<span class="bts-book-cover-star">✸</span>' +
+            '<span class="bts-book-cover-title">My story,<br/>so far.</span>' +
+            '<span class="bts-book-cover-author">KANIKA · 2024–2027</span>' +
+          '</div>' +
           '<div class="bts-book-leaf bts-book-leaf--left">' +
             '<div class="bts-book-leaf-top">' +
               '<span class="bts-book-year" id="bts-book-year"></span>' +
@@ -2528,6 +2533,13 @@
     window.addEventListener("keydown", onBookKey);
 
     renderBookPage(0, 0);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setTimeout(function () {
+        if (spreadEl) spreadEl.classList.remove("is-closed");
+      }, 220);
+    } else if (spreadEl) {
+      spreadEl.classList.remove("is-closed");
+    }
     activeBtsCleanup = function () {
       window.removeEventListener("keydown", onBookKey);
     };
