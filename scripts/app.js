@@ -2149,7 +2149,7 @@
           ctx.fillStyle = grad;
           ctx.fill();
           ctx.lineWidth = 0.7;
-          ctx.strokeStyle = "rgba(90, 100, 115, 0.45)";
+          ctx.strokeStyle = "rgba(51, 65, 85, 0.6)";
           ctx.stroke();
         } else {
           ctx.fillStyle = color;
