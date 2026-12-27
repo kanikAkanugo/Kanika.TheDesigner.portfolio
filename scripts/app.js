@@ -2836,6 +2836,11 @@
       image: "assets/fav-pizza.jpg"
     },
     {
+      name: "Sourdough & chips",
+      caption: "Crispy, toasted, comfort.",
+      image: "assets/fav-sourdough.jpg"
+    },
+    {
       name: "Driving",
       caption: "Where I think best.",
       image: "assets/fav-driving.jpg"
