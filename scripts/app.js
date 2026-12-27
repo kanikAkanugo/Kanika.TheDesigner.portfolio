@@ -2980,7 +2980,6 @@
 
     appRoot.innerHTML =
       '<section class="craft-bento-wrap" aria-label="Kanika Studio Bento">' +
-        '<a class="case-back-link craft-back-link" href="#/">← Back to Portfolio</a>' +
         '<div class="craft-bento-board craft-bento-redesign">' +
           '<!-- 1. Left Full-Height Interactive Drops Deck (~60% width) -->' +
           '<section class="craft-tile craft-tile--drops" id="craft-mindmap-tile" aria-label="Interactive creative collection">' +
