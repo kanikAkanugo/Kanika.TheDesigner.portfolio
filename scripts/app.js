@@ -1995,7 +1995,7 @@
           '<form class="sayhi-pond-card" id="sayhi-pond-form">' +
             '<textarea class="sayhi-pond-input" id="sayhi-pond-input" rows="2" placeholder="Start typing — they\u2019ll make room..." aria-label="Your message to Kanika"></textarea>' +
             '<div class="sayhi-pond-bar">' +
-              '<span class="sayhi-pond-hint">esc clear · ↵ send</span>' +
+              '<span></span>' +
               '<button type="submit" class="sayhi-pond-submit" id="sayhi-pond-submit" aria-label="Send message">↑</button>' +
             '</div>' +
           '</form>' +
