@@ -4146,7 +4146,7 @@
       if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
       var targetId = link.getAttribute("data-anchor");
       var hash = window.location.hash || "#/";
-      if (hash.indexOf("#/work/") === 0 || hash.indexOf("#/say-hi") === 0 || (hash.indexOf("#/story") === 0 || hash.indexOf("#/bts") === 0) || hash.indexOf("#/craft") === 0) {
+      if (hash.indexOf("#/work/") === 0 || hash.indexOf("#/say-hi") === 0 || hash.indexOf("#/story") === 0 || hash.indexOf("#/bts") === 0 || hash.indexOf("#/studio") === 0 || hash.indexOf("#/craft") === 0) {
         pendingScrollId = targetId;
         window.location.hash = "#/";
       } else {
