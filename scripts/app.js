@@ -2428,6 +2428,38 @@
       );
     }).join("");
 
+    var chaptersHtml = events.map(function (ev, idx) {
+      var yearText = ev.pinned ? "2026–2027" : ev.y;
+      var mediaItems = (ev.images || []).slice(0, 3).map(function (src, mIdx) {
+        var isVid = /\.(mp4|webm|mov)(\?|$)/i.test(src);
+        var tilt = mIdx === 0 ? "-2.5deg" : (mIdx === 1 ? "2deg" : "-1deg");
+        var mediaTag = isVid
+          ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline preload="metadata"></video>'
+          : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" loading="lazy" />';
+        return (
+          '<button type="button" class="bts-ed-photo" data-ev-idx="' + idx + '" style="--ed-tilt:' + tilt + ';" aria-label="View ' + escapeHtml(ev.t) + ' media">' +
+            mediaTag +
+          '</button>'
+        );
+      }).join("");
+
+      return (
+        '<article class="bts-ed-chapter' + (ev.pinned ? ' is-pinned' : '') + '" data-ev-idx="' + idx + '">' +
+          '<div class="bts-ed-rail">' +
+            '<span class="bts-ed-dot" aria-hidden="true"></span>' +
+            '<span class="bts-ed-year">' + escapeHtml(yearText) + '</span>' +
+          '</div>' +
+          '<div class="bts-ed-body">' +
+            (ev.pinned ? '<span class="bts-ed-now"><span class="bts-ed-now-dot" aria-hidden="true"></span> NOW</span>' : '') +
+            '<h2 class="bts-ed-title">' + escapeHtml(ev.t) + '</h2>' +
+            '<p class="bts-ed-role">' + escapeHtml(ev.role) + '</p>' +
+            '<p class="bts-ed-copy">' + escapeHtml((ev.s || []).join(" ")) + '</p>' +
+          '</div>' +
+          '<div class="bts-ed-media">' + mediaItems + '</div>' +
+        '</article>'
+      );
+    }).join("");
+
     appRoot.innerHTML =
       '<section class="bts-ed-page" id="bts-page">' +
         '<header class="bts-ed-head">' +
@@ -3571,7 +3603,7 @@
     }
     var hash = window.location.hash || "#/";
     var isBtsRoute = (hash.indexOf("#/story") === 0 || hash.indexOf("#/bts") === 0);
-    var isCraftRoute = hash.indexOf("#/craft") === 0;
+    var isCraftRoute = hash.indexOf("#/craft") === 0 || hash.indexOf("#/studio") === 0;
     document.documentElement.classList.toggle("is-bts-page", isBtsRoute);
     document.body.classList.toggle("is-bts-page", isBtsRoute);
     document.documentElement.classList.toggle("is-craft-page", isCraftRoute);
