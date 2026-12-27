@@ -4204,7 +4204,7 @@
     var hash = window.location.hash || "#/";
     var isSayHi = hash.indexOf("#/say-hi") === 0;
     var isBts = (hash.indexOf("#/story") === 0 || hash.indexOf("#/bts") === 0);
-    var isCraft = hash.indexOf("#/craft") === 0;
+    var isCraft = (hash.indexOf("#/studio") === 0 || hash.indexOf("#/craft") === 0);
     if (floatingHi) floatingHi.classList.toggle("is-hidden", isSayHi);
     if (!navLinks.length) return;
 
@@ -4212,9 +4212,9 @@
     if (isSayHi) {
       activeKey = "";
     } else if (isCraft) {
-      activeKey = "#/craft";
+      activeKey = "#/studio";
     } else if (isBts) {
-      activeKey = "#/bts";
+      activeKey = "#/story";
     } else if (hash.indexOf("#/work/") === 0) {
       activeKey = "sec-projects";
     } else {
