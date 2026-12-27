@@ -12753,3 +12753,22 @@ html[data-theme="dark"] .bts-book-spread {
 .bts-book-ring::after {
   right: -6px;
 }
+
+/* ---------- Deeper Outward-Back Center Fold & Smaller Spirals ---------- */
+@media (min-width: 821px) {
+  .bts-book-leaf--left {
+    transform: rotateY(-5deg);
+  }
+  .bts-book-leaf--right {
+    transform: rotateY(5deg);
+  }
+  .bts-book-spine {
+    transform: translateZ(-12px) !important;
+  }
+}
+
+.bts-book-ring {
+  width: 24px !important;
+  height: 9px !important;
+  border-width: 2.5px !important;
+}
