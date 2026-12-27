@@ -12490,14 +12490,16 @@ html[data-theme="dark"] .bts-book-cover-years {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
 
-/* ---------- Dotted Grid Notebook Paper ---------- */
-.bts-book-leaf--left,
+/* ---------- Dotted Grid on Right Page Only, Clean White on Left ---------- */
+.bts-book-leaf--left {
+  background-image: none !important;
+}
+
 .bts-book-leaf--right {
   background-image: radial-gradient(circle, rgba(0, 0, 0, 0.13) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
-html[data-theme="dark"] .bts-book-leaf--left,
 html[data-theme="dark"] .bts-book-leaf--right {
   background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
   background-size: 20px 20px;
