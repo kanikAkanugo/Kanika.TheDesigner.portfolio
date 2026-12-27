@@ -2469,6 +2469,7 @@
         '</header>' +
         '<div class="bts-book-stage">' +
           '<img src="assets/sticker-sun.png" class="bts-book-sticker bts-book-sticker--sun" alt="" aria-hidden="true" draggable="false" />' +
+          '<img src="assets/sticker-evileye.png" class="bts-book-sticker bts-book-sticker--eye" alt="" aria-hidden="true" draggable="false" />' +
           '<div class="bts-book-spread" id="bts-book-spread">' +
           '<div class="bts-book-cover" aria-hidden="true">' +
             '<span class="bts-book-cover-eyebrow">✸ KANIKA · JOURNAL</span>' +
