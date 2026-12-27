@@ -12647,20 +12647,24 @@ html[data-theme="dark"] .bts-book-spread {
   }
 }
 
-/* ---------- Champagne-Gold Spiral Wire Spine ---------- */
+/* ---------- Realistic 3D Silver Spiral Wire Spine ---------- */
 .bts-book-spine {
-  width: 18px !important;
+  width: 22px !important;
   background:
     repeating-linear-gradient(
       to bottom,
       transparent 0px,
-      transparent 16px,
-      #9a7b2c 16px,
-      #f3e5c0 19px,
-      #d4af37 22px,
-      #7c6220 24px,
-      transparent 24px,
+      transparent 14px,
+      #4b5563 14px,
+      #e5e7eb 16px,
+      #ffffff 18px,
+      #9ca3af 20px,
+      #374151 22px,
+      transparent 22px,
       transparent 34px
     ),
-    linear-gradient(90deg, rgba(0,0,0,0.1) 0%, transparent 35%, rgba(0,0,0,0.18) 50%, transparent 65%, rgba(0,0,0,0.1) 100%) !important;
+    radial-gradient(circle at 2px 18px, rgba(0,0,0,0.35) 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 2px) 18px, rgba(0,0,0,0.35) 2.5px, transparent 3px),
+    linear-gradient(90deg, rgba(0,0,0,0.12) 0%, transparent 32%, rgba(0,0,0,0.22) 50%, transparent 68%, rgba(0,0,0,0.12) 100%) !important;
+  background-size: 100% 100%, 100% 34px, 100% 34px, 100% 100% !important;
 }
