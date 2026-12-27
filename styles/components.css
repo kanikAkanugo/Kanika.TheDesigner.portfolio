@@ -12948,3 +12948,12 @@ html[data-theme="dark"] .bts-book-seg {
 .bts-book-seg.is-active .bts-book-seg-fill {
   animation: btsSlideProgress 4.5s linear forwards;
 }
+
+/* ---------- Larger Studio Arched Fan Showcase ---------- */
+.craft-arc-stage {
+  min-height: 500px !important;
+}
+
+.craft-arc-card {
+  width: clamp(192px, 21vw, 260px) !important;
+}
