@@ -2042,7 +2042,10 @@
       function submitMail() {
         var msg = (input.value || "").trim();
         if (!msg) return;
-        window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent("Portfolio Inquiry") + "&body=" + encodeURIComponent(msg);
+        if (typeof window.__pingRadarWave === "function") window.__pingRadarWave();
+        window.setTimeout(function () {
+          window.location.href = "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent("Portfolio Inquiry") + "&body=" + encodeURIComponent(msg);
+        }, 260);
       }
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -2098,64 +2101,16 @@
         ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 4, a: 0.7 });
       });
 
-      var stars = [];
       var rings = [
-        { count: 8, r: 0.22, offset: 0 },
-        { count: 12, r: 0.34, offset: Math.PI / 12 },
-        { count: 12, r: 0.45, offset: Math.PI / 8 }
+        { r: 60, a: 0.25 },
+        { r: 180, a: 0.18 },
+        { r: 300, a: 0.12 },
+        { r: 420, a: 0.06 }
       ];
-      var idx = 0;
-      for (var rg = 0; rg < rings.length; rg++) {
-        var ring = rings[rg];
-        for (var j = 0; j < ring.count; j++) {
-          var ang = (j / ring.count) * Math.PI * 2 + ring.offset;
-          var hx = 0.5 + Math.cos(ang) * ring.r;
-          var hy = 0.5 + Math.sin(ang) * ring.r;
-          stars.push({
-            hx: hx,
-            hy: hy,
-            x: (w || 1000) * hx,
-            y: (h || 600) * hy,
-            vx: 0,
-            vy: 0,
-            size: 6.5 + (idx % 4) * 2.2,
-            rot: ang,
-            accent: idx % 3 === 0,
-            phase: idx * 0.65
-          });
-          idx++;
-        }
-      }
-
-      function drawStar(x, y, r, rot, color, alpha, isChrome) {
-        ctx.save();
-        ctx.translate(Math.round(x), Math.round(y));
-        ctx.rotate(rot);
-        ctx.globalAlpha = alpha;
-        var px = Math.max(2, Math.round(r / 4));
-        var map = [
-          [0,0,0,1,0,0,0],
-          [0,1,0,1,0,1,0],
-          [0,0,1,1,1,0,0],
-          [1,1,1,1,1,1,1],
-          [0,0,1,1,1,0,0],
-          [0,1,0,1,0,1,0],
-          [0,0,0,1,0,0,0]
-        ];
-        var off = -3.5 * px;
-        for (var row = 0; row < 7; row++) {
-          for (var col = 0; col < 7; col++) {
-            if (!map[row][col]) continue;
-            if (isChrome) {
-              ctx.fillStyle = (row + col < 5) ? "#ffffff" : ((row + col < 8) ? "#cbd5e1" : "#64748b");
-            } else {
-              ctx.fillStyle = color;
-            }
-            ctx.fillRect(Math.round(off + col * px), Math.round(off + row * px), px, px);
-          }
-        }
-        ctx.restore();
-      }
+      var sendWaves = [];
+      window.__pingRadarWave = function () {
+        sendWaves.push({ r: 40, a: 0.95 });
+      };
 
       var last = performance.now();
       function frame(now) {
@@ -2164,49 +2119,48 @@
         last = now;
         ctx.clearRect(0, 0, w, h);
 
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var cx = w / 2;
+        var cy = h / 2;
+        var maxR = Math.hypot(cx, cy) + 40;
+        var speed = reduceMotion ? 0 : (typingBoost ? 95 : 38);
+
+        for (var i = 0; i < rings.length; i++) {
+          var rg = rings[i];
+          rg.r += dt * speed;
+          if (rg.r > maxR) rg.r = 40;
+          var fade = Math.max(0, 1 - rg.r / maxR);
+          ctx.strokeStyle = isDark
+            ? "rgba(255,255,255," + (fade * 0.12).toFixed(3) + ")"
+            : "rgba(17,17,19," + (fade * 0.1).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (var wi = sendWaves.length - 1; wi >= 0; wi--) {
+          var sw = sendWaves[wi];
+          sw.r += dt * 420;
+          sw.a -= dt * 0.85;
+          if (sw.a <= 0) { sendWaves.splice(wi, 1); continue; }
+          ctx.strokeStyle = "rgba(255,88,59," + sw.a.toFixed(2) + ")";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
         for (var ri = ripples.length - 1; ri >= 0; ri--) {
           var rp = ripples[ri];
           rp.r += dt * 180;
           rp.a -= dt * 0.9;
           if (rp.a <= 0) { ripples.splice(ri, 1); continue; }
-          ctx.strokeStyle = "rgba(222,61,31," + rp.a.toFixed(2) + ")";
+          ctx.strokeStyle = "rgba(255,88,59," + rp.a.toFixed(2) + ")";
           ctx.lineWidth = 1.2;
-          ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
-        }
-
-        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        var cx = w / 2, cy = h / 2;
-        for (var k = 0; k < stars.length; k++) {
-          var st = stars[k];
-          var homeX = w * st.hx + (reduceMotion ? 0 : Math.sin(now * 0.0008 + st.phase) * 10);
-          var homeY = h * st.hy + (reduceMotion ? 0 : Math.cos(now * 0.0007 + st.phase) * 10);
-          if (typingBoost) {
-            var cdx = homeX - cx, cdy = homeY - cy;
-            var cd = Math.hypot(cdx, cdy) || 1;
-            if (cd < 320) {
-              homeX += (cdx / cd) * 90;
-              homeY += (cdy / cd) * 90;
-            }
-          }
-          var fx = (homeX - st.x) * 14;
-          var fy = (homeY - st.y) * 14;
-          var dx = st.x - mouse.x, dy = st.y - mouse.y;
-          var md = Math.hypot(dx, dy);
-          if (!reduceMotion && md < 150 && md > 1) {
-            var push = (150 - md) * 18;
-            fx += (dx / md) * push;
-            fy += (dy / md) * push;
-          }
-          st.vx = (st.vx + fx * dt) * 0.85;
-          st.vy = (st.vy + fy * dt) * 0.85;
-          st.x += st.vx * dt;
-          st.y += st.vy * dt;
-          if (!reduceMotion) st.rot += dt * 0.25 + Math.hypot(st.vx, st.vy) * 0.0006;
-
-          var twinkle = reduceMotion ? 1 : (0.55 + 0.45 * Math.sin(now * 0.0045 + st.phase));
-          var col = st.accent ? "#FF583B" : "#d4dce8";
-          var alpha = st.accent ? 0.8 : (0.45 + 0.45 * twinkle);
-          drawStar(st.x, st.y, st.size, st.rot, col, alpha, !st.accent);
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
         }
 
         if (!document.hidden) window.requestAnimationFrame(frame);
