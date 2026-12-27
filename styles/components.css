@@ -12577,3 +12577,36 @@ html[data-theme="dark"] .bts-book-spread {
   border-radius: 12px;
   display: block;
 }
+
+/* ---------- StrongMe Style Binder Notebook ---------- */
+.bts-book-spread {
+  background: linear-gradient(180deg, #cbe4fa 0%, #dcecfb 100%) !important;
+  padding: 8px !important;
+  border-radius: 22px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.1) !important;
+}
+
+html[data-theme="dark"] .bts-book-spread {
+  background: linear-gradient(180deg, #1e293b 0%, #17202e 100%) !important;
+}
+
+.bts-book-leaf--left {
+  border-radius: 14px 4px 4px 14px !important;
+}
+
+.bts-book-leaf--right {
+  border-radius: 4px 14px 14px 4px !important;
+}
+
+.bts-book-leaf--right::after {
+  display: none;
+}
+
+.bts-book-spine {
+  width: 14px;
+  background:
+    radial-gradient(circle at 50% 42px, #111111 4px, transparent 5px),
+    radial-gradient(circle at 50% 50%, #111111 4px, transparent 5px),
+    radial-gradient(circle at 50% calc(100% - 42px), #111111 4px, transparent 5px),
+    linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 40%, rgba(0,0,0,0.12) 50%, transparent 60%, rgba(0,0,0,0.08) 100%) !important;
+}
