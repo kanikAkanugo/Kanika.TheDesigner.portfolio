@@ -12848,3 +12848,7 @@ html[data-theme="dark"] .bts-book-spread {
 .bts-book-leaf {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
+
+.bts-book-spread {
+  padding: 8px 16px !important;
+}
