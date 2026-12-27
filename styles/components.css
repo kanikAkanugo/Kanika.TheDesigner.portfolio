@@ -11609,3 +11609,25 @@ html[data-theme="dark"] .craft-arc-stage {
 .craft-arc-card.is-center .craft-arc-pill {
   opacity: 1;
 }
+
+/* ---------- Studio Blue Swirl Full-Frame Background ---------- */
+.craft-tile--drops {
+  position: relative;
+  overflow: hidden;
+}
+
+.craft-drops-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.craft-tile--drops .craft-drops-head,
+.craft-tile--drops .craft-arc-stage {
+  position: relative;
+  z-index: 2;
+}

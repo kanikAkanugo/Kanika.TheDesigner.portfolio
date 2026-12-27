@@ -3363,6 +3363,7 @@
         '<div class="craft-bento-board craft-bento-redesign">' +
           '<!-- 1. Left Full-Height Interactive Drops Deck (~60% width) -->' +
           '<section class="craft-tile craft-tile--drops" id="craft-mindmap-tile" aria-label="Interactive creative collection">' +
+            '<video class="craft-drops-bg-video" src="assets/craft-blue-swirl.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>' +
             '<div class="craft-drops-head">' +
               '<span class="craft-drops-eyebrow"><span style="color:var(--color-primary);" aria-hidden="true">✸</span> Studio</span>' +
               '<h2 class="craft-drops-title">Behind the work.<br/>Moments in progress.</h2>' +
