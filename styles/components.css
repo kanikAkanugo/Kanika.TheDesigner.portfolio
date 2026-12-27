@@ -12957,3 +12957,21 @@ html[data-theme="dark"] .bts-book-seg {
 .craft-arc-card {
   width: clamp(192px, 21vw, 260px) !important;
 }
+
+/* ---------- Fix Vinyl Controls Breathing Room ---------- */
+.craft-right-top .craft-vinyl-tall-body {
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.craft-right-top .craft-vinyl-stage {
+  width: clamp(155px, 20vh, 205px);
+  height: clamp(155px, 20vh, 205px);
+}
+
+.craft-right-top .craft-vinyl-btn {
+  min-width: 52px;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 10.5px;
+}
