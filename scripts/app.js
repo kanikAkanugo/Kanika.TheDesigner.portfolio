@@ -2455,3 +2455,240 @@
     syncActiveNavLink();
   });
 })();
+  /* ---------- Router ---------- */
+  function renderRoute() {
+    if (activeBtsCleanup) {
+      activeBtsCleanup();
+      activeBtsCleanup = null;
+    }
+    if (activeCraftCleanup) {
+      activeCraftCleanup();
+      activeCraftCleanup = null;
+    }
+    var hash = window.location.hash || "#/";
+    var isBtsRoute = hash.indexOf("#/bts") === 0;
+    var isCraftRoute = hash.indexOf("#/craft") === 0;
+    document.documentElement.classList.toggle("is-bts-page", isBtsRoute);
+    document.body.classList.toggle("is-bts-page", isBtsRoute);
+    document.documentElement.classList.toggle("is-craft-page", isCraftRoute);
+    document.body.classList.toggle("is-craft-page", isCraftRoute);
+    if (hash.indexOf("#/work/") === 0) {
+      renderCaseStudy(hash.replace("#/work/", ""));
+      window.scrollTo(0, 0);
+    } else if (isCraftRoute) {
+      renderCraftPage();
+      window.scrollTo(0, 0);
+    } else if (isBtsRoute) {
+      renderBtsPage();
+      window.scrollTo(0, 0);
+    } else if (hash.indexOf("#/say-hi") === 0) {
+      renderSayHiPage();
+      window.scrollTo(0, 0);
+    } else {
+      renderMainPortfolio();
+      if (pendingScrollId) {
+        var el = document.getElementById(pendingScrollId);
+        pendingScrollId = null;
+        if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 40);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+    initFooterGarden();
+  }
+
+  function openSideChooserModal(sideId) {
+    var item = DATA.sideHustles.find(function (s) { return s.id === sideId; });
+    if (!item || !item.links || !item.links.length) return;
+
+    var existing = document.getElementById("side-chooser-modal");
+    if (existing) existing.remove();
+
+    var optionsHtml = item.links
+      .map(function (lnk) {
+        return (
+          '<a class="chooser-option-card" href="' + escapeHtml(lnk.url) + '" target="_blank" rel="noopener noreferrer" data-cursor="external">' +
+            '<div class="chooser-option-thumb">' +
+              '<img src="' + escapeHtml(lnk.image) + '" alt="' + escapeHtml(lnk.title) + '" />' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:16px;font-weight:600;letter-spacing:-0.01em;">' + escapeHtml(lnk.title) + '</div>' +
+              '<div style="font-size:12.5px;color:var(--color-ink-secondary);margin-top:2px;">' + escapeHtml(lnk.subtitle) + '</div>' +
+              '<span class="chooser-option-cta">Open on Behance ↗</span>' +
+            '</div>' +
+          '</a>'
+        );
+      })
+      .join("");
+
+    var modal = document.createElement("div");
+    modal.id = "side-chooser-modal";
+    modal.className = "chooser-modal-backdrop";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", item.title);
+    modal.innerHTML =
+      '<div class="chooser-modal-card">' +
+        '<div class="chooser-modal-header">' +
+          '<div>' +
+            '<div style="font-family:var(--font-mono);font-size:11px;color:var(--color-primary);font-weight:600;">SELECT A PROJECT</div>' +
+            '<h3 style="margin:4px 0 0;font-size:22px;font-weight:600;letter-spacing:-0.02em;">' + escapeHtml(item.title) + '</h3>' +
+          '</div>' +
+          '<button type="button" class="chooser-modal-close" id="chooser-modal-close" aria-label="Close">×</button>' +
+        '</div>' +
+        '<div class="chooser-options-grid">' + optionsHtml + '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    function closeModal() {
+      modal.remove();
+      document.removeEventListener("keydown", onEsc);
+    }
+    function onEsc(ev) {
+      if (ev.key === "Escape") closeModal();
+    }
+
+    document.getElementById("chooser-modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (ev) {
+      if (ev.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", onEsc);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-scroll-top]")) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    var modalTrigger = e.target.closest("[data-side-modal]");
+    if (modalTrigger) {
+      openSideChooserModal(modalTrigger.getAttribute("data-side-modal"));
+      return;
+    }
+
+    var menuBtn = document.getElementById("mobile-menu-btn");
+    var drawer = document.getElementById("mobile-nav-drawer");
+
+    if (e.target.closest("#mobile-menu-btn") && menuBtn && drawer) {
+      var isHidden = drawer.classList.toggle("hidden");
+      menuBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+      return;
+    }
+
+    var drawerLink = e.target.closest("#mobile-nav-drawer a");
+    if (drawerLink && drawer && menuBtn) {
+      drawer.classList.add("hidden");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    var link = e.target.closest("[data-anchor]");
+    if (link) {
+      e.preventDefault();
+      if (drawer) drawer.classList.add("hidden");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      var targetId = link.getAttribute("data-anchor");
+      var hash = window.location.hash || "#/";
+      if (hash.indexOf("#/work/") === 0 || hash.indexOf("#/say-hi") === 0 || hash.indexOf("#/bts") === 0 || hash.indexOf("#/craft") === 0) {
+        pendingScrollId = targetId;
+        window.location.hash = "#/";
+      } else {
+        var target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (drawer && !drawer.classList.contains("hidden") && !e.target.closest("#top-nav-wrap")) {
+      drawer.classList.add("hidden");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  function initThemeToggle() {
+    var btn = document.getElementById("theme-toggle-btn");
+    if (!btn) return;
+
+    function syncThemeUi() {
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-checked", isDark ? "true" : "false");
+      btn.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+      btn.setAttribute(
+        "title",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    syncThemeUi();
+
+    btn.addEventListener("click", function () {
+      var nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      if (nextDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("kanika_theme", "dark"); } catch (e) {}
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("kanika_theme", "light"); } catch (e) {}
+      }
+      syncThemeUi();
+      var artFrame = document.getElementById("bts-artifact-frame");
+      if (artFrame && artFrame.contentWindow) {
+        artFrame.contentWindow.postMessage({ type: "kanika-theme", theme: nextDark ? "dark" : "light" }, "*");
+      }
+    });
+  }
+
+  function syncActiveNavLink() {
+    var navLinks = document.querySelectorAll(".top-nav__links a");
+    var floatingHi = document.getElementById("floating-hi-btn");
+    var hash = window.location.hash || "#/";
+    var isSayHi = hash.indexOf("#/say-hi") === 0;
+    var isBts = hash.indexOf("#/bts") === 0;
+    var isCraft = hash.indexOf("#/craft") === 0;
+    if (floatingHi) floatingHi.classList.toggle("is-hidden", isSayHi);
+    if (!navLinks.length) return;
+
+    var activeKey = "sec-about";
+    if (isSayHi) {
+      activeKey = "";
+    } else if (isCraft) {
+      activeKey = "#/craft";
+    } else if (isBts) {
+      activeKey = "#/bts";
+    } else if (hash.indexOf("#/work/") === 0) {
+      activeKey = "sec-projects";
+    } else {
+      var projectsEl = document.getElementById("sec-projects");
+      var craftEl = document.getElementById("sec-side-hustle");
+      var probeY = 180;
+      if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
+        activeKey = "sec-projects";
+      } else if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
+        activeKey = "sec-side-hustle";
+      } else {
+        activeKey = "sec-about";
+      }
+    }
+
+    navLinks.forEach(function (a) {
+      var key = a.getAttribute("data-anchor") || a.getAttribute("href");
+      a.classList.toggle("is-active", Boolean(activeKey) && key === activeKey);
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    initThemeToggle();
+    if (window.initCustomCursor) window.initCustomCursor();
+    window.addEventListener("hashchange", function () {
+      renderRoute();
+      syncActiveNavLink();
+    });
+    window.addEventListener("scroll", syncActiveNavLink, { passive: true });
+    renderRoute();
+    syncActiveNavLink();
+  });
+})();
