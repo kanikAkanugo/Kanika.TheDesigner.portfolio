@@ -2425,7 +2425,7 @@
       if (copyEl) copyEl.textContent = (ev.s && ev.s[0]) ? ev.s[0] : "";
       if (pageNumEl) pageNumEl.textContent = "Page " + (idx + 1) + " of " + events.length;
 
-      var imgs = ev.images || [];
+      var imgs = (ev.videos && ev.videos.length ? ev.videos : []).concat(ev.images || (ev.image ? [ev.image] : []));
       if (mediaIdx >= imgs.length) mediaIdx = 0;
       if (stageEl) {
         var src = imgs[mediaIdx] || "";
