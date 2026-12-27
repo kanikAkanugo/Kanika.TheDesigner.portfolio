@@ -2396,503 +2396,142 @@
       );
     }).join("");
 
-    appRoot.innerHTML =
-      '<section class="bts-st-page" aria-label="My personal story time machine">' +
-        '<div class="bts-st-scroll" id="bts-st-scroll">' +
-          '<div class="bts-st-sticky">' +
-            '<div class="bts-st-head-wrap">' +
-              '<a class="case-back-link" href="#/">&#8592; Back to Portfolio</a>' +
-              '<header class="bts-events-head">' +
-                '<h1 class="bts-events-title">My story, <span style="color:var(--color-primary);">so far</span> <span class="bts-events-star" aria-hidden="true">&#10035;</span></h1>' +
-                '<p class="bts-events-sub">Scroll or drag the handle to travel through time.</p>' +
-              '</header>' +
-            '</div>' +
-            '<div class="bts-st-frame" id="bts-st-stage" role="tabpanel" aria-live="polite">' +
-              '<div class="bts-st-top">' +
-                '<div class="bts-st-text-tile">' +
-                  '<div class="bts-st-year-wrap">' +
-                    '<div class="bts-st-year" id="bts-st-year"></div>' +
-                  '</div>' +
-                  '<div class="bts-st-text-bottom">' +
-                    '<h2 class="bts-st-title" id="bts-st-title"></h2>' +
-                    '<div class="bts-st-role" id="bts-st-role"></div>' +
-                    '<p class="bts-st-story" id="bts-st-story"></p>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="bts-st-photo-tile" id="bts-st-photo-tile">' +
-                  '<img class="bts-st-photo-main" id="bts-st-photo-main" alt="" />' +
-                  '<video class="bts-st-video-main" id="bts-st-video-main" controls muted loop playsinline preload="metadata" style="display:none;"></video>' +
-                  '<span class="bts-st-cap-pill" id="bts-st-cap-pill"></span>' +
-                  '<div class="bts-st-rail" id="bts-st-rail" role="listbox" aria-label="Chapter photos"></div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="bts-st-nav-tile">' +
-                '<div class="bts-st-controls">' +
-                  '<button type="button" class="bts-st-ctl bts-st-ctl--rewind" id="bts-st-rewind" aria-label="Rewind to earliest chapter">' +
-                    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg>' +
-                  '</button>' +
-                  '<button type="button" class="bts-st-ctl bts-st-ctl--play" id="bts-st-play" aria-label="Play story">' +
-                    '<svg class="bts-st-ico-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"/></svg>' +
-                    '<svg class="bts-st-ico-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="display:none;"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' +
-                  '</button>' +
-                '</div>' +
-                '<div class="bts-st-segs" id="bts-st-segs" role="tablist" aria-label="Story chapters">' + segmentsHtml + '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="bts-story-modal" id="bts-story-modal" role="dialog" aria-modal="true" aria-label="Story chapter">' +
-          '<div class="bts-story-panel">' +
-            '<div class="bts-story-bars" id="bts-story-bars"></div>' +
-            '<div class="bts-story-meta">' +
-              '<span id="bts-story-title"></span>' +
-              '<button type="button" id="bts-story-close" aria-label="Close story">Close</button>' +
-            '</div>' +
-            '<div class="bts-story-shot" id="bts-story-shot">' +
-              '<img id="bts-story-img" alt="" />' +
-              '<video id="bts-story-video" muted loop playsinline autoplay preload="metadata" style="display:none;width:100%;height:100%;object-fit:cover;"></video>' +
-              '<button type="button" class="bts-story-nav bts-story-nav--prev" id="bts-story-prev" aria-label="Previous chapter"></button>' +
-              '<button type="button" class="bts-story-nav bts-story-nav--next" id="bts-story-next" aria-label="Next chapter"></button>' +
-            '</div>' +
-            '<p class="bts-story-cap" id="bts-story-cap" aria-live="polite"></p>' +
-          '</div>' +
-        '</div>' +
-      '</section>';
+    var bookIdx = 0;
+    var mediaIdx = 0;
 
-    var scrollArea = document.getElementById("bts-st-scroll");
-    var stageEl = document.getElementById("bts-st-stage");
-    var yearEl = document.getElementById("bts-st-year");
-    var titleEl = document.getElementById("bts-st-title");
-    var roleEl = document.getElementById("bts-st-role");
-    var storyEl = document.getElementById("bts-st-story");
-    var readBtn = document.getElementById("bts-st-read-btn");
-    var photoMain = document.getElementById("bts-st-photo-main");
-    var videoMain = document.getElementById("bts-st-video-main");
-    var capPill = document.getElementById("bts-st-cap-pill");
-    var railEl = document.getElementById("bts-st-rail");
-    var rewindBtn = document.getElementById("bts-st-rewind");
-    var playBtn = document.getElementById("bts-st-play");
-    var icoPlay = playBtn ? playBtn.querySelector(".bts-st-ico-play") : null;
-    var icoPause = playBtn ? playBtn.querySelector(".bts-st-ico-pause") : null;
-    var segsEl = document.getElementById("bts-st-segs");
-    var segBtns = Array.prototype.slice.call(document.querySelectorAll(".bts-st-seg"));
-    var modal = document.getElementById("bts-story-modal");
-    var barsEl = document.getElementById("bts-story-bars");
-    var mt = document.getElementById("bts-story-title");
-    var mi = document.getElementById("bts-story-img");
-    var mv = document.getElementById("bts-story-video");
-    var mc = document.getElementById("bts-story-cap");
-    var closeBtn = document.getElementById("bts-story-close");
-    var prevBtn = document.getElementById("bts-story-prev");
-    var nextBtn = document.getElementById("bts-story-next");
-    var shotEl = document.getElementById("bts-story-shot");
-    if (!scrollArea || !stageEl || !modal) return;
-
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var curStopIdx = SCROLL_TRAVELS_BACK ? stopCount - 1 : 0;
-    var curMediaIdx = 0;
-    var curMediaList = [];
-    var isPlaying = false;
-    var playTimer = null;
-    var scrollRaf = null;
-    var curEvent = -1;
-    var curSlide = 0;
-    var openerBtn = null;
-
-    function stopIdxToEventIdx(sIdx) {
-      return events.indexOf(stops[sIdx]);
-    }
-
-    function setMediaView(mIdx, animate) {
-      var item = curMediaList[mIdx];
-      if (!item) return;
-      curMediaIdx = mIdx;
-      var thumbs = railEl.querySelectorAll(".bts-st-thumb");
-      thumbs.forEach(function (t, i) {
-        t.classList.toggle("is-active", i === mIdx);
-        t.setAttribute("aria-selected", i === mIdx ? "true" : "false");
-      });
-      capPill.textContent = item.cap;
-
-      if (item.isVideo) {
-        photoMain.style.display = "none";
-        videoMain.style.display = "block";
-        videoMain.style.objectPosition = item.pos;
-        if (videoMain.getAttribute("src") !== item.src) {
-          videoMain.setAttribute("src", item.src);
-        }
-      } else {
-        videoMain.pause();
-        videoMain.style.display = "none";
-        photoMain.style.display = "block";
-        if (animate && !reduceMotion.matches) {
-          photoMain.classList.add("is-fading");
-          setTimeout(function () {
-            photoMain.src = item.src;
-            photoMain.style.objectPosition = item.pos;
-            photoMain.alt = item.cap;
-            photoMain.classList.remove("is-fading");
-          }, 120);
-        } else {
-          photoMain.src = item.src;
-          photoMain.style.objectPosition = item.pos;
-          photoMain.alt = item.cap;
-        }
-      }
-    }
-
-    function renderChapter(sIdx, isInitial) {
-      var ev = stops[sIdx];
+    function renderBookPage(idx, dir) {
+      var ev = events[idx];
       if (!ev) return;
-      curStopIdx = sIdx;
-      var displayYr = formatDisplayYear(ev);
-      var isLong = displayYr.length > 5;
-      yearEl.classList.toggle("is-long", isLong);
+      var yearEl = document.getElementById("bts-book-year");
+      var nowEl = document.getElementById("bts-book-now");
+      var titleEl = document.getElementById("bts-book-title");
+      var roleEl = document.getElementById("bts-book-role");
+      var copyEl = document.getElementById("bts-book-copy");
+      var stageEl = document.getElementById("bts-book-media-stage");
+      var thumbsEl = document.getElementById("bts-book-thumbs");
+      var pageNumEl = document.getElementById("bts-book-pagenum");
+      var spreadEl = document.getElementById("bts-book-spread");
 
-      if (!reduceMotion.matches) {
-        yearEl.classList.remove("is-rolling");
-        void yearEl.offsetWidth;
-        yearEl.classList.add("is-rolling");
+      if (spreadEl && dir) {
+        spreadEl.classList.remove("is-turn-next", "is-turn-prev");
+        void spreadEl.offsetWidth;
+        spreadEl.classList.add(dir > 0 ? "is-turn-next" : "is-turn-prev");
       }
-      yearEl.textContent = displayYr;
 
-      titleEl.innerHTML = (ev.pinned ? '<span class="bts-st-title-star" aria-hidden="true">&#10035;</span>' : "") + escapeHtml(ev.t);
-      roleEl.textContent = ev.role;
-      storyEl.textContent = ev.s[0] || "";
+      if (yearEl) yearEl.textContent = ev.pinned ? "2026–2027" : ev.y;
+      if (nowEl) nowEl.style.display = ev.pinned ? "inline-flex" : "none";
+      if (titleEl) titleEl.textContent = ev.t;
+      if (roleEl) roleEl.textContent = ev.role;
+      if (copyEl) copyEl.textContent = (ev.s || []).join(" ");
+      if (pageNumEl) pageNumEl.textContent = "Page " + (idx + 1) + " of " + events.length;
 
-      curMediaList = getMediaItems(ev);
-      if (curMediaList.length <= 1) {
-        railEl.innerHTML = "";
-        railEl.style.display = "none";
-      } else {
-        railEl.style.display = "";
-        railEl.innerHTML = curMediaList.map(function (m, idx) {
+      var imgs = ev.images || [];
+      if (mediaIdx >= imgs.length) mediaIdx = 0;
+      if (stageEl) {
+        var src = imgs[mediaIdx] || "";
+        var isVid = /\.(mp4|webm|mov)(\?|$)/i.test(src);
+        stageEl.innerHTML = isVid
+          ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline controls></video>'
+          : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" />';
+      }
+      if (thumbsEl) {
+        thumbsEl.innerHTML = imgs.map(function (s, i) {
+          var isV = /\.(mp4|webm|mov)(\?|$)/i.test(s);
           return (
-            '<button type="button" role="option" class="bts-st-thumb' + (idx === 0 ? " is-active" : "") + '" data-media-idx="' + idx + '" aria-selected="' + (idx === 0 ? "true" : "false") + '" aria-label="View photo ' + (idx + 1) + '">' +
-              '<img src="' + escapeHtml(m.thumbSrc) + '" alt="" style="object-position:' + escapeHtml(m.pos) + ';" />' +
-              (m.isVideo ? '<span class="bts-st-thumb-play" aria-hidden="true">&#9654;</span>' : '') +
+            '<button type="button" class="bts-book-thumb' + (i === mediaIdx ? ' is-active' : '') + '" data-m-idx="' + i + '" aria-label="View media ' + (i + 1) + '">' +
+              (isV ? '<video src="' + escapeHtml(s) + '" muted playsinline preload="metadata"></video>' : '<img src="' + escapeHtml(s) + '" alt="" />') +
             '</button>'
           );
         }).join("");
-      }
-
-      Array.prototype.slice.call(railEl.querySelectorAll(".bts-st-thumb")).forEach(function (btn, idx) {
-        btn.addEventListener("click", function () {
-          setMediaView(idx, true);
+        Array.prototype.slice.call(thumbsEl.querySelectorAll(".bts-book-thumb")).forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            mediaIdx = Number(btn.getAttribute("data-m-idx")) || 0;
+            renderBookPage(bookIdx, 0);
+          });
         });
-        btn.addEventListener("keydown", function (e) {
-          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-            e.preventDefault();
-            var next = (idx + 1) % curMediaList.length;
-            setMediaView(next, true);
-            railEl.querySelectorAll(".bts-st-thumb")[next].focus();
-          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-            e.preventDefault();
-            var prev = (idx - 1 + curMediaList.length) % curMediaList.length;
-            setMediaView(prev, true);
-            railEl.querySelectorAll(".bts-st-thumb")[prev].focus();
-          }
-        });
-      });
-
-      setMediaView(0, !isInitial);
-
-      segBtns.forEach(function (btn, idx) {
-        var active = idx === sIdx;
-        btn.classList.toggle("is-active", active);
-        btn.classList.toggle("is-playing", active && isPlaying);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.setAttribute("tabindex", active ? "0" : "-1");
-        if (active && window.innerWidth <= 640 && typeof btn.scrollIntoView === "function") {
-          btn.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", inline: "center", block: "nearest" });
-        }
-      });
-    }
-
-    function getScrollProgress() {
-      var rect = scrollArea.getBoundingClientRect();
-      var total = scrollArea.offsetHeight - window.innerHeight;
-      if (total <= 0) return 0;
-      return Math.max(0, Math.min(1, -rect.top / total));
-    }
-
-    function scrollToStop(sIdx, instant) {
-      var total = scrollArea.offsetHeight - window.innerHeight;
-      var scrollFrac = stopCount > 1 ? sIdx / (stopCount - 1) : 0;
-      var mapped = SCROLL_TRAVELS_BACK ? 1 - scrollFrac : scrollFrac;
-      var targetTop = scrollArea.offsetTop + mapped * Math.max(0, total);
-      window.scrollTo({
-        top: targetTop,
-        behavior: (instant || reduceMotion.matches) ? "auto" : "smooth"
-      });
-    }
-
-    function stopAutoPlay() {
-      isPlaying = false;
-      if (playTimer) { clearTimeout(playTimer); playTimer = null; }
-      if (icoPlay) icoPlay.style.display = "block";
-      if (icoPause) icoPause.style.display = "none";
-      if (playBtn) playBtn.setAttribute("aria-label", "Play story");
-      segBtns.forEach(function (btn) { btn.classList.remove("is-playing"); });
-    }
-
-    function scheduleNextPlay() {
-      if (!isPlaying) return;
-      if (playTimer) clearTimeout(playTimer);
-      playTimer = setTimeout(function () {
-        if (!isPlaying) return;
-        var nextIdx = (curStopIdx + 1) % stopCount;
-        scrollToStop(nextIdx, false);
-        renderChapter(nextIdx, false);
-        scheduleNextPlay();
-      }, AUTO_PLAY_MS);
-    }
-
-    function togglePlay() {
-      if (isPlaying) {
-        stopAutoPlay();
-      } else {
-        isPlaying = true;
-        if (icoPlay) icoPlay.style.display = "none";
-        if (icoPause) icoPause.style.display = "block";
-        if (playBtn) playBtn.setAttribute("aria-label", "Pause story");
-        if (segBtns[curStopIdx]) segBtns[curStopIdx].classList.add("is-playing");
-        scheduleNextPlay();
       }
-    }
 
-    function onScrollTick() {
-      scrollRaf = null;
-      var p = getScrollProgress();
-      var timelineFrac = SCROLL_TRAVELS_BACK ? 1 - p : p;
-      var nextStop = Math.max(0, Math.min(stopCount - 1, Math.round(timelineFrac * (stopCount - 1))));
-      if (nextStop !== curStopIdx) {
-        renderChapter(nextStop, false);
-      }
-    }
-
-    window.addEventListener("scroll", function () {
-      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(onScrollTick);
-    }, { passive: true });
-
-    var wheelLock = false;
-    stageEl.addEventListener("wheel", function (e) {
-      if (modal && modal.classList.contains("open")) return;
-      var dy = e.deltaY;
-      if (Math.abs(dy) < 12) return;
-      var step = dy > 0 ? (SCROLL_TRAVELS_BACK ? -1 : 1) : (SCROLL_TRAVELS_BACK ? 1 : -1);
-      var targetIdx = curStopIdx + step;
-      if (targetIdx < 0 || targetIdx >= stopCount) return; // let page scroll normally past ends
-      e.preventDefault();
-      if (wheelLock) return;
-      wheelLock = true;
-      stopAutoPlay();
-      renderChapter(targetIdx, false);
-      scrollToStop(targetIdx, false);
-      setTimeout(function () { wheelLock = false; }, 380);
-    }, { passive: false });
-
-    if (rewindBtn) {
-      rewindBtn.addEventListener("click", function () {
-        stopAutoPlay();
-        scrollToStop(0, false);
-        renderChapter(0, false);
+      Array.prototype.slice.call(document.querySelectorAll(".bts-book-tab")).forEach(function (tab, tIdx) {
+        tab.classList.toggle("is-active", tIdx === idx);
       });
     }
 
-    if (playBtn) {
-      playBtn.addEventListener("click", togglePlay);
+    var tabsHtml = events.map(function (ev, idx) {
+      return '<button type="button" class="bts-book-tab' + (idx === 0 ? ' is-active' : '') + '" data-tab-idx="' + idx + '">' + escapeHtml(ev.pinned ? "2026–27" : ev.y) + '</button>';
+    }).join("");
+
+    appRoot.innerHTML =
+      '<section class="bts-book-page" id="bts-page">' +
+        '<header class="bts-book-head">' +
+          '<a class="bts-back-link" href="#/">← Back to Portfolio</a>' +
+          '<h1 class="bts-book-heading">My story, <span style="color:var(--color-primary);">so far</span> <span aria-hidden="true">✸</span></h1>' +
+        '</header>' +
+        '<div class="bts-book-spread" id="bts-book-spread">' +
+          '<div class="bts-book-leaf bts-book-leaf--left">' +
+            '<div class="bts-book-leaf-top">' +
+              '<span class="bts-book-year" id="bts-book-year"></span>' +
+              '<span class="bts-book-now" id="bts-book-now"><span class="bts-ed-now-dot" aria-hidden="true"></span> NOW</span>' +
+            '</div>' +
+            '<h2 class="bts-book-title" id="bts-book-title"></h2>' +
+            '<p class="bts-book-role" id="bts-book-role"></p>' +
+            '<p class="bts-book-copy" id="bts-book-copy"></p>' +
+            '<span class="bts-book-pagenum" id="bts-book-pagenum"></span>' +
+          '</div>' +
+          '<div class="bts-book-spine" aria-hidden="true"></div>' +
+          '<div class="bts-book-leaf bts-book-leaf--right">' +
+            '<div class="bts-book-pin" aria-hidden="true"></div>' +
+            '<div class="bts-book-media-stage" id="bts-book-media-stage"></div>' +
+            '<div class="bts-book-thumbs" id="bts-book-thumbs"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bts-book-nav">' +
+          '<button type="button" class="bts-book-arrow" id="bts-book-prev" aria-label="Previous page">← Prev</button>' +
+          '<div class="bts-book-tabs" role="tablist" aria-label="Story chapters">' + tabsHtml + '</div>' +
+          '<button type="button" class="bts-book-arrow" id="bts-book-next" aria-label="Next page">Next →</button>' +
+        '</div>' +
+      '</section>' +
+      renderFooter();
+
+    function goPage(nextIdx) {
+      var clamped = (nextIdx + events.length) % events.length;
+      var dir = clamped > bookIdx ? 1 : -1;
+      bookIdx = clamped;
+      mediaIdx = 0;
+      renderBookPage(bookIdx, dir);
     }
 
-    segBtns.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        stopAutoPlay();
-        scrollToStop(idx, false);
-        renderChapter(idx, false);
-      });
-      btn.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          var next = Math.min(stopCount - 1, idx + 1);
-          stopAutoPlay();
-          scrollToStop(next, false);
-          renderChapter(next, false);
-          segBtns[next].focus();
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          var prev = Math.max(0, idx - 1);
-          stopAutoPlay();
-          scrollToStop(prev, false);
-          renderChapter(prev, false);
-          segBtns[prev].focus();
-        } else if (e.key === "Home") {
-          e.preventDefault();
-          stopAutoPlay();
-          scrollToStop(0, false);
-          renderChapter(0, false);
-          segBtns[0].focus();
-        } else if (e.key === "End") {
-          e.preventDefault();
-          stopAutoPlay();
-          scrollToStop(stopCount - 1, false);
-          renderChapter(stopCount - 1, false);
-          segBtns[stopCount - 1].focus();
-        }
+    var prevBtn = document.getElementById("bts-book-prev");
+    var nextBtn = document.getElementById("bts-book-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { goPage(bookIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goPage(bookIdx + 1); });
+
+    Array.prototype.slice.call(document.querySelectorAll(".bts-book-tab")).forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        goPage(Number(tab.getAttribute("data-tab-idx")) || 0);
       });
     });
 
-    if (readBtn) {
-      readBtn.addEventListener("click", function () {
-        stopAutoPlay();
-        openStory(stopIdxToEventIdx(curStopIdx), readBtn);
-      });
+    var wheelLock = false;
+    var spreadEl = document.getElementById("bts-book-spread");
+    function onBookWheel(e) {
+      if (wheelLock || Math.abs(e.deltaY) < 20) return;
+      wheelLock = true;
+      goPage(bookIdx + (e.deltaY > 0 ? 1 : -1));
+      window.setTimeout(function () { wheelLock = false; }, 420);
     }
+    if (spreadEl) spreadEl.addEventListener("wheel", onBookWheel, { passive: true });
 
-    renderChapter(curStopIdx, true);
-
-    function renderSlide(idx, animate) {
-      var ev = events[curEvent];
-      if (!ev) return;
-      curSlide = idx;
-
-      barsEl.innerHTML = "";
-      ev.s.forEach(function (_, j) {
-        var b = document.createElement("div");
-        b.className = "bts-story-bar";
-        if (j < curSlide) b.classList.add("done");
-        if (j === curSlide) b.classList.add("cur");
-        if (j === curSlide && (reduceMotion.matches || ev.s.length === 1)) b.classList.add("still");
-        var fill = document.createElement("i");
-        if (j === curSlide && !reduceMotion.matches && ev.s.length > 1) {
-          fill.addEventListener("animationend", function () { stepStory(1); });
-        }
-        b.appendChild(fill);
-        barsEl.appendChild(b);
-      });
-
-      mt.textContent = ev.s.length > 1
-        ? ev.label + " · " + ev.t + " (" + (curSlide + 1) + "/" + ev.s.length + ")"
-        : ev.label + " · " + ev.t;
-
-      var pos = (ev.imgPos && ev.imgPos[curSlide]) || "center center";
-      var mediaSrc = ev.imgs[curSlide] || "";
-      var isVideo = /\.(mp4|webm|ogg)$/i.test(mediaSrc);
-
-      if (isVideo && mv) {
-        mi.style.display = "none";
-        mv.style.display = "block";
-        mv.style.objectPosition = pos;
-        mv.muted = true;
-        if (mv.getAttribute("src") !== mediaSrc) {
-          mv.setAttribute("src", mediaSrc);
-        }
-        mv.currentTime = 0;
-        var p = mv.play();
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      } else {
-        if (mv) {
-          mv.pause();
-          mv.style.display = "none";
-        }
-        mi.style.display = "block";
-        if (animate && !reduceMotion.matches) {
-          mi.classList.add("swap");
-          setTimeout(function () {
-            mi.src = mediaSrc;
-            mi.style.objectPosition = pos;
-            mi.alt = ev.t + " — frame " + (curSlide + 1);
-            window.requestAnimationFrame(function () { mi.classList.remove("swap"); });
-          }, 120);
-        } else {
-          mi.src = mediaSrc;
-          mi.style.objectPosition = pos;
-          mi.alt = ev.t + " — frame " + (curSlide + 1);
-        }
-      }
-
-      mc.innerHTML = "<small>" + escapeHtml(ev.role.toUpperCase()) + " · " + escapeHtml(String(ev.y)) + "</small>" + escapeHtml(ev.s[curSlide]);
+    function onBookKey(e) {
+      if (e.key === "ArrowRight") goPage(bookIdx + 1);
+      else if (e.key === "ArrowLeft") goPage(bookIdx - 1);
     }
+    window.addEventListener("keydown", onBookKey);
 
-    function closeStory() {
-      if (mv) {
-        mv.pause();
-        mv.style.display = "none";
-      }
-      modal.classList.remove("open");
-      curEvent = -1;
-      if (openerBtn && typeof openerBtn.focus === "function") openerBtn.focus();
-    }
-
-    function stepStory(delta) {
-      if (curEvent < 0) return;
-      var ev = events[curEvent];
-      var next = curSlide + delta;
-      if (next < 0) {
-        if (curEvent > 0) {
-          curEvent -= 1;
-          renderSlide(events[curEvent].s.length - 1, true);
-        } else {
-          renderSlide(0, true);
-        }
-      } else if (next >= ev.s.length) {
-        if (curEvent + 1 < events.length) {
-          curEvent += 1;
-          renderSlide(0, true);
-        } else {
-          closeStory();
-        }
-      } else {
-        renderSlide(next, true);
-      }
-    }
-
-    function openStory(idx, triggerEl) {
-      if (idx < 0) return;
-      openerBtn = triggerEl || null;
-      curEvent = idx;
-      renderSlide(0, false);
-      modal.classList.add("open");
-      closeBtn.focus();
-    }
-
-    function onMouseMove(e) {
-      tx = e.clientX;
-      ty = e.clientY;
-    }
-    function setPaused(paused) {
-      var curBar = barsEl.querySelector(".bts-story-bar.cur");
-      if (curBar) curBar.classList.toggle("paused", paused);
-    }
-    function onPointerUp() { setPaused(false); }
-    function onKeyDown(e) {
-      if (!modal.classList.contains("open")) return;
-      if (e.key === "Escape") closeStory();
-      else if (e.key === "ArrowRight") stepStory(1);
-      else if (e.key === "ArrowLeft") stepStory(-1);
-    }
-
-        shotEl.addEventListener("pointerdown", function () { setPaused(true); });
-    window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("pointercancel", onPointerUp);
-    window.addEventListener("keydown", onKeyDown);
-
-    closeBtn.addEventListener("click", closeStory);
-    prevBtn.addEventListener("click", function () { stepStory(-1); });
-    nextBtn.addEventListener("click", function () { stepStory(1); });
-    modal.addEventListener("click", function (e) { if (e.target === modal) closeStory(); });
-
+    renderBookPage(0, 0);
     activeBtsCleanup = function () {
-      stopAutoPlay();
-      if (scrollRaf) {
-        window.cancelAnimationFrame(scrollRaf);
-        scrollRaf = null;
-      }
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keydown", onBookKey);
     };
   }
-
   var CRAFT_TOOLKIT = [
     {
       name: "Figma",
