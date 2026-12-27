@@ -2431,9 +2431,20 @@
         var src = imgs[mediaIdx] || "";
         var pos = (ev.imgPos && ev.imgPos[mediaIdx]) ? ev.imgPos[mediaIdx] : "50% 15%";
         var isVid = /\.(mp4|webm|mov)(\?|$)/i.test(src);
+        stageEl.classList.remove("is-fade");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("is-fade");
         stageEl.innerHTML = isVid
           ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline controls style="object-position:' + escapeHtml(pos) + ';"></video>'
           : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(pos) + ';" />';
+      }
+      var progWrap = document.getElementById("bts-book-progress");
+      var progFill = document.getElementById("bts-book-progress-fill");
+      if (progWrap && progFill) {
+        progWrap.style.display = imgs.length > 1 ? "block" : "none";
+        progFill.classList.remove("is-running");
+        void progFill.offsetWidth;
+        if (imgs.length > 1) progFill.classList.add("is-running");
       }
 
       Array.prototype.slice.call(document.querySelectorAll(".bts-book-tab")).forEach(function (tab, tIdx) {
@@ -2478,6 +2489,7 @@
           '<div class="bts-book-leaf bts-book-leaf--right">' +
             '<div class="bts-book-pin" aria-hidden="true"></div>' +
             '<div class="bts-book-media-stage" id="bts-book-media-stage"></div>' +
+            '<div class="bts-book-progress" id="bts-book-progress" aria-hidden="true"><span class="bts-book-progress-fill" id="bts-book-progress-fill"></span></div>' +
             
           '</div>' +
           '</div>' +
@@ -2526,8 +2538,12 @@
     window.addEventListener("keydown", onBookKey);
 
     var slideTimer = null;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      slideTimer = window.setInterval(function () {
+    var slidePaused = false;
+    var stageClickEl = document.getElementById("bts-book-media-stage");
+    if (stageClickEl) {
+      stageClickEl.addEventListener("pointerenter", function () { slidePaused = true; });
+      stageClickEl.addEventListener("pointerleave", function () { slidePaused = false; });
+      stageClickEl.addEventListener("click", function () {
         var ev = events[bookIdx];
         if (!ev) return;
         var imgs = (ev.videos && ev.videos.length ? ev.videos : []).concat(ev.images || (ev.image ? [ev.image] : []));
@@ -2535,7 +2551,19 @@
           mediaIdx = (mediaIdx + 1) % imgs.length;
           renderBookPage(bookIdx, 0);
         }
-      }, 3200);
+      });
+    }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      slideTimer = window.setInterval(function () {
+        if (slidePaused) return;
+        var ev = events[bookIdx];
+        if (!ev) return;
+        var imgs = (ev.videos && ev.videos.length ? ev.videos : []).concat(ev.images || (ev.image ? [ev.image] : []));
+        if (imgs.length > 1) {
+          mediaIdx = (mediaIdx + 1) % imgs.length;
+          renderBookPage(bookIdx, 0);
+        }
+      }, 4500);
     }
     renderBookPage(0, 0);
     if (spreadEl) {
