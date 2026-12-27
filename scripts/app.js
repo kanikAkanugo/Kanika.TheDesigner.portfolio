@@ -2836,8 +2836,8 @@
       image: "assets/fav-pizza.jpg"
     },
     {
-      name: "Sourdough & chips",
-      caption: "Crispy, toasted, comfort.",
+      name: "Blue Tokai sourdough",
+      caption: "Blue Tokai\u2019s sourdough sandwich. Crispy, toasted, comfort.",
       image: "assets/fav-sourdough.jpg"
     },
     {
