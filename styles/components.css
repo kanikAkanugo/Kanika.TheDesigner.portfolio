@@ -12489,3 +12489,24 @@ html[data-theme="dark"] .bts-book-cover-years {
   border-radius: 6px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
+
+/* ---------- Coral-Accent Notebook Cover Color ---------- */
+.bts-book-spread {
+  background: linear-gradient(135deg, #ffe4dc 0%, #ffd2c4 100%);
+  border: 1.5px solid rgba(255, 88, 59, 0.35);
+}
+
+html[data-theme="dark"] .bts-book-spread {
+  background: linear-gradient(135deg, #2b1916 0%, #1f1412 100%);
+  border-color: rgba(255, 88, 59, 0.4);
+}
+
+.bts-book-cover {
+  background: linear-gradient(145deg, #fff5f2 0%, #ffe0d6 100%);
+  border: 1.5px solid rgba(255, 88, 59, 0.35);
+}
+
+html[data-theme="dark"] .bts-book-cover {
+  background: linear-gradient(145deg, #2e1916 0%, #1f1210 100%);
+  border-color: rgba(255, 88, 59, 0.45);
+}
