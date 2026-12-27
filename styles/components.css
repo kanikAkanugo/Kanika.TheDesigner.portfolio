@@ -12443,3 +12443,49 @@ html[data-theme="dark"] .bts-book-cover {
 html[data-theme="dark"] .bts-book-cover-years {
   color: rgba(245, 245, 247, 0.6);
 }
+
+/* ---------- Reference Notebook Polish (Divider Tabs & Polaroid Collage) ---------- */
+.bts-book-spread {
+  background: #eceef2;
+  padding: 6px;
+  border-radius: 20px;
+}
+
+.bts-book-pin {
+  display: none;
+}
+
+.bts-book-leaf--right {
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(0, 0, 0, 0.03) 31px,
+    rgba(0, 0, 0, 0.03) 32px
+  );
+}
+
+.bts-book-leaf--right::after {
+  content: "";
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 6px;
+  height: 156px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 88, 59, 0.45) 0% 32%,
+    rgba(59, 130, 246, 0.38) 32% 65%,
+    rgba(16, 185, 129, 0.38) 65% 100%
+  );
+}
+
+.bts-book-media-stage {
+  transform: rotate(-1deg);
+  border: 8px solid #ffffff;
+  border-bottom-width: 24px;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
