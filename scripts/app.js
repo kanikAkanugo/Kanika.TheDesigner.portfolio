@@ -1576,7 +1576,7 @@
 
       function step(t) {
         rafId = null;
-        if (!isVisible && !drag) return;
+        if (document.hidden && !drag) return;
         if (window.__printIdIntroActive) {
           rafId = window.requestAnimationFrame(step);
           return;
@@ -1614,13 +1614,9 @@
         }
       }
 
-      if (typeof IntersectionObserver === "function") {
-        var io = new IntersectionObserver(function (entries) {
-          isVisible = entries[0].isIntersecting;
-          if (isVisible) ensureLoop();
-        }, { threshold: 0.05 });
-        io.observe(S);
-      }
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) ensureLoop();
+      });
       ensureLoop();
 
       r.addEventListener("pointerdown", function (e) {
@@ -1661,6 +1657,8 @@
       r.addEventListener("pointerup", endDrag);
       r.addEventListener("pointercancel", endDrag);
       r.addEventListener("lostpointercapture", endDrag);
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("blur", endDrag);
       r.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
