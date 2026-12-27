@@ -11609,3 +11609,7 @@ html[data-theme="dark"] .craft-arc-stage {
 .craft-arc-card.is-center .craft-arc-pill {
   opacity: 1;
 }
+
+.craft-right-top .craft-fav-card {
+  width: clamp(148px, 19vh, 196px);
+}
