@@ -3370,7 +3370,7 @@
                 '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
               '</div>' +
             '</div>' +
-            ''<div class="craft-arc-stage" id="craft-arc-stage" aria-label="Interactive arched project showcase">' +
+            '<div class="craft-arc-stage" id="craft-arc-stage" aria-label="Interactive arched project showcase">' +
               '<div class="craft-arc-type craft-arc-type--top" aria-hidden="true">' +
                 '<span>Behind</span>' +
                 '<span class="craft-arc-indent">The Work</span>' +
