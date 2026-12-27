@@ -12719,7 +12719,7 @@ html[data-theme="dark"] .bts-book-spread {
   align-items: center;
   justify-content: space-between;
   padding: 44px 0;
-  background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 35%, rgba(0,0,0,0.16) 50%, transparent 65%, rgba(0,0,0,0.08) 100%) !important;
+  background: transparent !important;
 }
 
 .bts-book-ring {
