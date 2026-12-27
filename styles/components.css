@@ -11358,14 +11358,47 @@ html[data-theme="dark"] .craft-pan-hint {
   position: relative;
   flex: 1 1 auto;
   width: 100%;
-  min-height: 320px;
+  min-height: 340px;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--color-surface-subtle, #f6f6f7);
+  background: linear-gradient(180deg, #a8d5ff 0%, #d4ebff 58%, #f2f8ff 100%);
 }
 
 html[data-theme="dark"] .craft-orbit-stage {
-  background: rgba(255, 255, 255, 0.03);
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 65%, #111827 100%);
+}
+
+.craft-orbit-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 28%),
+    radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 26%),
+    radial-gradient(circle at 50% 84%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 42%);
+}
+
+html[data-theme="dark"] .craft-orbit-clouds {
+  opacity: 0.14;
+}
+
+.craft-orbit-title {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-family: var(--font-display, sans-serif);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ff6b8b;
+  text-shadow:
+    0 2px 0 #e0486c,
+    0 4px 0 #c93458,
+    0 10px 20px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+  user-select: none;
 }
 
 .craft-orbit-center {

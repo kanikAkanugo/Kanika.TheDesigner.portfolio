@@ -3371,9 +3371,11 @@
               '</div>' +
             '</div>' +
             '<div class="craft-orbit-stage" id="craft-orbit-stage" aria-label="Interactive floating project universe">' +
+              '<div class="craft-orbit-clouds" aria-hidden="true"></div>' +
+              '<div class="craft-orbit-title" aria-hidden="true">kanika</div>' +
               '<div class="craft-orbit-center">' +
                 '<img src="assets/kanika-portrait-1.jpg" alt="Kanika" class="craft-orbit-avatar" draggable="false" />' +
-                '<span class="craft-orbit-badge">Push or click ✸</span>' +
+                '<span class="craft-orbit-badge">CLICK ME ✸</span>' +
               '</div>' +
               [
                 { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },
