@@ -12754,21 +12754,32 @@ html[data-theme="dark"] .bts-book-spread {
   right: -6px;
 }
 
-/* ---------- Deeper Outward-Back Center Fold & Smaller Spirals ---------- */
+/* ---------- Deeper Inward V-Fold & Smaller Silver Spirals ---------- */
 @media (min-width: 821px) {
   .bts-book-leaf--left {
-    transform: rotateY(-5deg);
+    transform: rotateY(8deg) !important;
+    box-shadow:
+      inset -32px 0 44px rgba(0, 0, 0, 0.14),
+      inset 4px 0 0 rgba(0, 0, 0, 0.05) !important;
   }
+
   .bts-book-leaf--right {
-    transform: rotateY(5deg);
-  }
-  .bts-book-spine {
-    transform: translateZ(-12px) !important;
+    transform: rotateY(-8deg) !important;
+    box-shadow:
+      inset 32px 0 44px rgba(0, 0, 0, 0.14),
+      inset -4px 0 0 rgba(0, 0, 0, 0.05) !important;
   }
 }
 
 .bts-book-ring {
   width: 24px !important;
-  height: 9px !important;
+  height: 10px !important;
   border-width: 2.5px !important;
+}
+
+.bts-book-ring::before,
+.bts-book-ring::after {
+  width: 7px !important;
+  height: 7px !important;
+  bottom: -3px !important;
 }
