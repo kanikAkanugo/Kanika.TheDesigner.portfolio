@@ -2467,8 +2467,9 @@
           '<a class="bts-back-link" href="#/">← Back to Portfolio</a>' +
           '<h1 class="bts-book-heading">My story, <span style="color:var(--color-primary);">so far</span> <span aria-hidden="true">✸</span></h1>' +
         '</header>' +
-        '<div class="bts-book-spread" id="bts-book-spread">' +
+        '<div class="bts-book-stage">' +
           '<img src="assets/sticker-sun.png" class="bts-book-sticker bts-book-sticker--sun" alt="" aria-hidden="true" draggable="false" />' +
+          '<div class="bts-book-spread" id="bts-book-spread">' +
           '<div class="bts-book-cover" aria-hidden="true">' +
             '<span class="bts-book-cover-eyebrow">✸ KANIKA · JOURNAL</span>' +
             '<strong class="bts-book-cover-title">My story, so far.</strong>' +
@@ -2493,6 +2494,7 @@
             '<div class="bts-book-pin" aria-hidden="true"></div>' +
             '<div class="bts-book-media-stage" id="bts-book-media-stage"></div>' +
             '<div class="bts-book-thumbs" id="bts-book-thumbs"></div>' +
+          '</div>' +
           '</div>' +
         '</div>' +
         '<div class="bts-book-nav">' +

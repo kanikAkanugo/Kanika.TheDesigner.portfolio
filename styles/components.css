@@ -12810,3 +12810,18 @@ html[data-theme="dark"] .bts-book-spread {
     animation: none;
   }
 }
+
+.bts-book-stage {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.bts-book-sticker--sun {
+  top: -42px !important;
+  right: -46px !important;
+  width: clamp(72px, 7.5vw, 96px) !important;
+  z-index: 20 !important;
+}
