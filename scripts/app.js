@@ -3373,17 +3373,20 @@
             '<div class="craft-arc-stage" id="craft-arc-stage" aria-label="Interactive arched project showcase">' +
               '<div class="craft-arc-track" id="craft-arc-track">' +
                 [
+                  { video: "assets/craft-linkedin-error.mp4", label: "LinkedIn Error Page", tag: "Motion", href: "#/bts" },
+                  { video: "assets/craft-blue-swirl.mp4", label: "Blue Swirl", tag: "Motion", href: "#/bts" },
                   { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },
                   { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts" },
                   { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts" },
-                  { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI", tag: "2024", href: "#/bts" },
-                  { src: "assets/bts-field-1.jpg", label: "Field Research", tag: "2026", href: "#/bts" },
                   { src: "assets/bts-now-next-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts" },
                   { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts" }
                 ].map(function (it, idx) {
+                  var mediaHtml = it.video
+                    ? '<video src="' + escapeHtml(it.video) + '" autoplay loop muted playsinline preload="metadata"></video>'
+                    : '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />';
                   return (
                     '<a class="craft-arc-card" href="' + escapeHtml(it.href) + '" data-arc-idx="' + idx + '">' +
-                      '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
+                      mediaHtml +
                       '<span class="craft-arc-pill"><span class="craft-pan-tag">' + escapeHtml(it.tag) + '</span> ' + escapeHtml(it.label) + '</span>' +
                     '</a>'
                   );

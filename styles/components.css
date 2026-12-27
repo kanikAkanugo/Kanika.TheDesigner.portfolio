@@ -11576,7 +11576,8 @@ html[data-theme="dark"] .craft-arc-stage {
   outline: none;
 }
 
-.craft-arc-card img {
+.craft-arc-card img,
+.craft-arc-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
