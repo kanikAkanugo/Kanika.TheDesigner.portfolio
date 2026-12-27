@@ -2435,15 +2435,7 @@
           ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline controls style="object-position:' + escapeHtml(pos) + ';"></video>'
           : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(pos) + ';" />';
       }
-      if (thumbsEl) {
-        thumbsEl.innerHTML = imgs.map(function (s, i) {
-          var isV = /\.(mp4|webm|mov)(\?|$)/i.test(s);
-          return (
-            '<button type="button" class="bts-book-thumb' + (i === mediaIdx ? ' is-active' : '') + '" data-m-idx="' + i + '" aria-label="View media ' + (i + 1) + '">' +
-              (isV ? '<video src="' + escapeHtml(s) + '" muted playsinline preload="metadata"></video>' : '<img src="' + escapeHtml(s) + '" alt="" />') +
-            '</button>'
-          );
-        }).join("");
+).join("");
         Array.prototype.slice.call(thumbsEl.querySelectorAll(".bts-book-thumb")).forEach(function (btn) {
           btn.addEventListener("click", function () {
             mediaIdx = Number(btn.getAttribute("data-m-idx")) || 0;
@@ -2494,7 +2486,7 @@
           '<div class="bts-book-leaf bts-book-leaf--right">' +
             '<div class="bts-book-pin" aria-hidden="true"></div>' +
             '<div class="bts-book-media-stage" id="bts-book-media-stage"></div>' +
-            '<div class="bts-book-thumbs" id="bts-book-thumbs"></div>' +
+            
           '</div>' +
           '</div>' +
         '</div>' +
@@ -2541,6 +2533,18 @@
     }
     window.addEventListener("keydown", onBookKey);
 
+    var slideTimer = null;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      slideTimer = window.setInterval(function () {
+        var ev = events[bookIdx];
+        if (!ev) return;
+        var imgs = (ev.videos && ev.videos.length ? ev.videos : []).concat(ev.images || (ev.image ? [ev.image] : []));
+        if (imgs.length > 1) {
+          mediaIdx = (mediaIdx + 1) % imgs.length;
+          renderBookPage(bookIdx, 0);
+        }
+      }, 3200);
+    }
     renderBookPage(0, 0);
     if (spreadEl) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -2552,6 +2556,7 @@
       }
     }
     activeBtsCleanup = function () {
+      if (slideTimer) window.clearInterval(slideTimer);
       window.removeEventListener("keydown", onBookKey);
     };
   }
