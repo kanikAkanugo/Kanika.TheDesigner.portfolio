@@ -12852,3 +12852,14 @@ html[data-theme="dark"] .bts-book-spread {
 .bts-book-spread {
   padding: 8px 16px !important;
 }
+
+@media (min-width: 821px) {
+  .bts-book-spread {
+    width: min(940px, calc((100dvh - 195px) * 1.42));
+  }
+}
+
+.bts-book-nav {
+  max-width: 940px;
+  margin: 14px auto 0;
+}
