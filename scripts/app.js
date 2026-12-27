@@ -4537,7 +4537,6 @@
     renderRoute();
     syncActiveNavLink();
   });
-})();
   function renderBtsPage() {
     // Story chapters (newest/future at top, earliest at bottom).
     // To add your own photograph for any chapter, replace image: "" with a file path (e.g. "assets/bts/now-next.jpg").
