@@ -12909,3 +12909,42 @@ html[data-theme="dark"] .bts-book-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* ---------- Segmented Story-Style Progress Bars ---------- */
+.bts-book-progress {
+  display: flex;
+  gap: 5px;
+  width: 56%;
+  height: 3px;
+  background: transparent !important;
+  overflow: visible !important;
+}
+
+.bts-book-seg {
+  flex: 1 1 0;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .bts-book-seg {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.bts-book-seg-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary, #ff583b);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.bts-book-seg.is-done .bts-book-seg-fill {
+  transform: scaleX(1);
+}
+
+.bts-book-seg.is-active .bts-book-seg-fill {
+  animation: btsSlideProgress 4.5s linear forwards;
+}

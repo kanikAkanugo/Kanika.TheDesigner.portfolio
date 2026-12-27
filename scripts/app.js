@@ -2439,12 +2439,17 @@
           : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(pos) + ';" />';
       }
       var progWrap = document.getElementById("bts-book-progress");
-      var progFill = document.getElementById("bts-book-progress-fill");
-      if (progWrap && progFill) {
-        progWrap.style.display = imgs.length > 1 ? "block" : "none";
-        progFill.classList.remove("is-running");
-        void progFill.offsetWidth;
-        if (imgs.length > 1) progFill.classList.add("is-running");
+      if (progWrap) {
+        if (imgs.length > 1) {
+          progWrap.style.display = "flex";
+          progWrap.innerHTML = imgs.map(function (_, i) {
+            var cls = i < mediaIdx ? "is-done" : (i === mediaIdx ? "is-active" : "");
+            return '<span class="bts-book-seg ' + cls + '"><span class="bts-book-seg-fill"></span></span>';
+          }).join("");
+        } else {
+          progWrap.style.display = "none";
+          progWrap.innerHTML = "";
+        }
       }
 
       Array.prototype.slice.call(document.querySelectorAll(".bts-book-tab")).forEach(function (tab, tIdx) {
