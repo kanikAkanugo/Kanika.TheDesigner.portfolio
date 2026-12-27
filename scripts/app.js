@@ -3118,10 +3118,10 @@
   // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
   var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ";
   var CRAFT_PLAYLIST = [
-    { title: "Moonroof", artist: "Jass Manak", cover: "", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/40/ba/af40baf9-e8d0-4543-8929-fa881f3a6a5e/mzaf_2051242409440404566.plus.aac.p.m4a" },
-    { title: "Straight Up", artist: "Karan Aujla & MXRCI", cover: "", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/ab/17/29ab1762-e621-dcd1-45f9-cfea31d346e7/mzaf_6277928135385171838.plus.aac.p.m4a" },
-    { title: "Star Girl", artist: "Navaan Sandhu, JayB Singh & Mickey Singh", cover: "", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/24/b9/3e24b9f0-15d3-1e10-7963-51b609e79f37/mzaf_17179767877204596916.plus.aac.p.m4a" },
-    { title: "Itz A Hustle", artist: "Karan Aujla", cover: "", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/02/37/61023758-7c42-0aac-59f9-a45993e9ce5e/mzaf_15225870501082820495.plus.aac.p.m4a" }
+    { title: "Moonroof", artist: "Jass Manak", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/51/90/6c5190fd-4a2c-6197-114c-392e30bb3a7f/3615937368016.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/40/ba/af40baf9-e8d0-4543-8929-fa881f3a6a5e/mzaf_2051242409440404566.plus.aac.p.m4a" },
+    { title: "Straight Up", artist: "Karan Aujla & MXRCI", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/6d/78/f76d78c5-cc9c-f2d6-8603-ba690eaa5c7d/5064089826918_cover.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/ab/17/29ab1762-e621-dcd1-45f9-cfea31d346e7/mzaf_6277928135385171838.plus.aac.p.m4a" },
+    { title: "Star Girl", artist: "Navaan Sandhu, JayB Singh & Mickey Singh", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dc/ae/b7/dcaeb77a-0d81-2ca6-941a-f6a9ac7b1197/26UMGIM64188.rgb.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/24/b9/3e24b9f0-15d3-1e10-7963-51b609e79f37/mzaf_17179767877204596916.plus.aac.p.m4a" },
+    { title: "Itz A Hustle", artist: "Karan Aujla", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5e/72/19/5e721924-43dc-4362-3fcf-6d664c1eb0c7/8902633324657.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/02/37/61023758-7c42-0aac-59f9-a45993e9ce5e/mzaf_15225870501082820495.plus.aac.p.m4a" }
   ];
 
   function renderVinylCoverPlaceholderSvg(track, idx) {

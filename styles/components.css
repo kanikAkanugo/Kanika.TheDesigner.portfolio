@@ -8571,8 +8571,8 @@ html[data-theme="dark"] .craft-hero-online {
 }
 
 .craft-bento-grid-4 .craft-vinyl-stage {
-  width: clamp(96px, 16vh, 148px);
-  height: clamp(96px, 16vh, 148px);
+  width: clamp(132px, 21vh, 188px);
+  height: clamp(132px, 21vh, 188px);
 }
 
 .craft-bento-grid-4 .craft-vinyl-arm {
@@ -8593,14 +8593,16 @@ html[data-theme="dark"] .craft-hero-online {
 .craft-bento-grid-4 .craft-vinyl-controls {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
 }
 
 .craft-bento-grid-4 .craft-vinyl-btn {
-  min-width: 54px;
-  height: 28px;
+  min-width: 68px;
+  height: 34px;
+  padding: 0 14px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 }
 
