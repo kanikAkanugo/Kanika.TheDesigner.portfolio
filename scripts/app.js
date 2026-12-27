@@ -3370,22 +3370,32 @@
                 '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
               '</div>' +
             '</div>' +
-            '<div class="craft-drops-stage" id="craft-drops-stage" role="listbox" aria-label="Studio snapshots">' +
-              [
-                { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva" },
-                { src: "assets/bts-learning-1.jpg", label: "Learning the Craft" },
-                { src: "assets/bts-field-2.jpg", label: "User Research" },
-                { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI" },
-                { src: "assets/bts-field-1.jpg", label: "Field Research" },
-                { src: "assets/bts-now-next-book.jpg", label: "Design Decisions" },
-                { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration" }
-              ].map(function (it, idx) {
-                return (
-                  '<button type="button" role="option" class="craft-drop-card" data-drop-idx="' + idx + '" aria-label="' + escapeHtml(it.label) + '">' +
-                    '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
-                  '</button>'
-                );
-              }).join("") +
+            '<div class="craft-pan-viewport" id="craft-pan-viewport" aria-label="Interactive project gallery">' +
+              '<div class="craft-pan-canvas" id="craft-pan-canvas">' +
+                [
+                  { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts", ratio: "4/5" },
+                  { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts", ratio: "1/1" },
+                  { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts", ratio: "4/3" },
+                  { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI", tag: "2024", href: "#/bts", ratio: "3/4" },
+                  { src: "assets/bts-field-1.jpg", label: "Field Research", tag: "2026", href: "#/bts", ratio: "1/1" },
+                  { src: "assets/bts-now-next-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts", ratio: "4/5" },
+                  { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts", ratio: "4/3" },
+                  { src: "assets/bts-drawing-to-canva.jpg", label: "Visual Studies", tag: "Previous", href: "#/bts", ratio: "1/1" },
+                  { src: "assets/bts-learning-1.jpg", label: "UI Experiments", tag: "Ongoing", href: "#/bts", ratio: "3/4" },
+                  { src: "assets/bts-field-2.jpg", label: "Field Notes", tag: "Previous", href: "#/bts", ratio: "4/5" },
+                  { src: "assets/bts-now-next-ipad.jpg", label: "Prototypes", tag: "Ongoing", href: "#/bts", ratio: "1/1" },
+                  { src: "assets/bts-discovering-1.jpg", label: "Early Sketches", tag: "Previous", href: "#/bts", ratio: "4/3" }
+                ].map(function (it, idx) {
+                  return (
+                    '<a class="craft-pan-tile" href="' + escapeHtml(it.href) + '" style="--tile-ratio:' + it.ratio + ';" data-pan-idx="' + idx + '">' +
+                      '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" loading="lazy" draggable="false" />' +
+                      '<span class="craft-pan-pill"><span class="craft-pan-tag">' + escapeHtml(it.tag) + '</span> ' + escapeHtml(it.label) + '</span>' +
+                    '</a>'
+                  );
+                }).join("") +
+              '</div>' +
+              '<button type="button" class="craft-pan-pause" id="craft-pan-pause" aria-pressed="false">Pause motion</button>' +
+              '<span class="craft-pan-hint" aria-hidden="true">Move to look around</span>' +
             '</div>' +
           '</section>' +
 
@@ -3488,39 +3498,47 @@
     window.requestAnimationFrame(drawMindmapLines);
     setTimeout(drawMindmapLines, 180);
     window.addEventListener("resize", drawMindmapLines);
-    (function initDropsDeck() {
-      var stage = document.getElementById("craft-drops-stage");
-      if (!stage) return;
-      var cards = Array.prototype.slice.call(stage.querySelectorAll(".craft-drop-card"));
-      if (!cards.length) return;
-      var active = Math.floor(cards.length / 2);
-      function layoutDrops() {
-        cards.forEach(function (card, i) {
-          var offset = i - active;
-          var abs = Math.abs(offset);
-          var x = offset * 18;
-          var scale = Math.max(0.58, 1 - abs * 0.13);
-          var y = abs * 14;
-          var z = 20 - abs;
-          var opacity = abs > 3 ? 0 : Math.max(0.42, 1 - abs * 0.16);
-          card.style.zIndex = String(z);
-          card.style.opacity = String(opacity);
-          card.style.transform = "translate(-50%, 0) translateX(" + x + "%) translateY(" + y + "px) scale(" + scale.toFixed(3) + ")";
-          card.classList.toggle("is-active", i === active);
-          card.setAttribute("aria-selected", i === active ? "true" : "false");
+    (function initPanGallery() {
+      var vp = document.getElementById("craft-pan-viewport");
+      var canvas = document.getElementById("craft-pan-canvas");
+      var pauseBtn = document.getElementById("craft-pan-pause");
+      if (!vp || !canvas) return;
+      var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+      if (pauseBtn && paused) {
+        pauseBtn.textContent = "Resume motion";
+        pauseBtn.setAttribute("aria-pressed", "true");
+      }
+      function tick() {
+        raf = null;
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        canvas.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
+        if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+          raf = window.requestAnimationFrame(tick);
+        }
+      }
+      vp.addEventListener("pointermove", function (e) {
+        if (paused) return;
+        var r = vp.getBoundingClientRect();
+        var nx = ((e.clientX - r.left) / r.width - 0.5) * -2;
+        var ny = ((e.clientY - r.top) / r.height - 0.5) * -2;
+        tx = nx * 48;
+        ty = ny * 36;
+        if (!raf) raf = window.requestAnimationFrame(tick);
+      });
+      vp.addEventListener("pointerleave", function () {
+        if (paused) return;
+        tx = 0; ty = 0;
+        if (!raf) raf = window.requestAnimationFrame(tick);
+      });
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", function () {
+          paused = !paused;
+          pauseBtn.textContent = paused ? "Resume motion" : "Pause motion";
+          pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
         });
       }
-      cards.forEach(function (card, i) {
-        card.addEventListener("click", function () {
-          active = i;
-          layoutDrops();
-        });
-        card.addEventListener("keydown", function (e) {
-          if (e.key === "ArrowRight") { e.preventDefault(); active = (active + 1) % cards.length; layoutDrops(); cards[active].focus(); }
-          else if (e.key === "ArrowLeft") { e.preventDefault(); active = (active - 1 + cards.length) % cards.length; layoutDrops(); cards[active].focus(); }
-        });
-      });
-      layoutDrops();
     })();
     var clockEl = document.getElementById("craft-clock-time");
     var dateEl = document.getElementById("craft-clock-date");
