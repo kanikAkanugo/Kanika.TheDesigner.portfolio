@@ -586,7 +586,7 @@
               '</p>' +
               '<p class="hero-editorial-sub">' + escapeHtml(DATA.owner.philosophy) + '</p>' +
               '<div class="hero-actions">' +
-                '<a class="btn-apple-primary" href="#sec-projects" data-anchor="sec-projects">Explore work ↓</a>' +
+                '<a class="btn-apple-primary" href="#/say-hi">Say Hi ↗</a>' +
                 '<a class="btn-apple-ghost" id="hero-meet-btn" href="#sec-about" data-anchor="sec-about">Meet Kanika</a>' +
               '</div>' +
             '</div>' +
