@@ -4259,8 +4259,9 @@
           } else {
             playCurrentYouTube();
           }
-        } else if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
-          ytPlayer.pauseVideo();
+        } else {
+          htmlAudio.pause();
+          if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") ytPlayer.pauseVideo();
         }
       }
 
@@ -4295,6 +4296,9 @@
         vinylProgressEl.addEventListener("input", function () {
           var pct = parseFloat(vinylProgressEl.value) || 0;
           updateProgressVisual(pct);
+          if (htmlAudio.duration && isFinite(htmlAudio.duration)) {
+            htmlAudio.currentTime = (pct / 100) * htmlAudio.duration;
+          }
           if (ytReady && ytPlayer && typeof ytPlayer.getDuration === "function") {
             var dur = ytPlayer.getDuration();
             if (dur > 0) ytPlayer.seekTo((pct / 100) * dur, true);
@@ -4321,6 +4325,7 @@
     }
 
     activeCraftCleanup = function () {
+      if (typeof htmlAudio !== "undefined" && htmlAudio) htmlAudio.pause();
       window.clearInterval(clockTimer);
       if (favTimer) window.clearInterval(favTimer);
       if (favSwipeTimer) window.clearTimeout(favSwipeTimer);
