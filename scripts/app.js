@@ -2987,10 +2987,7 @@
           '<section class="craft-tile craft-tile--drops" id="craft-mindmap-tile" aria-label="Interactive creative collection">' +
             '<div class="craft-drops-head">' +
               '<span class="craft-drops-eyebrow"><span style="color:var(--color-primary);" aria-hidden="true">✸</span> Studio</span>' +
-              '<h2 class="craft-drops-title">Behind the work.<br/>Moments in progress.</h2>' +
-              '<div class="craft-drops-actions">' +
-                '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
-              '</div>' +
+              '<h2 class="craft-drops-title">Design life.<br/>Sketches, notes &amp; motion.</h2>' +
             '</div>' +
             '<div class="craft-arc-stage" id="craft-arc-stage" aria-label="Interactive arched project showcase">' +
               '<div class="craft-arc-track" id="craft-arc-track">' +
