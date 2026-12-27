@@ -2102,11 +2102,21 @@
       });
 
       var rings = [
-        { r: 60, a: 0.25 },
-        { r: 180, a: 0.18 },
-        { r: 300, a: 0.12 },
-        { r: 420, a: 0.06 }
+        { r: 70, accent: true },
+        { r: 170, accent: false },
+        { r: 270, accent: true },
+        { r: 370, accent: false },
+        { r: 470, accent: false }
       ];
+      var blips = [
+        { angle: 0.4, dist: 0.28, color: "#FF583B", label: "UX/UI" },
+        { angle: 1.5, dist: 0.36, color: "#3b82f6", label: "AI" },
+        { angle: 2.5, dist: 0.31, color: "#10b981", label: "Open" },
+        { angle: 3.6, dist: 0.40, color: "#f59e0b", label: "Motion" },
+        { angle: 4.5, dist: 0.33, color: "#8b5cf6", label: "Systems" },
+        { angle: 5.5, dist: 0.42, color: "#FF583B", label: "IST" }
+      ];
+      var sweepAngle = 0;
       var sendWaves = [];
       window.__pingRadarWave = function () {
         sendWaves.push({ r: 40, a: 0.95 });
@@ -2123,20 +2133,71 @@
         var cx = w / 2;
         var cy = h / 2;
         var maxR = Math.hypot(cx, cy) + 40;
-        var speed = reduceMotion ? 0 : (typingBoost ? 95 : 38);
+        var speed = reduceMotion ? 0 : (typingBoost ? 105 : 40);
+        if (!reduceMotion) sweepAngle = (sweepAngle + dt * (typingBoost ? 1.8 : 0.65)) % (Math.PI * 2);
 
+        // Sweeping radar beam
+        if (!reduceMotion) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(sweepAngle);
+          var beam = ctx.createLinearGradient(0, 0, maxR * 0.75, 0);
+          beam.addColorStop(0, "rgba(255, 88, 59, 0.14)");
+          beam.addColorStop(1, "rgba(255, 88, 59, 0)");
+          ctx.fillStyle = beam;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, maxR * 0.75, -0.28, 0.28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Pulsing concentric rings
         for (var i = 0; i < rings.length; i++) {
           var rg = rings[i];
           rg.r += dt * speed;
           if (rg.r > maxR) rg.r = 40;
           var fade = Math.max(0, 1 - rg.r / maxR);
-          ctx.strokeStyle = isDark
-            ? "rgba(255,255,255," + (fade * 0.12).toFixed(3) + ")"
-            : "rgba(17,17,19," + (fade * 0.1).toFixed(3) + ")";
-          ctx.lineWidth = 1;
+          if (rg.accent) {
+            ctx.strokeStyle = "rgba(255, 88, 59, " + (fade * 0.22).toFixed(3) + ")";
+          } else {
+            ctx.strokeStyle = isDark
+              ? "rgba(255,255,255," + (fade * 0.14).toFixed(3) + ")"
+              : "rgba(17,17,19," + (fade * 0.11).toFixed(3) + ")";
+          }
+          ctx.lineWidth = rg.accent ? 1.25 : 1;
           ctx.beginPath();
           ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
           ctx.stroke();
+        }
+
+        // Colored interactive radar blips
+        var minDim = Math.min(w, h);
+        for (var b = 0; b < blips.length; b++) {
+          var bl = blips[b];
+          var bx = cx + Math.cos(bl.angle) * (minDim * bl.dist);
+          var by = cy + Math.sin(bl.angle) * (minDim * bl.dist);
+          var md = Math.hypot(bx - mouse.x, by - mouse.y);
+          if (md < 120 && md > 1) {
+            bx += ((bx - mouse.x) / md) * (120 - md) * 0.25;
+            by += ((by - mouse.y) / md) * (120 - md) * 0.25;
+          }
+          var diff = Math.abs(((sweepAngle - bl.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+          var ping = Math.max(0, 1 - diff / 0.7);
+          ctx.save();
+          ctx.globalAlpha = 0.28 + ping * 0.65;
+          ctx.fillStyle = bl.color;
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.5 + ping * 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 0.14 + ping * 0.35;
+          ctx.strokeStyle = bl.color;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(bx, by, 8 + ping * 10, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
         }
 
         for (var wi = sendWaves.length - 1; wi >= 0; wi--) {
@@ -2145,7 +2206,7 @@
           sw.a -= dt * 0.85;
           if (sw.a <= 0) { sendWaves.splice(wi, 1); continue; }
           ctx.strokeStyle = "rgba(255,88,59," + sw.a.toFixed(2) + ")";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.arc(cx, cy, sw.r, 0, Math.PI * 2);
           ctx.stroke();
@@ -2157,7 +2218,7 @@
           rp.a -= dt * 0.9;
           if (rp.a <= 0) { ripples.splice(ri, 1); continue; }
           ctx.strokeStyle = "rgba(255,88,59," + rp.a.toFixed(2) + ")";
-          ctx.lineWidth = 1.2;
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
           ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
           ctx.stroke();
