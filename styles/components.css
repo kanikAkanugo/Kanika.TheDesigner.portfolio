@@ -11211,3 +11211,13 @@ html[data-theme="dark"] .craft-drop-cap {
   padding: 0 12px;
   font-size: 11px;
 }
+
+.craft-right-top .craft-vinyl-arm {
+  transform: scale(1.45);
+  transform-origin: 100% 0%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.craft-right-top .craft-tile--vinyl.is-playing .craft-vinyl-arm {
+  transform: scale(1.45) rotate(18deg);
+}
