@@ -1510,8 +1510,14 @@
       var isVisible = true, rafId = null;
 
       var cachedStartY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+      var cachedC = S.clientWidth / 2;
+      var cachedW = r.offsetWidth || 220;
       function updateStartY() {
         cachedStartY = -(S.getBoundingClientRect().top + window.scrollY) - 40;
+        cachedC = S.clientWidth / 2;
+        cachedW = r.offsetWidth || 220;
+        rope.style.strokeWidth = (cachedW * 0.14).toFixed(1);
+        core.style.strokeWidth = (cachedW * 0.125).toFixed(1);
       }
       function size() {
         L = Math.max(24, Math.min(54, window.innerHeight * 0.045));
@@ -1588,8 +1594,8 @@
         w += ((aim - rot) * 68 - w * 4.5) * d;
         rot += w * d;
         if (ow * w < 0 && Math.abs(rot - aim) > 0.035) jingle(Math.abs(rot - aim) * 5);
-        var c = S.clientWidth / 2;
-        var W = r.offsetWidth || 220;
+        var c = cachedC;
+        var W = cachedW;
         r.style.transform = "translate3d(" + (c + x - W / 2).toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + rot.toFixed(4) + "rad)";
         var k = W * 1616 / 700 * 0.109;
         var ux = -Math.sin(rot), uy = Math.cos(rot);
@@ -1598,8 +1604,6 @@
         var path = "M" + c + " " + startY.toFixed(1) + " C" + c + " " + (startY * 0.4 + y * 0.4).toFixed(1) + " " + (ex - ux * (k + y * 0.35)).toFixed(1) + " " + (ey - uy * (k + y * 0.35)).toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
         rope.setAttribute("d", path);
         core.setAttribute("d", path);
-        rope.style.strokeWidth = (W * 0.14).toFixed(1);
-        core.style.strokeWidth = (W * 0.125).toFixed(1);
         rafId = window.requestAnimationFrame(step);
       }
 
