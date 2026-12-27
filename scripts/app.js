@@ -1993,7 +1993,7 @@
         '<div class="sayhi-pond-stack">' +
           '<h1 class="sayhi-pond-title">Say hi to Kanika.</h1>' +
           '<form class="sayhi-pond-card" id="sayhi-pond-form">' +
-            '<textarea class="sayhi-pond-input" id="sayhi-pond-input" rows="2" placeholder="✸ Drop a note — the koi are listening..." aria-label="Your message to Kanika"></textarea>' +
+            '<textarea class="sayhi-pond-input" id="sayhi-pond-input" rows="2" placeholder="✸ Drop a note — let\u2019s build something great..." aria-label="Your message to Kanika"></textarea>' +
             '<div class="sayhi-pond-bar">' +
               '<span></span>' +
               '<button type="submit" class="sayhi-pond-submit" id="sayhi-pond-submit" aria-label="Send message">↑</button>' +
@@ -2098,26 +2098,41 @@
         ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 4, a: 0.7 });
       });
 
-      var palettes = [
-        ["#1d1d1f", "#de3d1f", "#e5e5e7"],
-        ["#de3d1f", "#ff6b4a", "#f4f4f5"],
-        ["#d97706", "#f59e0b", "#fef3c7"],
-        ["#1d1d1f", "#52525b", "#de3d1f"],
-        ["#e4e4e7", "#de3d1f", "#27272a"]
-      ];
-      var chars = ["%", "X", "o", "+", ":", "*"];
-      var kois = palettes.map(function (pal, i) {
-        var a = (i / palettes.length) * Math.PI * 2;
-        return {
-          x: (w || 1000) * (0.2 + 0.15 * i),
-          y: (h || 600) * (0.25 + 0.12 * i),
-          vx: Math.cos(a) * 45,
-          vy: Math.sin(a) * 45,
-          pal: pal,
-          phase: i * 1.4,
-          len: 10
-        };
-      });
+      var stars = [];
+      for (var i = 0; i < 28; i++) {
+        var hx = ((i * 137.5) % 90 + 5) / 100;
+        var hy = ((i * 73.1 + 17) % 86 + 7) / 100;
+        stars.push({
+          hx: hx,
+          hy: hy,
+          x: (w || 1000) * hx,
+          y: (h || 600) * hy,
+          vx: 0,
+          vy: 0,
+          size: 7 + (i % 4) * 2.5,
+          rot: (i * 0.4),
+          accent: i % 3 === 0,
+          phase: i * 0.7
+        });
+      }
+
+      function drawStar(x, y, r, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (var p = 0; p < 16; p++) {
+          var rad = (p % 2 === 0) ? r : r * 0.28;
+          var a = (p / 16) * Math.PI * 2;
+          if (p === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
 
       var last = performance.now();
       function frame(now) {
@@ -2126,59 +2141,48 @@
         last = now;
         ctx.clearRect(0, 0, w, h);
 
-
-
         for (var ri = ripples.length - 1; ri >= 0; ri--) {
           var rp = ripples[ri];
-          rp.r += dt * 160;
+          rp.r += dt * 180;
           rp.a -= dt * 0.9;
           if (rp.a <= 0) { ripples.splice(ri, 1); continue; }
           ctx.strokeStyle = "rgba(222,61,31," + rp.a.toFixed(2) + ")";
+          ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
         }
 
-        ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
         var cx = w / 2, cy = h / 2;
-        for (var k = 0; k < kois.length; k++) {
-          var koi = kois[k];
-          if (!reduceMotion) {
-            var dx = koi.x - mouse.x, dy = koi.y - mouse.y;
-            var md = Math.hypot(dx, dy);
-            if (md < 140 && md > 1) {
-              koi.vx += (dx / md) * 260 * dt;
-              koi.vy += (dy / md) * 260 * dt;
+        for (var k = 0; k < stars.length; k++) {
+          var st = stars[k];
+          var homeX = w * st.hx + (reduceMotion ? 0 : Math.sin(now * 0.0008 + st.phase) * 10);
+          var homeY = h * st.hy + (reduceMotion ? 0 : Math.cos(now * 0.0007 + st.phase) * 10);
+          if (typingBoost) {
+            var cdx = homeX - cx, cdy = homeY - cy;
+            var cd = Math.hypot(cdx, cdy) || 1;
+            if (cd < 320) {
+              homeX += (cdx / cd) * 90;
+              homeY += (cdy / cd) * 90;
             }
-            if (typingBoost) {
-              var cdx = koi.x - cx, cdy = koi.y - cy;
-              var cd = Math.hypot(cdx, cdy) || 1;
-              if (cd < 260) {
-                koi.vx += (cdx / cd) * 180 * dt;
-                koi.vy += (cdy / cd) * 180 * dt;
-              }
-            }
-            var spd = Math.hypot(koi.vx, koi.vy) || 1;
-            var targetSpd = 46;
-            koi.vx = (koi.vx / spd) * (spd * 0.96 + targetSpd * 0.04);
-            koi.vy = (koi.vy / spd) * (spd * 0.96 + targetSpd * 0.04);
-            koi.x += koi.vx * dt;
-            koi.y += koi.vy * dt;
-            if (koi.x < 40) koi.vx = Math.abs(koi.vx);
-            if (koi.x > w - 40) koi.vx = -Math.abs(koi.vx);
-            if (koi.y < 40) koi.vy = Math.abs(koi.vy);
-            if (koi.y > h - 40) koi.vy = -Math.abs(koi.vy);
           }
+          var fx = (homeX - st.x) * 14;
+          var fy = (homeY - st.y) * 14;
+          var dx = st.x - mouse.x, dy = st.y - mouse.y;
+          var md = Math.hypot(dx, dy);
+          if (!reduceMotion && md < 150 && md > 1) {
+            var push = (150 - md) * 18;
+            fx += (dx / md) * push;
+            fy += (dy / md) * push;
+          }
+          st.vx = (st.vx + fx * dt) * 0.85;
+          st.vy = (st.vy + fy * dt) * 0.85;
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          if (!reduceMotion) st.rot += dt * 0.25 + Math.hypot(st.vx, st.vy) * 0.0006;
 
-          var ang = Math.atan2(koi.vy, koi.vx);
-          for (var s = 0; s < koi.len; s++) {
-            var wiggle = reduceMotion ? 0 : Math.sin(now * 0.006 + koi.phase - s * 0.6) * (s * 1.1);
-            var sx = koi.x - Math.cos(ang) * s * 11 - Math.sin(ang) * wiggle;
-            var sy = koi.y - Math.sin(ang) * s * 11 + Math.cos(ang) * wiggle;
-            ctx.fillStyle = koi.pal[s % koi.pal.length];
-            ctx.fillText(chars[Math.min(chars.length - 1, Math.floor(s / 2))], sx, sy);
-          }
+          var col = st.accent ? "#de3d1f" : (isDark ? "#f5f5f7" : "#1d1d1f");
+          var alpha = st.accent ? 0.65 : 0.18;
+          drawStar(st.x, st.y, st.size, st.rot, col, alpha);
         }
 
         if (!document.hidden) window.requestAnimationFrame(frame);
