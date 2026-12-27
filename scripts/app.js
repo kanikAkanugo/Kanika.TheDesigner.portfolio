@@ -2129,12 +2129,11 @@
         }
       }
 
-      function drawStar(x, y, r, rot, color, alpha) {
+      function drawStar(x, y, r, rot, color, alpha, isChrome) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = color;
         ctx.beginPath();
         for (var p = 0; p < 16; p++) {
           var rad = (p % 2 === 0) ? r : r * 0.28;
@@ -2143,7 +2142,21 @@
           else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
         }
         ctx.closePath();
-        ctx.fill();
+        if (isChrome) {
+          var grad = ctx.createLinearGradient(-r, -r, r, r);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.45, "#cfd6df");
+          grad.addColorStop(0.8, "#8c96a6");
+          grad.addColorStop(1, "#e5eaf0");
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = "rgba(90, 100, 115, 0.45)";
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -2196,7 +2209,7 @@
           var twinkle = reduceMotion ? 1 : (0.55 + 0.45 * Math.sin(now * 0.0045 + st.phase));
           var col = st.accent ? "#FF583B" : "#d4dce8";
           var alpha = st.accent ? 0.8 : (0.45 + 0.45 * twinkle);
-          drawStar(st.x, st.y, st.size, st.rot, col, alpha);
+          drawStar(st.x, st.y, st.size, st.rot, col, alpha, !st.accent);
         }
 
         if (!document.hidden) window.requestAnimationFrame(frame);
