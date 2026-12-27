@@ -2422,7 +2422,7 @@
       if (nowEl) nowEl.style.display = ev.pinned ? "inline-flex" : "none";
       if (titleEl) titleEl.textContent = ev.t;
       if (roleEl) roleEl.textContent = ev.role;
-      if (copyEl) copyEl.textContent = (ev.s || []).join(" ");
+      if (copyEl) copyEl.textContent = (ev.s && ev.s[0]) ? ev.s[0] : "";
       if (pageNumEl) pageNumEl.textContent = "Page " + (idx + 1) + " of " + events.length;
 
       var imgs = ev.images || [];
