@@ -2476,6 +2476,314 @@
 
     activeBtsCleanup = function () {};
   }
+  var CRAFT_TOOLKIT = [
+    {
+      name: "Figma",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z" fill="#F24E1E"/><path d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z" fill="#FF7262"/><path d="M12 9h3.5a3 3 0 1 1 0 6H12V9Z" fill="#1ABCFE"/><path d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z" fill="#A259FF"/><path d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z" fill="#0ACF83"/></svg>',
+      caption: "I design and prototype every interface here."
+    },
+    {
+      name: "Photoshop",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#31A8FF">Ps</text></svg>',
+      caption: "I edit images and polish visuals."
+    },
+    {
+      name: "Illustrator",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#330000"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#FF9A00">Ai</text></svg>',
+      caption: "I make vector graphics, icons and brand marks."
+    },
+    {
+      name: "Canva",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><path d="M15.4 14.3a4.1 4.1 0 0 1-3.2 1.5c-2.3 0-3.9-1.7-3.9-3.9 0-2.3 1.7-4 3.9-4 1.3 0 2.3.5 3 1.3l-1.3 1.2a2.1 2.1 0 0 0-1.7-.8c-1.2 0-2 .9-2 2.3s.8 2.2 2 2.2c.8 0 1.4-.3 1.9-.9l1.3 1.1Z" fill="#ffffff"/></svg>',
+      caption: "Where I started. I still use it for quick visuals."
+    },
+    {
+      name: "After Effects",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#00005B"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#9999FF">Ae</text></svg>',
+      caption: "I animate interfaces and create motion design."
+    },
+    {
+      name: "HTML",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#E34F26"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#EF652A"/><path d="M7.8 8h8.4l-.3 2.3H10.1l.2 2.2h5.3l-.5 4.5L12 18l-3.1-1-.2-2.3h2.1l.1 1 1.1.3 1.2-.3.2-1.7H8.4L7.8 8Z" fill="#ffffff"/></svg>',
+      caption: "I write the structure of my pages."
+    },
+    {
+      name: "CSS",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l-1.5 16.2L12 21l-6.5-1.8L4 3Z" fill="#1572B6"/><path d="M12 4.6v14.8l5-1.4L18.2 4.6H12Z" fill="#33A9DC"/><path d="M7.9 8h8.2l-.2 2.2H12l-.1 1.8h3.8l-.4 4.8-3.3 1-3.3-1-.2-2.2h2.1l.1 1 1.3.4 1.3-.4.2-1.7H8.6L7.9 8Z" fill="#ffffff"/></svg>',
+      caption: "I style layouts and make them responsive."
+    },
+    {
+      name: "JavaScript",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#F7DF1E"/><text x="12.5" y="16.5" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="800" fill="#111111">JS</text></svg>',
+      caption: "I add interactions and make designs behave."
+    },
+    {
+      name: "GitHub",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.47.09.65-.2.65-.45v-1.6c-2.64.57-3.2-1.12-3.2-1.12-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.46.98 1.46.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.88.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.51 1.31.19 2.28.09 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.45-4.34 4.68.34.29.65.87.65 1.76v2.61c0 .25.18.55.66.45A9.5 9.5 0 0 0 12 2.5Z"/></svg>',
+      caption: "I version my code and host my projects."
+    },
+    {
+      name: "Vercel",
+      category: "CODE",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3L12 4Z" fill="currentColor"/></svg>',
+      caption: "I deploy my websites with it."
+    },
+    {
+      name: "Lovable",
+      category: "BUILD WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg-lov" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF583B"/><stop offset="55%" stop-color="#FF4D8D"/><stop offset="100%" stop-color="#4F6DFF"/></linearGradient></defs><path d="M12 20.3s-7.2-4.5-8.9-9.2C1.9 7.8 4 4.5 7.4 4.5c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 3.4 0 5.5 3.3 4.3 6.6-1.7 4.7-8.9 9.2-8.9 9.2Z" fill="url(#cg-lov)"/></svg>',
+      caption: "I turn ideas into working prototypes fast."
+    },
+    {
+      name: "Replit",
+      category: "BUILD WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h6.5v5H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5Zm6.5 5H18A1.5 1.5 0 0 1 19.5 11v2A1.5 1.5 0 0 1 18 14.5h-6.5v-5ZM5 14.5h6.5v5H5A1.5 1.5 0 0 1 3.5 18v-2A1.5 1.5 0 0 1 5 14.5Z" fill="#F26207"/></svg>',
+      caption: "I build and test ideas in the browser."
+    },
+    {
+      name: "Antigravity",
+      category: "BUILD WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.3 9l6.2-2.7-4 5.5 6 2.2-6 2.2 4 5.5-6.2-2.7L12 21.5l-2.3-6.5-6.2 2.7 4-5.5-6-2.2 6-2.2-4-5.5L9.7 9 12 2.5Z" fill="#FF583B"/></svg>',
+      caption: "I build and edit my portfolio with it."
+    },
+    {
+      name: "Claude",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M4.2 7l15.6 10M19.8 7 4.2 17M6.5 4l11 16M17.5 4l-11 16" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg>',
+      caption: "I think through ideas and write code with it."
+    },
+    {
+      name: "ChatGPT",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4.2"/><circle cx="15" cy="10.2" r="4.2"/><circle cx="15" cy="13.8" r="4.2"/><circle cx="12" cy="15.5" r="4.2"/><circle cx="9" cy="13.8" r="4.2"/><circle cx="9" cy="10.2" r="4.2"/></g></svg>',
+      caption: "I use it to visualise my concepts."
+    },
+    {
+      name: "Gemini",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="cg-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4E82EE"/><stop offset="100%" stop-color="#FF583B"/></linearGradient></defs><path d="M12 2.5c.6 5.2 4.3 8.9 9.5 9.5-5.2.6-8.9 4.3-9.5 9.5-.6-5.2-4.3-8.9-9.5-9.5 5.2-.6 8.9-4.3 9.5-9.5Z" fill="url(#cg-gem)"/></svg>',
+      caption: "I use it to visualise and explore concepts."
+    },
+    {
+      name: "Perplexity",
+      category: "THINK WITH AI",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.5 6.5 12 12l6.5-5.5M5.5 6.5v6.5l6.5 5M18.5 6.5v6.5l-6.5 5M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      caption: "I use it to understand the market."
+    }
+  ];
+
+  // Memory match game pairs — edit or add entries here ({ name, icon, caption })
+  var CRAFT_MATCH_TOOLS = [
+    {
+      name: "Figma",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3h3.5v6H8.5a3 3 0 1 1 0-6Z" fill="#F24E1E"/><path d="M12 3h3.5a3 3 0 1 1 0 6H12V3Z" fill="#FF7262"/><path d="M12 9h3.5a3 3 0 1 1 0 6H12V9Z" fill="#1ABCFE"/><path d="M8.5 9H12v6H8.5a3 3 0 1 1 0-6Z" fill="#A259FF"/><path d="M8.5 15H12v3a3 3 0 1 1-3.5-3Z" fill="#0ACF83"/></svg>',
+      caption: "I design and prototype every interface here."
+    },
+    {
+      name: "Photoshop",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#001E36"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#31A8FF">Ps</text></svg>',
+      caption: "I edit images and polish visuals."
+    },
+    {
+      name: "Illustrator",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#330000"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#FF9A00">Ai</text></svg>',
+      caption: "I make vector graphics, icons and brand marks."
+    },
+    {
+      name: "Canva",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#00C4CC"/><path d="M15.4 14.3a4.1 4.1 0 0 1-3.2 1.5c-2.3 0-3.9-1.7-3.9-3.9 0-2.3 1.7-4 3.9-4 1.3 0 2.3.5 3 1.3l-1.3 1.2a2.1 2.1 0 0 0-1.7-.8c-1.2 0-2 .9-2 2.3s.8 2.2 2 2.2c.8 0 1.4-.3 1.9-.9l1.3 1.1Z" fill="#ffffff"/></svg>',
+      caption: "Where I started. I still use it for quick visuals."
+    },
+    {
+      name: "After Effects",
+      category: "DESIGN",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="#00005B"/><text x="12" y="15.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#9999FF">Ae</text></svg>',
+      caption: "I animate interfaces and create motion design."
+    },
+    {
+      name: "Claude",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M4.2 7l15.6 10M19.8 7 4.2 17M6.5 4l11 16M17.5 4l-11 16" stroke="#D97757" stroke-width="2" stroke-linecap="round"/></svg>',
+      caption: "I think through ideas and write code with it."
+    },
+    {
+      name: "GitHub",
+      icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.47.09.65-.2.65-.45v-1.6c-2.64.57-3.2-1.12-3.2-1.12-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.95.07 1.46.98 1.46.98.85 1.45 2.22 1.03 2.76.79.09-.62.33-1.03.6-1.27-2.11-.24-4.33-1.05-4.33-4.69 0-1.04.37-1.88.98-2.55-.1-.24-.42-1.21.09-2.52 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.76 0c1.82-1.23 2.62-.97 2.62-.97.51 1.31.19 2.28.09 2.52.61.67.98 1.51.98 2.55 0 3.65-2.22 4.45-4.34 4.68.34.29.65.87.65 1.76v2.61c0 .25.18.55.66.45A9.5 9.5 0 0 0 12 2.5Z"/></svg>',
+      caption: "I version my code and host my projects."
+    }
+  ];
+
+  // On repeat vinyl player — edit URL, titles, artists, local cover paths, and YouTube IDs
+  var APPLE_MUSIC_PLAYLIST_URL = "https://music.apple.com/in/playlist/pl.u-leyl0Y6tPLGEdMJ";
+  var CRAFT_PLAYLIST = [
+    { title: "Moonroof", artist: "Jass Manak", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6c/51/90/6c5190fd-4a2c-6197-114c-392e30bb3a7f/3615937368016.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/40/ba/af40baf9-e8d0-4543-8929-fa881f3a6a5e/mzaf_2051242409440404566.plus.aac.p.m4a" },
+    { title: "Straight Up", artist: "Karan Aujla & MXRCI", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/6d/78/f76d78c5-cc9c-f2d6-8603-ba690eaa5c7d/5064089826918_cover.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/ab/17/29ab1762-e621-dcd1-45f9-cfea31d346e7/mzaf_6277928135385171838.plus.aac.p.m4a" },
+    { title: "Star Girl", artist: "Navaan Sandhu, JayB Singh & Mickey Singh", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dc/ae/b7/dcaeb77a-0d81-2ca6-941a-f6a9ac7b1197/26UMGIM64188.rgb.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/24/b9/3e24b9f0-15d3-1e10-7963-51b609e79f37/mzaf_17179767877204596916.plus.aac.p.m4a" },
+    { title: "Itz A Hustle", artist: "Karan Aujla", cover: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5e/72/19/5e721924-43dc-4362-3fcf-6d664c1eb0c7/8902633324657.jpg/400x400bb.jpg", youtubeId: "", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/02/37/61023758-7c42-0aac-59f9-a45993e9ce5e/mzaf_15225870501082820495.plus.aac.p.m4a" }
+  ];
+
+  function renderVinylCoverPlaceholderSvg(track, idx) {
+    var palettes = [
+      ["#15171c", "#FF583B", "#ffe3dc"],
+      ["#2a1814", "#ff7e67", "#f5ebe0"],
+      ["#1b1e26", "#FF583B", "#d6dce8"],
+      ["#241c18", "#ff9a62", "#fff1ed"],
+      ["#17151c", "#FF583B", "#e8e4ee"],
+      ["#18201e", "#ff7e67", "#edf2f0"]
+    ];
+    var p = palettes[idx % palettes.length];
+    var num = String(idx + 1).padStart(2, "0");
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+        '<rect width="200" height="200" fill="' + p[0] + '"/>' +
+        '<circle cx="145" cy="55" r="72" fill="' + p[1] + '" opacity="0.24"/>' +
+        '<circle cx="58" cy="150" r="50" fill="' + p[2] + '" opacity="0.14"/>' +
+        '<text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="38" font-weight="700" fill="' + p[2] + '">' + num + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  // Chandigarh coffee spots — replace names, photos, and text with your real spots
+  var CRAFT_COFFEE_SPOTS = [
+    {
+      name: "My coffee spot",
+      area: "Chandigarh",
+      caption: "Black coffee, no sugar.",
+      why: "Quiet corner where I think best.",
+      order: "Black coffee",
+      image: "",
+      mapsQuery: "coffee shop Chandigarh"
+    },
+    {
+      name: "Sector 10 Café",
+      area: "Sector 10, Chandigarh",
+      caption: "Warm light and calm playlists.",
+      why: "Great spot to sketch ideas offline.",
+      order: "Iced Americano",
+      image: "",
+      mapsQuery: "cafe Sector 10 Chandigarh"
+    },
+    {
+      name: "Weekend Roast",
+      area: "Sector 17, Chandigarh",
+      caption: "Slow mornings after a long week.",
+      why: "Easy pace and strong pour-over.",
+      order: "Pour-over, black",
+      image: "",
+      mapsQuery: "coffee Sector 17 Chandigarh"
+    }
+  ];
+
+  function renderChdSpotPlaceholderSvg(spot, idx) {
+    var palettes = [
+      ["#1c1714", "#ff583b", "#f5ebe0"],
+      ["#1b1d24", "#ff7e67", "#eceef2"],
+      ["#241915", "#ff583b", "#ffe3dc"]
+    ];
+    var pal = palettes[idx % palettes.length];
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">' +
+        '<rect width="320" height="240" fill="' + pal[0] + '"/>' +
+        '<circle cx="245" cy="55" r="70" fill="' + pal[1] + '" opacity="0.16"/>' +
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M112 96h78v48a30 30 0 0 1-30 30h-18a30 30 0 0 1-30-30V96Z" fill="' + pal[1] + '" fill-opacity="0.18"/>' +
+          '<path d="M190 108h16a14 14 0 0 1 0 28h-16"/>' +
+          '<path d="M135 66c0-10 8-12 8-22M160 66c0-10 8-12 8-22" stroke="' + pal[1] + '"/>' +
+        '</g>' +
+        '<text x="160" y="210" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2" fill="' + pal[1] + '">' + escapeHtml(spot.name.toUpperCase()) + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  function mapWmoWeather(code) {
+    if (code === 0) return { label: "Clear", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FF583B"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="#FF583B" stroke-width="2" stroke-linecap="round"/></svg>' };
+    if (code >= 1 && code <= 3) return { label: "Cloudy", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 9 3.8 3.8 0 0 0 7 18Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' };
+    if (code === 45 || code === 48) return { label: "Fog", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M3 13h18M6 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' };
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { label: "Rain", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10a3.5 3.5 0 0 0 .7-6.9A5 5 0 0 0 7.9 6 3.5 3.5 0 0 0 7 14Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 17l-1 3M13 17l-1 3M17 17l-1 3" stroke="#FF583B" stroke-width="2" stroke-linecap="round"/></svg>' };
+    if (code >= 71 && code <= 77) return { label: "Snow", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' };
+    if (code >= 95) return { label: "Storm", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 8-11h-5l0-7Z" fill="#FF583B"/></svg>' };
+    return { label: "Clear", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FF583B"/></svg>' };
+  }
+
+  // Replace image: "" with your own 4:5 photo path (e.g. "assets/fav-coffee.jpg")
+  var CRAFT_FAVOURITES = [
+    {
+      name: "Black coffee",
+      caption: "Strong, no sugar. My design fuel.",
+      image: "assets/fav-coffee.jpg"
+    },
+    {
+      name: "Pizza",
+      caption: "Always a yes.",
+      image: "assets/fav-pizza.jpg"
+    },
+    {
+      name: "Driving",
+      caption: "Where I think best.",
+      image: "assets/fav-driving.jpg"
+    }
+  ];
+
+  function renderCraftFavPlaceholderSvg(fav, idx) {
+    var palettes = [
+      ["#1c1714", "#ff7e67", "#f5ebe0"],
+      ["#2a1814", "#ff583b", "#ffe3dc"],
+      ["#141820", "#ff583b", "#d6dce8"]
+    ];
+    var pal = palettes[idx % palettes.length];
+    var art = "";
+    if (idx === 0) {
+      art =
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M136 228h110v68a44 44 0 0 1-44 44h-22a44 44 0 0 1-44-44v-68Z" fill="' + pal[1] + '" fill-opacity="0.16"/>' +
+          '<path d="M246 244h22a22 22 0 0 1 0 44h-22"/>' +
+          '<path d="M168 184c0-18 14-20 14-36M198 184c0-18 14-20 14-36M228 184c0-18 14-20 14-36" stroke="' + pal[1] + '"/>' +
+        '</g>';
+    } else if (idx === 1) {
+      art =
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M200 144 294 336c-60 22-128 22-188 0L200 144Z" fill="' + pal[1] + '" fill-opacity="0.18"/>' +
+          '<path d="M118 312c54 18 110 18 164 0" stroke="' + pal[1] + '"/>' +
+          '<circle cx="190" cy="248" r="13" fill="' + pal[1] + '" stroke="none"/>' +
+          '<circle cx="222" cy="276" r="11" fill="' + pal[1] + '" stroke="none"/>' +
+          '<circle cx="176" cy="288" r="10" fill="' + pal[2] + '" fill-opacity="0.85" stroke="none"/>' +
+        '</g>';
+    } else {
+      art =
+        '<g fill="none" stroke="' + pal[2] + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="200" cy="252" r="76" fill="' + pal[1] + '" fill-opacity="0.12"/>' +
+          '<circle cx="200" cy="252" r="18" stroke="' + pal[1] + '"/>' +
+          '<path d="M126 244h56M218 244h56M200 270v58"/>' +
+          '<path d="M96 156c54-22 154-22 208 0" stroke="' + pal[1] + '" stroke-opacity="0.7"/>' +
+        '</g>';
+    }
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
+        '<rect width="400" height="500" fill="' + pal[0] + '"/>' +
+        '<circle cx="315" cy="95" r="110" fill="' + pal[1] + '" opacity="0.14"/>' +
+        art +
+        '<text x="200" y="424" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" letter-spacing="3" fill="' + pal[1] + '">' + escapeHtml(fav.name.toUpperCase()) + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  function renderToolkitItemHtml(tool, globalIdx) {
+    return (
+      '<button type="button" class="craft-tool-link" data-tool-idx="' + globalIdx + '" data-tool-cat="' + escapeHtml(tool.category) + '" aria-pressed="false">' +
+        '<span class="craft-tool-name">' + escapeHtml(tool.name) + '</span>' +
+      '</button>'
+    );
+  }
+
+
   function renderCraftPage() {
     var now = new Date();
     var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
