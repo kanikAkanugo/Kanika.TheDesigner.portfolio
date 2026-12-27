@@ -2464,7 +2464,6 @@
     appRoot.innerHTML =
       '<section class="bts-book-page" id="bts-page">' +
         '<header class="bts-book-head">' +
-          '<a class="bts-back-link" href="#/">← Back to Portfolio</a>' +
           '<h1 class="bts-book-heading">My story, <span style="color:var(--color-primary);">so far</span> <span aria-hidden="true">✸</span></h1>' +
         '</header>' +
         '<div class="bts-book-stage">' +

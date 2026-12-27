@@ -12505,12 +12505,7 @@ html[data-theme="dark"] .bts-book-leaf--right {
   background-size: 20px 20px;
 }
 
-/* ---------- Story Page: Minimal Header, Only Theme Toggle, Larger Notebook ---------- */
-body.is-bts-page .top-nav,
-body.is-bts-page .top-nav__brand,
-body.is-bts-page .top-nav__resume {
-  display: none !important;
-}
+/* ---------- Story Page: Minimal Header, Larger Notebook ---------- */
 
 .bts-book-page {
   max-width: 1320px;
