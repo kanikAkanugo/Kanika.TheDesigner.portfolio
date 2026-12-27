@@ -7,7 +7,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 100000;
+  z-index: 200000;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-100px, -100px, 0);
