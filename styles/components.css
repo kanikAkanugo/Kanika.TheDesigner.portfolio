@@ -12529,3 +12529,30 @@ body.is-bts-page .top-nav__resume {
 .bts-book-spread {
   min-height: clamp(500px, 70vh, 660px);
 }
+
+/* ---------- Stacked Multi-Page 3D Notebook Silhouette ---------- */
+.bts-book-spread {
+  box-shadow:
+    -14px 10px 0 -4px #f7f8fa,
+    -14px 10px 0 -3px rgba(0, 0, 0, 0.08),
+    -28px 18px 0 -8px #eef0f4,
+    -28px 18px 0 -7px rgba(0, 0, 0, 0.07),
+    14px 10px 0 -4px #f7f8fa,
+    14px 10px 0 -3px rgba(0, 0, 0, 0.08),
+    28px 18px 0 -8px #eef0f4,
+    28px 18px 0 -7px rgba(0, 0, 0, 0.07),
+    0 28px 60px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .bts-book-spread {
+  box-shadow:
+    -14px 10px 0 -4px #1f2026,
+    -14px 10px 0 -3px rgba(255, 255, 255, 0.08),
+    -28px 18px 0 -8px #18191e,
+    -28px 18px 0 -7px rgba(255, 255, 255, 0.06),
+    14px 10px 0 -4px #1f2026,
+    14px 10px 0 -3px rgba(255, 255, 255, 0.08),
+    28px 18px 0 -8px #18191e,
+    28px 18px 0 -7px rgba(255, 255, 255, 0.06),
+    0 28px 60px rgba(0, 0, 0, 0.45);
+}
