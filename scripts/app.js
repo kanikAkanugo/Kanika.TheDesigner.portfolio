@@ -2435,14 +2435,6 @@
           ? '<video src="' + escapeHtml(src) + '" autoplay loop muted playsinline controls style="object-position:' + escapeHtml(pos) + ';"></video>'
           : '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(ev.t) + '" style="object-position:' + escapeHtml(pos) + ';" />';
       }
-).join("");
-        Array.prototype.slice.call(thumbsEl.querySelectorAll(".bts-book-thumb")).forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            mediaIdx = Number(btn.getAttribute("data-m-idx")) || 0;
-            renderBookPage(bookIdx, 0);
-          });
-        });
-      }
 
       Array.prototype.slice.call(document.querySelectorAll(".bts-book-tab")).forEach(function (tab, tIdx) {
         tab.classList.toggle("is-active", tIdx === idx);
