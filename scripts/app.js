@@ -2468,8 +2468,7 @@
           '<h1 class="bts-book-heading">My story, <span style="color:var(--color-primary);">so far</span> <span aria-hidden="true">✸</span></h1>' +
         '</header>' +
         '<div class="bts-book-spread" id="bts-book-spread">' +
-          '<img src="assets/sticker-star.jpg" alt="" class="bts-book-sticker bts-book-sticker--tl" aria-hidden="true" draggable="false" />' +
-          '<img src="assets/sticker-lucky.jpg" alt="" class="bts-book-sticker bts-book-sticker--br" aria-hidden="true" draggable="false" />' +
+          '<img src="assets/sticker-sun.png" class="bts-book-sticker bts-book-sticker--sun" alt="" aria-hidden="true" draggable="false" />' +
           '<div class="bts-book-cover" aria-hidden="true">' +
             '<span class="bts-book-cover-eyebrow">✸ KANIKA · JOURNAL</span>' +
             '<strong class="bts-book-cover-title">My story, so far.</strong>' +
