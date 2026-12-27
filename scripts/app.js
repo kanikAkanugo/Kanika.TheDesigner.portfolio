@@ -1989,7 +1989,6 @@
     appRoot.innerHTML =
       '<section class="sayhi-pond" id="sayhi-pond" aria-label="Contact Kanika">' +
         '<canvas class="sayhi-koi-canvas" id="sayhi-koi-canvas" aria-hidden="true"></canvas>' +
-        '<a class="sayhi-pond-back" href="#/">← Back to Portfolio</a>' +
         '<div class="sayhi-pond-stack">' +
           '<h1 class="sayhi-pond-title">Say hi to Kanika.</h1>' +
           '<form class="sayhi-pond-card" id="sayhi-pond-form">' +
