@@ -7,7 +7,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 9999;
+  z-index: 100000;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(-100px, -100px, 0);
@@ -10310,7 +10310,7 @@ html[data-theme="dark"] .hero-id-snd-btn[aria-pressed="false"] {
 .print-id-intro {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 100000;
   background: var(--color-bg, #fdfdfd);
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
@@ -11067,7 +11067,7 @@ html[data-theme="dark"] .craft-drop-cap {
 .case-embed-modal {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 100000;
   display: flex;
   align-items: stretch;
   justify-content: stretch;
