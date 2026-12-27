@@ -12506,7 +12506,8 @@ html[data-theme="dark"] .bts-book-leaf--right {
 }
 
 /* ---------- Story Page: Minimal Header, Larger Notebook ---------- */
-body.is-bts-page .top-nav__resume {
+body.is-bts-page .top-nav__resume,
+body.is-craft-page .top-nav__resume {
   display: none !important;
 }
 
