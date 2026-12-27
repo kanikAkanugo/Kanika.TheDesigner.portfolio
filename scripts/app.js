@@ -3370,7 +3370,7 @@
                 '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
               '</div>' +
             '</div>' +
-            ''<div class="craft-orbit-stage" id="craft-orbit-stage" aria-label="Interactive floating project universe">' +
+            '<div class="craft-orbit-stage" id="craft-orbit-stage" aria-label="Interactive floating project universe">' +
               '<div class="craft-orbit-center">' +
                 '<img src="assets/kanika-portrait-1.jpg" alt="Kanika" class="craft-orbit-avatar" draggable="false" />' +
                 '<span class="craft-orbit-badge">Push or click ✸</span>' +
