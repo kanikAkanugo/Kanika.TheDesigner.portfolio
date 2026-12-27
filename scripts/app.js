@@ -2995,8 +2995,8 @@
                   { video: "assets/craft-linkedin-error.mp4", label: "LinkedIn Error Page", tag: "Motion", href: "#/bts" },
                   { video: "assets/craft-blue-swirl.mp4", label: "Blue Swirl", tag: "Motion", href: "#/bts" },
                   { src: "assets/craft-always-learning.jpg", label: "Always learning", tag: "Growth", href: "#/bts" },
-                  { src: "assets/craft-research-board.jpg", label: "Pinboard Critique", tag: "Critique", href: "#/bts" },
-                  { src: "assets/craft-color-play.jpg", label: "Color & Craft", tag: "Studio", href: "#/bts" },
+                  { src: "assets/craft-research-board.jpg", label: "Pinboard Review", tag: "2025", href: "#/bts" },
+                  { src: "assets/craft-color-play.jpg", label: "Color & Craft", tag: "Play", href: "#/bts" },
                   { src: "assets/craft-sprint-book.jpg", label: "Design Sprint", tag: "Reading", href: "#/bts" },
                   { src: "assets/craft-system-mapping.jpg", label: "System Mapping", tag: "Process", href: "#/bts" }
                 ].map(function (it, idx) {
