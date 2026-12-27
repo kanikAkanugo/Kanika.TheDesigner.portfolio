@@ -1620,8 +1620,10 @@
       ensureLoop();
 
       r.addEventListener("pointerdown", function (e) {
+        e.preventDefault();
         wake();
-        r.setPointerCapture(e.pointerId);
+        document.body.style.userSelect = "none";
+        try { r.setPointerCapture(e.pointerId); } catch (err) {}
         drag = { px: e.clientX, py: e.clientY, x: x, y: y, m: 0 };
         vx = vy = 0;
         jingle(0.6);
@@ -1629,10 +1631,10 @@
       });
 
       r.addEventListener("pointermove", function (e) {
-        if (!drag) {
-          if (!calm && e.pointerType === "mouse") vx += e.movementX * 4;
-          return;
-        }
+        if (!drag && !calm && e.pointerType === "mouse") vx += e.movementX * 4;
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (!drag) return;
         var dx = e.clientX - drag.px, dy = e.clientY - drag.py;
         var nx = drag.x + dx, ny = Math.max(10, Math.min(window.innerHeight - 60, drag.y + dy));
         vx = (nx - x) * 25; vy = (ny - y) * 25; x = nx; y = ny;
@@ -1642,6 +1644,7 @@
 
       function endDrag() {
         if (!drag) return;
+        document.body.style.userSelect = "";
         if (drag.m < 6) {
           flip();
         } else if (y > L + 110) {
@@ -1656,7 +1659,6 @@
 
       r.addEventListener("pointerup", endDrag);
       r.addEventListener("pointercancel", endDrag);
-      r.addEventListener("lostpointercapture", endDrag);
       window.addEventListener("pointerup", endDrag);
       window.addEventListener("blur", endDrag);
       r.addEventListener("keydown", function (e) {
