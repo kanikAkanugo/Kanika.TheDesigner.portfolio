@@ -4208,7 +4208,7 @@
     if (floatingHi) floatingHi.classList.toggle("is-hidden", isSayHi);
     if (!navLinks.length) return;
 
-    var activeKey = "sec-about";
+    var activeKey = "#/";
     if (isSayHi) {
       activeKey = "";
     } else if (isCraft) {
