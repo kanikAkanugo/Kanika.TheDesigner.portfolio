@@ -12827,9 +12827,9 @@ html[data-theme="dark"] .bts-book-spread {
 }
 
 .bts-book-sticker--eye {
-  bottom: -34px;
-  left: -40px;
-  width: clamp(60px, 6.5vw, 80px);
+  bottom: -44px;
+  left: -54px;
+  width: clamp(96px, 10vw, 128px);
   height: auto;
   animation-delay: -1.8s;
   z-index: 20;
