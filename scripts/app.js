@@ -3370,29 +3370,33 @@
                 '<a class="craft-drops-btn craft-drops-btn--primary" href="#sec-projects" data-anchor="sec-projects">Explore work</a>' +
               '</div>' +
             '</div>' +
-            '<div class="craft-orbit-stage" id="craft-orbit-stage" aria-label="Interactive floating project universe">' +
-              '<div class="craft-orbit-clouds" aria-hidden="true"></div>' +
-              '<div class="craft-orbit-title" aria-hidden="true">kanika</div>' +
-              '<div class="craft-orbit-center">' +
-                '<img src="assets/kanika-portrait-1.jpg" alt="Kanika" class="craft-orbit-avatar" draggable="false" />' +
-                '<span class="craft-orbit-badge">CLICK ME ✸</span>' +
+            ''<div class="craft-arc-stage" id="craft-arc-stage" aria-label="Interactive arched project showcase">' +
+              '<div class="craft-arc-type craft-arc-type--top" aria-hidden="true">' +
+                '<span>Behind</span>' +
+                '<span class="craft-arc-indent">The Work</span>' +
               '</div>' +
-              [
-                { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },
-                { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts" },
-                { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts" },
-                { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI", tag: "2024", href: "#/bts" },
-                { src: "assets/bts-field-1.jpg", label: "Field Research", tag: "2026", href: "#/bts" },
-                { src: "assets/bts-now-next-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts" },
-                { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts" }
-              ].map(function (it, idx) {
-                return (
-                  '<a class="craft-orbit-item" href="' + escapeHtml(it.href) + '" data-orbit-idx="' + idx + '">' +
-                    '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
-                    '<span class="craft-orbit-label"><span class="craft-pan-tag">' + escapeHtml(it.tag) + '</span> ' + escapeHtml(it.label) + '</span>' +
-                  '</a>'
-                );
-              }).join("") +
+              '<div class="craft-arc-type craft-arc-type--bottom" aria-hidden="true">' +
+                '<span>Ongoing &amp;</span>' +
+                '<span class="craft-arc-outdent">Previous</span>' +
+              '</div>' +
+              '<div class="craft-arc-track" id="craft-arc-track">' +
+                [
+                  { src: "assets/bts-drawing-to-canva.jpg", label: "Drawing to Canva", tag: "2024", href: "#/bts" },
+                  { src: "assets/bts-learning-1.jpg", label: "Learning the Craft", tag: "2025", href: "#/bts" },
+                  { src: "assets/bts-field-2.jpg", label: "User Research", tag: "2026", href: "#/bts" },
+                  { src: "assets/bts-discovering-1.jpg", label: "Discovering UX/UI", tag: "2024", href: "#/bts" },
+                  { src: "assets/bts-field-1.jpg", label: "Field Research", tag: "2026", href: "#/bts" },
+                  { src: "assets/bts-now-next-book.jpg", label: "Design Decisions", tag: "Ongoing", href: "#/bts" },
+                  { src: "assets/bts-now-next-ipad.jpg", label: "AI Exploration", tag: "Ongoing", href: "#/bts" }
+                ].map(function (it, idx) {
+                  return (
+                    '<a class="craft-arc-card" href="' + escapeHtml(it.href) + '" data-arc-idx="' + idx + '">' +
+                      '<img src="' + escapeHtml(it.src) + '" alt="' + escapeHtml(it.label) + '" draggable="false" />' +
+                      '<span class="craft-arc-pill"><span class="craft-pan-tag">' + escapeHtml(it.tag) + '</span> ' + escapeHtml(it.label) + '</span>' +
+                    '</a>'
+                  );
+                }).join("") +
+              '</div>' +
             '</div>' +
           '</section>' +
 
@@ -3495,63 +3499,85 @@
     window.requestAnimationFrame(drawMindmapLines);
     setTimeout(drawMindmapLines, 180);
     window.addEventListener("resize", drawMindmapLines);
-    (function initOrbitPhysics() {
-      var stage = document.getElementById("craft-orbit-stage");
+    (function initArcShowcase() {
+      var stage = document.getElementById("craft-arc-stage");
       if (!stage) return;
-      var els = Array.prototype.slice.call(stage.querySelectorAll(".craft-orbit-item"));
-      if (!els.length) return;
+      var cards = Array.prototype.slice.call(stage.querySelectorAll(".craft-arc-card"));
+      if (!cards.length) return;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var px = -9999, py = -9999;
-      var nodes = els.map(function (el, i) {
-        var angle = (i / els.length) * Math.PI * 2 - Math.PI / 2;
-        return {
-          el: el,
-          angle: angle,
-          radiusScale: (i % 2 === 0) ? 0.36 : 0.42,
-          x: 0, y: 0, vx: 0, vy: 0,
-          phase: i * 1.1
-        };
-      });
-      stage.addEventListener("pointermove", function (e) {
-        var r = stage.getBoundingClientRect();
-        px = e.clientX - r.left;
-        py = e.clientY - r.top;
-      });
-      stage.addEventListener("pointerleave", function () {
-        px = -9999; py = -9999;
-      });
+      var pos = 0;
+      var targetPos = 0;
+      var paused = false;
+      var dragX = null;
+      var dragMoved = 0;
+      var n = cards.length;
+
+      function layout() {
+        var w = stage.clientWidth || 560;
+        var spacing = Math.max(96, Math.min(138, w * 0.21));
+        for (var i = 0; i < n; i++) {
+          var raw = ((i - pos) % n + n) % n;
+          if (raw > n / 2) raw -= n;
+          var abs = Math.abs(raw);
+          var x = raw * spacing;
+          var y = raw * raw * 15;
+          var rot = raw * 9.5;
+          var scale = Math.max(0.82, 1 - abs * 0.045);
+          var z = Math.round(20 - abs * 2);
+          var op = abs > 3.1 ? 0 : 1;
+          cards[i].style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) translate(-50%,-50%) rotate(" + rot.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+          cards[i].style.zIndex = String(z);
+          cards[i].style.opacity = String(op);
+          cards[i].classList.toggle("is-center", abs < 0.45);
+        }
+      }
+
       var last = performance.now();
       function tick(now) {
-        var dt = Math.min((now - last) / 1000, 0.033);
+        var dt = Math.min((now - last) / 1000, 0.05);
         last = now;
-        var w = stage.clientWidth || 500;
-        var h = stage.clientHeight || 340;
-        var cx = w / 2, cy = h / 2;
-        var rx = Math.max(110, w * 0.36);
-        var ry = Math.max(95, h * 0.35);
-        for (var i = 0; i < nodes.length; i++) {
-          var n = nodes[i];
-          var t = reduceMotion ? 0 : now * 0.00045 + n.phase;
-          var homeX = cx + Math.cos(n.angle + (reduceMotion ? 0 : Math.sin(t) * 0.12)) * rx;
-          var homeY = cy + Math.sin(n.angle + (reduceMotion ? 0 : Math.cos(t) * 0.12)) * ry;
-          if (!n.init) { n.x = homeX; n.y = homeY; n.init = true; }
-          var fx = (homeX - n.x) * 18;
-          var fy = (homeY - n.y) * 18;
-          var dx = n.x - px, dy = n.y - py;
-          var dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 1) {
-            var push = (110 - dist) * 16;
-            fx += (dx / dist) * push;
-            fy += (dy / dist) * push;
-          }
-          n.vx = (n.vx + fx * dt) * 0.86;
-          n.vy = (n.vy + fy * dt) * 0.86;
-          n.x += n.vx * dt;
-          n.y += n.vy * dt;
-          n.el.style.transform = "translate3d(" + n.x.toFixed(1) + "px," + n.y.toFixed(1) + "px,0) translate(-50%,-50%)";
+        if (!paused && dragX === null && !reduceMotion) {
+          targetPos += dt * 0.28;
         }
+        pos += (targetPos - pos) * 0.12;
+        layout();
         if (!document.hidden) window.requestAnimationFrame(tick);
       }
+
+      stage.addEventListener("pointerenter", function () { paused = true; });
+      stage.addEventListener("pointerleave", function () { paused = false; dragX = null; });
+      stage.addEventListener("pointerdown", function (e) {
+        dragX = e.clientX;
+        dragMoved = 0;
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (dragX === null) return;
+        var dx = e.clientX - dragX;
+        dragX = e.clientX;
+        dragMoved += Math.abs(dx);
+        targetPos -= dx / 120;
+      });
+      window.addEventListener("pointerup", function () { dragX = null; });
+      stage.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          e.preventDefault();
+          targetPos += e.deltaX / 180;
+        }
+      }, { passive: false });
+
+      cards.forEach(function (card, idx) {
+        card.addEventListener("click", function (e) {
+          if (dragMoved > 8) { e.preventDefault(); return; }
+          var raw = ((idx - pos) % n + n) % n;
+          if (raw > n / 2) raw -= n;
+          if (Math.abs(raw) > 0.45) {
+            e.preventDefault();
+            targetPos += raw;
+          }
+        });
+      });
+
+      layout();
       window.requestAnimationFrame(tick);
     })();
     var clockEl = document.getElementById("craft-clock-time");
