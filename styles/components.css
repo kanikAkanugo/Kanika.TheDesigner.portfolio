@@ -12377,3 +12377,69 @@ html[data-theme="dark"] .bts-book-leaf--left {
     ),
     linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.06) 40%, rgba(0,0,0,0.28) 50%, rgba(0,0,0,0.06) 60%, rgba(0,0,0,0.22) 100%);
 }
+
+/* ---------- Light Airy Notebook Appearance (Matching Reference Images) ---------- */
+.bts-book-spread {
+  background: #dfe4ec;
+  padding: 8px;
+  border-radius: 22px;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="dark"] .bts-book-spread {
+  background: #23242b;
+}
+
+.bts-book-leaf {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] .bts-book-leaf {
+  background-color: #16161a;
+}
+
+.bts-book-leaf--left {
+  padding-left: clamp(24px, 3.2vw, 38px);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(0, 0, 0, 0.04) 31px,
+    rgba(0, 0, 0, 0.04) 32px
+  );
+  box-shadow:
+    inset -10px 0 20px rgba(0, 0, 0, 0.04),
+    inset 3px 0 0 rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] .bts-book-leaf--left {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(255, 255, 255, 0.045) 31px,
+    rgba(255, 255, 255, 0.045) 32px
+  );
+}
+
+.bts-book-cover {
+  background: linear-gradient(145deg, #f3f5f8 0%, #e4e8ef 100%);
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 10px 0 20px rgba(255, 255, 255, 0.6), 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme="dark"] .bts-book-cover {
+  background: linear-gradient(145deg, #25262e 0%, #1a1b20 100%);
+  color: #f5f5f7;
+}
+
+.bts-book-cover-years {
+  color: rgba(17, 17, 17, 0.55);
+}
+
+html[data-theme="dark"] .bts-book-cover-years {
+  color: rgba(245, 245, 247, 0.6);
+}
