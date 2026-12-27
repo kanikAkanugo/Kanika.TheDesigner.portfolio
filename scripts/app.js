@@ -2125,8 +2125,6 @@
           });
           idx++;
         }
-      });
-        }
       }
 
       function drawStar(x, y, r, rot, color, alpha, isChrome) {
