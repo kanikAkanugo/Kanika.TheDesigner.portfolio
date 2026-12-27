@@ -12696,3 +12696,18 @@ html[data-theme="dark"] .bts-book-spread {
     transform: translateZ(-6px);
   }
 }
+
+/* ---------- 4 Circular 3D Silver Rings Above Pages ---------- */
+.bts-book-spine {
+  position: relative;
+  z-index: 6 !important;
+  width: 24px !important;
+  transform: translateZ(10px) !important;
+  background:
+    radial-gradient(circle at 50% 18%, transparent 5px, #d1d5db 5.5px, #ffffff 7px, #6b7280 9px, transparent 9.5px),
+    radial-gradient(circle at 50% 39%, transparent 5px, #d1d5db 5.5px, #ffffff 7px, #6b7280 9px, transparent 9.5px),
+    radial-gradient(circle at 50% 61%, transparent 5px, #d1d5db 5.5px, #ffffff 7px, #6b7280 9px, transparent 9.5px),
+    radial-gradient(circle at 50% 82%, transparent 5px, #d1d5db 5.5px, #ffffff 7px, #6b7280 9px, transparent 9.5px),
+    linear-gradient(90deg, rgba(0,0,0,0.08) 0%, transparent 35%, rgba(0,0,0,0.16) 50%, transparent 65%, rgba(0,0,0,0.08) 100%) !important;
+  background-size: 100% 100% !important;
+}
