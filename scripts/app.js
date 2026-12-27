@@ -2126,15 +2126,7 @@
         last = now;
         ctx.clearRect(0, 0, w, h);
 
-        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        ctx.strokeStyle = isDark ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.045)";
-        ctx.lineWidth = 1;
-        for (var gx = 0; gx < w; gx += cell * 2) {
-          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
-        }
-        for (var gy = 0; gy < h; gy += cell * 2) {
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-        }
+
 
         for (var ri = ripples.length - 1; ri >= 0; ri--) {
           var rp = ripples[ri];

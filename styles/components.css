@@ -11624,7 +11624,7 @@ html[data-theme="dark"] .craft-arc-stage {
   justify-content: center;
   padding: 40px 20px 64px;
   overflow: hidden;
-  background: var(--color-bg, #fdfdfd);
+  background: transparent;
 }
 
 .sayhi-koi-canvas {
