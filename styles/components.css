@@ -12974,3 +12974,8 @@ html[data-theme="dark"] .bts-book-seg {
   padding: 0 11px;
   font-size: 10.5px;
 }
+
+/* ---------- Prevent Fixed Navbar From Overlapping Studio Bento Grid ---------- */
+.craft-page--v2 {
+  padding-top: 76px !important;
+}
