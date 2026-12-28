@@ -4094,7 +4094,7 @@
       if (pendingScrollId) {
         var el = document.getElementById(pendingScrollId);
         pendingScrollId = null;
-        if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 40);
+        if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
       } else {
         window.scrollTo(0, 0);
       }
