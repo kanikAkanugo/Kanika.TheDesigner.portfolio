@@ -3239,7 +3239,6 @@
           });
         });
       });
-      });
 
       layout();
       window.requestAnimationFrame(tick);
