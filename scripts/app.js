@@ -1459,9 +1459,38 @@
 
     function syncDepths() {
       cards.forEach(function (card, idx) {
-        var depth = (idx - activeIdx + total) % total;
-        card.setAttribute("data-depth", String(depth));
-        card.classList.remove("is-leaving");
+        card.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (dragMoved > 8) return;
+          var existing = document.getElementById("craft-arc-lightbox");
+          if (existing) existing.remove();
+          var imgEl = card.querySelector("img");
+          var vidEl = card.querySelector("video");
+          var mediaHtml = vidEl
+            ? '<video src="' + escapeHtml(vidEl.getAttribute("src")) + '" autoplay loop muted playsinline controls></video>'
+            : (imgEl ? '<img src="' + escapeHtml(imgEl.getAttribute("src")) + '" alt="' + escapeHtml(imgEl.getAttribute("alt") || "") + '" />' : "");
+          if (!mediaHtml) return;
+          var lb = document.createElement("div");
+          lb.id = "craft-arc-lightbox";
+          lb.className = "craft-arc-lightbox";
+          lb.setAttribute("role", "dialog");
+          lb.setAttribute("aria-modal", "true");
+          lb.innerHTML =
+            '<button type="button" class="craft-arc-lightbox-close" aria-label="Close">×</button>' +
+            '<div class="craft-arc-lightbox-media">' + mediaHtml + '</div>';
+          document.body.appendChild(lb);
+          function closeLb() {
+            lb.remove();
+            document.removeEventListener("keydown", onEsc);
+          }
+          function onEsc(ev) {
+            if (ev.key === "Escape") closeLb();
+          }
+          document.addEventListener("keydown", onEsc);
+          lb.addEventListener("click", function (ev) {
+            if (ev.target === lb || ev.target.classList.contains("craft-arc-lightbox-close")) closeLb();
+          });
+        });
       });
       if (countEl) countEl.textContent = (activeIdx + 1) + " / " + total;
       deck.setAttribute("aria-label", "Click to view more photos of Kanika (showing " + (activeIdx + 1) + " of " + total + ")");
@@ -3178,14 +3207,38 @@
 
       cards.forEach(function (card, idx) {
         card.addEventListener("click", function (e) {
-          if (dragMoved > 8) { e.preventDefault(); return; }
-          var raw = ((idx - pos) % n + n) % n;
-          if (raw > n / 2) raw -= n;
-          if (Math.abs(raw) > 0.45) {
-            e.preventDefault();
-            targetPos += raw;
+          e.preventDefault();
+          if (dragMoved > 8) return;
+          var existing = document.getElementById("craft-arc-lightbox");
+          if (existing) existing.remove();
+          var imgEl = card.querySelector("img");
+          var vidEl = card.querySelector("video");
+          var mediaHtml = vidEl
+            ? '<video src="' + escapeHtml(vidEl.getAttribute("src")) + '" autoplay loop muted playsinline controls></video>'
+            : (imgEl ? '<img src="' + escapeHtml(imgEl.getAttribute("src")) + '" alt="' + escapeHtml(imgEl.getAttribute("alt") || "") + '" />' : "");
+          if (!mediaHtml) return;
+          var lb = document.createElement("div");
+          lb.id = "craft-arc-lightbox";
+          lb.className = "craft-arc-lightbox";
+          lb.setAttribute("role", "dialog");
+          lb.setAttribute("aria-modal", "true");
+          lb.innerHTML =
+            '<button type="button" class="craft-arc-lightbox-close" aria-label="Close">×</button>' +
+            '<div class="craft-arc-lightbox-media">' + mediaHtml + '</div>';
+          document.body.appendChild(lb);
+          function closeLb() {
+            lb.remove();
+            document.removeEventListener("keydown", onEsc);
           }
+          function onEsc(ev) {
+            if (ev.key === "Escape") closeLb();
+          }
+          document.addEventListener("keydown", onEsc);
+          lb.addEventListener("click", function (ev) {
+            if (ev.target === lb || ev.target.classList.contains("craft-arc-lightbox-close")) closeLb();
+          });
         });
+      });
       });
 
       layout();
