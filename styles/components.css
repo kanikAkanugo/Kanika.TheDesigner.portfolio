@@ -13029,3 +13029,17 @@ body.is-craft-page .craft-page--v2,
   display: grid;
   place-items: center;
 }
+
+/* ---------- Compact Studio Bento Grid & Clear Navbar/Toggle ---------- */
+body.is-craft-page .portfolio-main {
+  padding-top: 84px !important;
+}
+
+body.is-craft-page .craft-page--v2 {
+  padding: 0 clamp(14px, 2vw, 24px) 24px !important;
+}
+
+body.is-craft-page .craft-bento-v2 {
+  max-width: 1340px;
+  margin: 0 auto;
+}
