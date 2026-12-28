@@ -4275,7 +4275,7 @@
       } else if (craftEl && craftEl.getBoundingClientRect().top <= probeY) {
         activeKey = "sec-side-hustle";
       } else {
-        activeKey = "sec-about";
+        activeKey = "#/";
       }
     }
 
