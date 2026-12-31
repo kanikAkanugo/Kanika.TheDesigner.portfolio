@@ -13302,3 +13302,14 @@ html[data-theme="dark"] .mobile-drawer {
     color: #ffffff !important;
   }
 }
+
+@media (max-width: 900px) {
+  .hero-id-stage {
+    min-height: 620px !important;
+  }
+
+  .hero-id-hint {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}

@@ -604,7 +604,7 @@
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="hero-id-hint"><span class="hero-id-hint-line" id="hero-id-hint-line">Click anywhere for sound. Tap the card to flip, pull for lights.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">✶</span> Sound on ♪</button></div>' +
+              '<div class="hero-id-hint"><span class="hero-id-hint-line" id="hero-id-hint-line">Tap to flip · Pull for lights · Click for sound.</span><button type="button" class="hero-id-snd-btn" id="hero-id-snd" aria-pressed="true"><span class="snd-star" aria-hidden="true">✶</span> Sound on ♪</button></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
