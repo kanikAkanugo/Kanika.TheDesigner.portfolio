@@ -13166,3 +13166,20 @@ html[data-theme="dark"] .mobile-drawer {
     padding-bottom: 4px;
   }
 }
+
+@media (max-width: 900px) {
+  .hero-id-stage {
+    min-height: 580px !important;
+  }
+
+  .hero-section,
+  .hero-open-canvas {
+    min-height: auto !important;
+    padding-bottom: 32px !important;
+  }
+
+  .hero-actions a,
+  .hero-actions button {
+    white-space: nowrap !important;
+  }
+}
