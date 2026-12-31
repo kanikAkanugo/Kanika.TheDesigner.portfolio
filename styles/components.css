@@ -13199,3 +13199,15 @@ html[data-theme="dark"] .mobile-drawer {
   white-space: nowrap !important;
   line-height: 1 !important;
 }
+
+@media (max-width: 900px) {
+  .hero-section,
+  .hero-open-canvas {
+    padding-bottom: 16px !important;
+  }
+
+  #sec-about {
+    padding-top: 16px !important;
+    margin-top: 0 !important;
+  }
+}
