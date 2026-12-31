@@ -13052,7 +13052,7 @@ body.is-craft-page .craft-bento-wrap {
 /* ---------- Mobile & Tablet Responsive Polish (Desktop Unchanged) ---------- */
 @media (max-width: 900px) {
   .hero-id-stage {
-    min-height: 440px !important;
+    min-height: 520px !important;
     padding-bottom: 16px !important;
     display: flex;
     flex-direction: column;
