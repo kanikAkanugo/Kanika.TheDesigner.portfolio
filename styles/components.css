@@ -13116,3 +13116,53 @@ body.is-craft-page .craft-bento-wrap {
 html[data-theme="dark"] .mobile-drawer {
   background: var(--color-surface, #16161a) !important;
 }
+
+/* ---------- Complete Mobile & Tablet Responsive Alignment (<= 900px) ---------- */
+@media (max-width: 900px) {
+  html, body {
+    overflow-x: hidden !important;
+  }
+
+  .hero-split,
+  .about-grid,
+  .dna-grid,
+  .projects-grid,
+  .case-info-bar {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .hero-actions,
+  .bts-book-nav,
+  .sayhi-pond-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-actions a,
+  .hero-actions button,
+  .bts-book-arrow,
+  .bts-book-tab,
+  .sayhi-pond-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .craft-arc-stage {
+    min-height: 340px !important;
+  }
+
+  .craft-arc-card {
+    width: 136px !important;
+  }
+
+  .craft-tk-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+}
