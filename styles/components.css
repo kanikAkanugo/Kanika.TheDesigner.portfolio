@@ -13287,6 +13287,10 @@ html[data-theme="dark"] .mobile-drawer {
 
 /* ---------- Solid Coral-Orange Mobile Drawer Above ID Card ---------- */
 @media (max-width: 900px) {
+  body.is-print-intro-locked .top-nav-wrap {
+    display: none !important;
+  }
+
   .top-nav-wrap {
     position: fixed !important;
     top: 0 !important;
