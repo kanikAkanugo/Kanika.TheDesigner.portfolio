@@ -13291,21 +13291,24 @@ html[data-theme="dark"] .mobile-drawer {
     z-index: 150000 !important;
   }
 
-  .mobile-drawer {
+  .mobile-nav-drawer {
     z-index: 150001 !important;
     background: #ff583b !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     box-shadow: 0 20px 50px rgba(222, 61, 31, 0.35) !important;
   }
 
-  .mobile-drawer a {
+  .mobile-nav-drawer a {
     color: #ffffff !important;
   }
 }
 
 @media (max-width: 900px) {
   .hero-id-stage {
-    min-height: 620px !important;
+    min-height: 650px !important;
+    padding-top: calc(min(60vw, 240px) * 2.05 + 120px) !important;
   }
 
   .hero-id-hint {
