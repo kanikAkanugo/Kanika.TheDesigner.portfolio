@@ -13048,3 +13048,58 @@ body.is-craft-page .craft-bento-v2 {
 body.is-craft-page .craft-bento-wrap {
   padding-top: 28px !important;
 }
+
+/* ---------- Mobile & Tablet Responsive Polish (Desktop Unchanged) ---------- */
+@media (max-width: 900px) {
+  .hero-id-stage {
+    min-height: 440px !important;
+    padding-bottom: 16px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .hero-id-hint {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin-top: 18px !important;
+    text-align: center;
+    white-space: normal !important;
+    max-width: 90vw;
+  }
+
+  .hero-id-sound-btn {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin-top: 10px !important;
+  }
+
+  .craft-bento-board.craft-bento-redesign {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+  }
+
+  .craft-right-top {
+    grid-template-columns: 1fr !important;
+  }
+
+  .bts-book-spread {
+    width: 100% !important;
+    aspect-ratio: auto !important;
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+  }
+
+  .bts-book-spine {
+    display: none !important;
+  }
+
+  .bts-book-media-stage {
+    height: clamp(240px, 42vh, 340px) !important;
+  }
+}
