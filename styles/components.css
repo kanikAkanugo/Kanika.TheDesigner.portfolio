@@ -13183,3 +13183,19 @@ html[data-theme="dark"] .mobile-drawer {
     white-space: nowrap !important;
   }
 }
+
+/* ---------- Match Say Hi & Meet Kanika Button Sizes ---------- */
+.btn-apple-primary,
+.btn-apple-ghost {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
