@@ -308,7 +308,7 @@ window.PORTFOLIO_DATA = {
       title: "Pharmaceutical",
       subtitle: "Design Project - 2",
       product: "SealQ",
-      externalCaseStudyUrl: "assets/pharmaceutical-case-study.pdf",
+      externalCaseStudyUrl: "https://www.figma.com/deck/Jx8NgdfFYxB1zs0GzSsp2r",
       gradient: "linear-gradient(135deg, #439fff 12%, #2d8ff6 48%, #0471e4 86%)",
       accent: "#0471e4",
       images: [
