@@ -13303,6 +13303,10 @@ html[data-theme="dark"] .mobile-drawer {
   .mobile-nav-drawer a {
     color: #ffffff !important;
   }
+
+  #case-embed-modal {
+    z-index: 200000 !important;
+  }
 }
 
 @media (max-width: 900px) {

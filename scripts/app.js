@@ -1994,6 +1994,10 @@
       if (embedBtn) {
         embedBtn.addEventListener("click", function (e) {
           e.preventDefault();
+          if (window.innerWidth <= 900) {
+            window.open(embedBtn.getAttribute("href"), "_blank", "noopener");
+            return;
+          }
           modal.classList.add("is-open");
           modal.setAttribute("aria-hidden", "false");
           document.body.style.overflow = "hidden";
