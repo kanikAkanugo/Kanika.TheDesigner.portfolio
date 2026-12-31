@@ -13211,3 +13211,12 @@ html[data-theme="dark"] .mobile-drawer {
     margin-top: 0 !important;
   }
 }
+
+.mobile-drawer {
+  z-index: 150000 !important;
+  background: #ffffff !important;
+}
+
+html[data-theme="dark"] .mobile-drawer {
+  background: #16161a !important;
+}
