@@ -13220,3 +13220,28 @@ html[data-theme="dark"] .mobile-drawer {
 html[data-theme="dark"] .mobile-drawer {
   background: #16161a !important;
 }
+
+/* ---------- Mobile Top-Bound Spiral Notebook Appearance ---------- */
+@media (max-width: 900px) {
+  .bts-book-spine {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    height: 18px !important;
+    padding: 0 32px !important;
+  }
+
+  .bts-book-ring {
+    transform: rotate(90deg) !important;
+  }
+
+  .bts-book-leaf--left {
+    border-radius: 14px 14px 4px 4px !important;
+  }
+
+  .bts-book-leaf--right {
+    border-radius: 4px 4px 14px 14px !important;
+  }
+}
